@@ -2,6 +2,25 @@
 
 Authority: Owner-approved **YZRS DEALS / Amazon Creators API Architecture / Implementation Brief — Final Candidate** and the current `site/catalog.json`. This directory is a generated-allowlist consumer, not another Product Master.
 
+## Deploy — 2026-12-13
+
+本番 Worker `yzrs-commerce-api` は Cloudflare Workers Builds で main から自動デプロイする（2026-12-13 Owner 判断）。`site/catalog.json` を変えるとブラウザ側（Pages）と Worker 側のリビジョンが同時に変わり、Worker だけ古いままだとブラウザは応答を捨てて価格を出さない（2026-11-10〜12-13 に実際に起きた）。
+
+| 項目 | 値 |
+| --- | --- |
+| リポジトリ / ブランチ | `yzrswork/yzrswork_apps` / `main` |
+| Root directory | `/`（`../../shared` を読むため、リポジトリ直下から） |
+| Build command | なし |
+| Deploy command | `npx wrangler deploy --config workers/commerce-api/wrangler.toml` |
+| Build watch paths | `workers/commerce-api/**` と `shared/**` |
+| Non-production branch builds | オフ |
+
+- Secrets（`AMAZON_CLIENT_ID` / `AMAZON_CLIENT_SECRET`）は Cloudflare 側にだけ置く。`wrangler deploy` は Secrets を変えない。
+- デプロイ直後は新しいリビジョンのスナップショットがまだ無く、次の毎時0分の Cron で価格が戻る。それまでは推薦だけ出て価格は出ない（Fail Closed）。
+- 確認: `https://yzrs-commerce-api.yzrswork.workers.dev/v1/offers` の `catalogRevision` が `shared/commerce-config.js` の `revision` と一致すること。
+
+以下の Phase 0.5 / PoC の記述は経緯として残している。
+
 ## Owner decision update — 2026-10-04
 
 OG-5 is now a **production publication blocker**, not a development/controlled live PoC blocker. Owner authorized controlled live JP Creators API use for **B0C29R9LNL + B0CT9BMGLF only**, Secrets configuration on a development Worker, development/preview KV bindings, manual invocation, live response/token-reuse/freshness checks and Preview Commerce display. TEAMGROUP remains pending. Amazon support answers are still outstanding; this decision is not an Amazon permission or terms determination.
