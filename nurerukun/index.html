@@ -116,6 +116,7 @@
   .affi h2{color:var(--terracotta-deep)}
   .affi .slot{font-size:.86rem; color:var(--muted); padding:8px 0}
   .affi-link{display:inline-flex; align-items:center; min-height:44px; margin-left:4px; color:var(--terracotta-deep); font-weight:600; text-decoration:underline; text-underline-offset:2px}
+  .ad-lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; margin-right: 6px; text-decoration: none; }
   .guide{}
   .guide h2{font-size:1rem; margin:0 0 10px; color:var(--ink)}
   .guide h3{font-size:.9rem; margin:16px 0 6px}
@@ -370,6 +371,7 @@ function affFill(slot, lead, it){
   const a = document.createElement('a');
   a.href = affHref(it); a.target = '_blank'; a.rel = 'noopener sponsored nofollow';
   a.className = 'affi-link'; a.textContent = it.name;
+  const ad = document.createElement('span'); ad.className = 'ad-lab'; ad.setAttribute('data-ad-label', ''); ad.textContent = '広告'; a.insertBefore(ad, a.firstChild);
   a.setAttribute('data-track-label', it.name);
   a.setAttribute('data-item-key', it.key);
   slot.appendChild(t); slot.appendChild(a);

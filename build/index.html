@@ -113,6 +113,8 @@
   .sum-buys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .sum-buys a { display: inline-flex; align-items: center; min-height: 44px; background: var(--action); color: #fff; text-decoration: none; border-radius: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; }
   .sum-buys a:hover { background: var(--action-deep); }
+  .ad-lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; margin-right: 6px; text-decoration: none; }
+  .sum-buys a .ad-lab { color: inherit; border-color: currentColor; }
   .sum-action { margin-top: 14px; }
   .sum-accept { width: 100%; min-height: 44px; border: 1px solid var(--action); border-radius: 8px; padding: 9px 12px; background: var(--action); color: #fff; cursor: pointer; font: 600 13px var(--jp); }
   .sum-accept:hover { background: var(--action-deep); border-color: var(--action-deep); }
@@ -398,7 +400,7 @@ function renderSummary() {
     ].map(item => ({ ...item, url: approvedAffiliateUrl(item.key, { query: item.query }) })).filter(item => item.url);
     if (buys.length) {
       html += '<div class="sum-buys">' + buys.map(item =>
-        `<a href="${esc(item.url)}" data-product-key="${esc(item.key)}" data-track-label="${esc(item.label)}" target="_blank" rel="noopener noreferrer sponsored nofollow">${esc(item.label)}を探す ↗</a>`).join('') + '</div>';
+        `<a href="${esc(item.url)}" data-product-key="${esc(item.key)}" data-track-label="${esc(item.label)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="ad-lab" data-ad-label>広告</span>${esc(item.label)}を探す ↗</a>`).join('') + '</div>';
       html += '<div class="sum-note">表示しているのは承認済みの一般条件検索です。購入前に実際の型番・容量・端子・寸法を確認してください。</div>';
     } else {
       html += '<div class="sum-note">承認済みの検索候補を表示できませんでした。候補の内容だけ確認し、公式仕様から選んでください。</div>';

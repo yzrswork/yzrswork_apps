@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mem-v21';
+const CACHE_NAME = 'mem-v22';
 const CACHE_PREFIX = 'mem-';
 const ASSETS = [
   './',

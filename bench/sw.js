@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bench-v21';
+const CACHE_NAME = 'bench-v22';
 const CACHE_PREFIX = 'bench-';
 const ASSETS = [
   './',
