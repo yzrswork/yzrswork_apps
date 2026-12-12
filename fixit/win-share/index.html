@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>Windows11 24H2で共有フォルダに繋がらないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f8f9fb" />
+<meta name="description" content="元記事の環境で起きた共有トラブルを、安全な確認順で切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://apps.yzrswork.com/fixit/win-share/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="や印工務店 — YZRS WORK" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:title" content="Windows11 24H2で共有フォルダに繋がらないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta property="og:description" content="元記事の環境で起きた共有トラブルを、安全な確認順で切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta property="og:url" content="https://apps.yzrswork.com/fixit/win-share/" />
+<meta property="og:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Windows11 24H2で共有フォルダに繋がらないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta name="twitter:description" content="元記事の環境で起きた共有トラブルを、安全な確認順で切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="twitter:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Windows11 24H2で共有フォルダに繋がらない",
+  "url": "https://apps.yzrswork.com/fixit/win-share/",
+  "description": "元記事の環境で起きた共有トラブルを、安全な確認順で切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。",
+  "inLanguage": "ja",
+  "publisher": {
+    "@type": "Organization",
+    "name": "や印工務店 (yzrswork)",
+    "url": "https://note.com/yzrswork"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "道具箱",
+      "item": "https://apps.yzrswork.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "直し方ナビ",
+      "item": "https://apps.yzrswork.com/fixit/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Windows11 24H2で共有フォルダに繋がらない",
+      "item": "https://apps.yzrswork.com/fixit/win-share/"
+    }
+  ]
+}
+</script>
+<script src="../../affiliate.js"></script>
+<script async src="../../analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../shared/tokens.css" />
+<link rel="stylesheet" href="../../shared/navigator.css" />
+<link rel="stylesheet" href="../../shared/sitebar.css" />
+<style>
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--jp); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 680px; margin: 0 auto; padding: 22px 18px 40px; }
+  .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0 0 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+  .breadcrumb li + li::before { content: "›"; margin-right: 6px; color: var(--line-strong); }
+  .breadcrumb a { color: var(--ink-soft); }
+  .breadcrumb [aria-current] { color: var(--ink); }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 8px; }
+  h1 { font-size: clamp(24px, 6.5vw, 32px); line-height: 1.3; margin: 0 0 14px; letter-spacing: 0.01em; }
+  .lead { font-size: 15px; color: var(--ink-soft); margin: 0 0 12px; }
+  .lead-sub { display: block; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .article-link { font-size: 13.5px; margin: 0 0 4px; }
+  .article-link a, .ext-links a, .deals-line a, .next-list a { color: var(--terracotta-deep); }
+  .cta { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 6px; padding: 12px 18px; background: var(--action); color: #fff; border-radius: 8px; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .cta:hover, .cta:focus-visible { background: var(--action-deep); outline: none; }
+  .all-steps { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .all-steps > h2 { font-size: 20px; line-height: 1.4; margin: 0 0 6px; }
+  .note { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; margin: 0 0 14px; scroll-margin-top: 16px; }
+  .node.solution { border-color: var(--line-strong); }
+  .node h3 { font-size: 17px; line-height: 1.5; margin: 0 0 10px; }
+  .node > p { font-size: 14.5px; margin: 0 0 10px; }
+  .node .help { font-size: 13px; color: var(--muted); background: rgba(181, 69, 27, 0.05); border-left: 3px solid var(--terracotta); padding: 9px 12px; border-radius: 0 6px 6px 0; }
+  .node .warn { font-size: 13.5px; font-weight: 500; color: var(--terracotta-deep); background: rgba(181, 69, 27, 0.09); border-radius: 8px; padding: 11px 13px; }
+  .node .text2 { color: var(--ink-soft); }
+  ol.steps { margin: 4px 0 14px; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps li { counter-increment: step; position: relative; padding: 8px 0 8px 36px; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--action); color: #fff; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  .tools-box { margin: 14px 0 4px; padding: 14px 16px; background: var(--card); border: 1px solid var(--rule-soft); border-radius: 12px; }
+  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
+  .tool-list { list-style: none; margin: 0; padding: 0; }
+  .tool-list li { padding: 10px 0; border-top: 1px dashed var(--rule-soft); }
+  .tool-list li:first-child { border-top: 0; padding-top: 4px; }
+  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .tool-link:hover .tool-name, .tool-link:focus-visible .tool-name { color: var(--terracotta-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .tool-link:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: 3px; }
+  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .tool-link .tool-name { min-width: 0; }
+  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .tool-reason { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+  .deals-line { margin: 12px 0 0; font-size: 13px; }
+  p.next-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
+  .next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }
+  .next-list a:hover, .next-list a:focus-visible { border-color: var(--action); background: var(--action-tint); outline: none; }
+  .ext-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .page-foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 12px; color: var(--muted); }
+  .page-foot a { color: var(--terracotta-deep); }
+  .footer-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  @media (max-width: 480px) { .page { padding: 18px 14px 32px; } }
+</style>
+</head>
+<body>
+<!-- BUILD:SITEBAR:START -->
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<!-- BUILD:SITEBAR:END -->
+<main class="page yapps-navigator">
+  <nav class="breadcrumb" aria-label="パンくず">
+    <ol>
+      <li><a href="/">道具箱</a></li>
+      <li><a href="/fixit/">直し方ナビ</a></li>
+      <li aria-current="page">Windows11 24H2で共有フォルダに繋がらない</li>
+    </ol>
+  </nav>
+
+  <header>
+    <p class="kicker">切り分け 02</p>
+    <h1>Windows11 24H2で共有フォルダに繋がらない</h1>
+    <p class="lead"><span class="lead-sub">元記事の環境で起きた共有トラブルを、安全な確認順で切り分け</span> 24H2ではSMB署名やゲストアクセスの扱いが厳しくなり、従来の匿名・ゲスト前提の共有が接続できなくなる場合があります。元記事のHome／Pro混在WORKGROUPでは、資格情報の登録・Function Discovery・ESET設定の3点で復旧しました。上から順に切り分けます。</p>
+    <p class="article-link"><a href="https://note.com/yzrswork/n/n4a8c4a94122e" target="_blank" rel="noopener noreferrer">元記事（note） ↗</a></p>
+    <a class="cta" href="/fixit/#win-share">対話式で切り分ける →</a>
+  </header>
+
+  <section class="all-steps" aria-labelledby="all-steps-title">
+    <h2 id="all-steps-title">切り分けの全手順</h2>
+    <p class="note">対話式と同じ分岐を、質問と解決手順のすべてで並べています。選択肢の項目から次の項目へ移動できます。</p>
+
+<article class="node question" id="node-w0">
+  <p class="kicker">質問</p>
+  <h3>Windows 11を24H2にしてから、共有フォルダに繋がらなくなりましたか？</h3>
+  <p class="help">24H2ではSMB署名やゲストアクセスの扱いが厳しくなり、従来の匿名・ゲスト前提の共有が接続できなくなる場合があります。元記事のHome／Pro混在WORKGROUPでは、資格情報の登録・Function Discovery・ESET設定の3点で復旧しました。上から順に切り分けます。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-w1">はい、24H2にしてから</a></li>
+    <li><a href="#node-w1">バージョンは不明だが繋がらない</a></li>
+    <li><a href="#node-wOther">共有以外のWindowsトラブル</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-w1">
+  <p class="kicker">質問</p>
+  <h3>繋ぎたい相手PCに、IPアドレスで ping は通りますか？</h3>
+  <p class="help">コマンドプロンプトで <code>ping 192.168.x.x</code>（相手のIP）。pingのやり方が分からなければ下のボタンへ。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-w2">ping は通る</a></li>
+    <li><a href="#node-wPing">ping が通らない</a></li>
+    <li><a href="#node-wPingHow">pingのやり方が分からない</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-wOther">
+  <p class="kicker">解決手順</p>
+  <h3>このナビは「24H2の共有フォルダ問題」向けです</h3>
+  <p class="text2">別のトラブルの場合は、元記事や他の記事も参考にしてみてください。</p>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-w2">
+  <p class="kicker">質問</p>
+  <h3>相手PCがネットワーク一覧に表示されますか？（または <code>\\IPアドレス</code> でアクセスできますか）</h3>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-w3fd">一覧に表示されない</a></li>
+    <li><a href="#node-w4cred">表示される／IP指定なら見える</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-wPing">
+  <p class="kicker">解決手順</p>
+  <h3>まずネットワークの基礎を確認</h3>
+  <p class="text2">pingが通らない場合は、共有設定より前に物理・IP側の問題です。</p>
+  <ol class="steps">
+    <li>両方のPCが同じLAN（ルーター）に繋がっているか</li>
+    <li>相手PCのIPアドレスが正しいか（変わっていないか）</li>
+    <li>LANケーブル／Wi-Fiの接続、ハブの電源</li>
+    <li>どちらかのファイアウォールがpingまで遮断していないか</li>
+  </ol>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="#node-w2">pingが通るようになった → 次へ</a></li>
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-wPingHow">
+  <p class="kicker">質問</p>
+  <h3>ping の確認方法</h3>
+  <ol class="steps">
+    <li><code>Windows + R</code> →「cmd」と入力してEnter</li>
+    <li><code>ping 相手PCのIPアドレス</code> を入力してEnter</li>
+    <li>「応答」が返れば疎通OK、「タイムアウト」なら通っていない</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-w2">通った → 次へ</a></li>
+    <li><a href="#node-wPing">通らなかった</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-w3fd">
+  <p class="kicker">質問</p>
+  <h3>Function Discovery サービスを確認します</h3>
+  <p class="help">これが止まっていると、そもそも相手PCが一覧に出ません。半日悩んだ原因がこれ、というパターンも多いです。</p>
+  <ol class="steps">
+    <li><code>Windows + R</code> →「services.msc」と入力してEnter</li>
+    <li>「Function Discovery Provider Host」を探す</li>
+    <li>「Function Discovery Resource Publication」を探す</li>
+    <li>両方とも「スタートアップの種類」を「自動」にする</li>
+    <li>右クリック →「開始」で起動する</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-w4cred">相手PCが表示された → 次へ</a></li>
+    <li><a href="#node-w3share">まだ表示されない</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-w4cred">
+  <p class="kicker">質問</p>
+  <h3>資格情報マネージャーに、相手PCのユーザー名・パスワードを登録しましたか？</h3>
+  <p class="help">相手PCがユーザー認証を求める構成では、正しい資格情報が必要です。資格情報マネージャーへの手動登録は、毎回の入力を避けつつ接続を安定させる有効な対処法ですが、すべての24H2環境で必須という意味ではありません。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-w4do">登録していない</a></li>
+    <li><a href="#node-w5eset">登録済みでもダメ</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-w3share">
+  <p class="kicker">質問</p>
+  <h3>ファイル共有と探索を有効にします</h3>
+  <ol class="steps">
+    <li>設定 →「ネットワークとインターネット」→「ネットワークの詳細設定」→「共有の詳細設定」</li>
+    <li>「ネットワーク検出」を有効にする</li>
+    <li>「ファイルとプリンターの共有」を有効にする</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-w4cred">表示された → 次へ</a></li>
+    <li><a href="#node-w5eset">まだダメ</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-w4do">
+  <p class="kicker">解決手順</p>
+  <h3>資格情報を登録する（ここが核心）</h3>
+  <ol class="steps">
+    <li>相手PCのユーザー名を確認（<code>設定 → アカウント → ユーザー情報</code>。Microsoftアカウントは表示名と違うことがある）</li>
+    <li>アクセスする側のPCで「資格情報マネージャー」を検索して開く</li>
+    <li>「Windows 資格情報」→「Windows 資格情報の追加」</li>
+    <li>アドレス：<code>\\相手PCのコンピュータ名</code> または <code>\\相手のIP</code></li>
+    <li>ユーザー名：<code>コンピュータ名\ユーザー名</code></li>
+    <li>パスワード：相手PCのWindowsログインパスワード → OK</li>
+  </ol>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="#node-wWin">繋がった！</a></li>
+    <li><a href="#node-w5eset">まだダメ</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-w5eset">
+  <p class="kicker">解決手順</p>
+  <h3>残りの複合要因をつぶします</h3>
+  <p class="text2">原因は1つとは限りません。よくあるのは「資格情報・Function Discovery・セキュリティソフト」の3つ重なりです。</p>
+  <ol class="steps">
+    <li>セキュリティソフト（ESET等）のファイアウォールでSMB／ファイル共有が遮断されていないか、製品の公式ヘルプで確認する。IPやサブネット全体を安易に「信頼済み」にしない</li>
+    <li>共有のアクセス許可とNTFSの「セキュリティ」を両方確認し、必要な特定ユーザーだけに必要最小限の権限を付ける。「Everyone」に変更権限を与える方法は通常の解決策にしない</li>
+    <li>共有名に全角文字が入っていないか（半角英数推奨）</li>
+    <li>Function Discoveryが再起動で「手動」に戻っていないか（「自動」と「自動(遅延開始)」を切替）</li>
+    <li>Windows 11同士の共有ではSMB1を有効にしない。SMB1は非推奨で、古い機器が明示的に要求する場合だけ隔離環境で検討する</li>
+    <li>一度PCを再起動する</li>
+  </ol>
+  <ul class="ext-links">
+    <li><a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows" target="_blank" rel="noopener noreferrer">↗ Microsoft公式：SMB1は既定で未導入・非推奨</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="#node-wWin">繋がった！</a></li>
+    <li><a href="#node-wNas">複数端末で共有する方法としてNASを比較する</a></li>
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-wWin">
+  <p class="kicker">解決手順</p>
+  <h3>解決しました。おつかれさまでした。</h3>
+  <p class="text2">元記事の環境では「資格情報・Function Discovery・セキュリティソフト」の3点を確認・変更したあとに復旧しました。ただし各変更を個別には検証していないため、どれが原因・決め手だったかは分離できていません。</p>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n4a8c4a94122e" target="_blank" rel="noopener noreferrer">↗ 元記事で全手順を見る</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+    <li><a href="#node-wNas">NASという運用選択肢も見る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-wNas">
+  <p class="kicker">解決手順</p>
+  <h3>複数端末で共有する選択肢としてNASを比較する</h3>
+  <p class="text2">NASはファイルの置き場所を集約する選択肢ですが、Windows側の認証・ネットワーク・権限設定を自動的に解決するものではありません。対応OS、バックアップ方法、メーカーサポート、必要容量と現行モデルを確認してから比較してください。</p>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n4a8c4a94122e" target="_blank" rel="noopener noreferrer">↗ 元記事で詳しく読む</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+  </section>
+
+  <footer class="page-foot">
+    <p><a class="cta" href="/fixit/#win-share">対話式で切り分ける →</a></p>
+    <p class="footer-meta">Amazonのアソシエイトとして、や印工務店は適格販売により収入を得ています。</p>
+    <p class="footer-meta"><a href="/">道具箱トップ</a> ・ <a href="/fixit/">直し方ナビ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/about/">運営者について</a></p>
+    <p class="footer-meta">© や印工務店 / yzrswork — 直し方ナビ</p>
+  </footer>
+</main>
+</body>
+</html>

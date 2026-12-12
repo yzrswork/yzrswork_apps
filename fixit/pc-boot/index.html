@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>自作PCが起動しない／ビープ音が鳴るときの切り分け手順 | 直し方ナビ | や印工務店の道具箱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f8f9fb" />
+<meta name="description" content="電源は入るのに画面が出ない・ビープ音で止まる時の切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://apps.yzrswork.com/fixit/pc-boot/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="や印工務店 — YZRS WORK" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:title" content="自作PCが起動しない／ビープ音が鳴るときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta property="og:description" content="電源は入るのに画面が出ない・ビープ音で止まる時の切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta property="og:url" content="https://apps.yzrswork.com/fixit/pc-boot/" />
+<meta property="og:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="自作PCが起動しない／ビープ音が鳴るときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta name="twitter:description" content="電源は入るのに画面が出ない・ビープ音で止まる時の切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="twitter:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "自作PCが起動しない／ビープ音が鳴る",
+  "url": "https://apps.yzrswork.com/fixit/pc-boot/",
+  "description": "電源は入るのに画面が出ない・ビープ音で止まる時の切り分け。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。",
+  "inLanguage": "ja",
+  "publisher": {
+    "@type": "Organization",
+    "name": "や印工務店 (yzrswork)",
+    "url": "https://note.com/yzrswork"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "道具箱",
+      "item": "https://apps.yzrswork.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "直し方ナビ",
+      "item": "https://apps.yzrswork.com/fixit/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "自作PCが起動しない／ビープ音が鳴る",
+      "item": "https://apps.yzrswork.com/fixit/pc-boot/"
+    }
+  ]
+}
+</script>
+<script src="../../affiliate.js"></script>
+<script async src="../../analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../shared/tokens.css" />
+<link rel="stylesheet" href="../../shared/navigator.css" />
+<link rel="stylesheet" href="../../shared/sitebar.css" />
+<style>
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--jp); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 680px; margin: 0 auto; padding: 22px 18px 40px; }
+  .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0 0 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+  .breadcrumb li + li::before { content: "›"; margin-right: 6px; color: var(--line-strong); }
+  .breadcrumb a { color: var(--ink-soft); }
+  .breadcrumb [aria-current] { color: var(--ink); }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 8px; }
+  h1 { font-size: clamp(24px, 6.5vw, 32px); line-height: 1.3; margin: 0 0 14px; letter-spacing: 0.01em; }
+  .lead { font-size: 15px; color: var(--ink-soft); margin: 0 0 12px; }
+  .lead-sub { display: block; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .article-link { font-size: 13.5px; margin: 0 0 4px; }
+  .article-link a, .ext-links a, .deals-line a, .next-list a { color: var(--terracotta-deep); }
+  .cta { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 6px; padding: 12px 18px; background: var(--action); color: #fff; border-radius: 8px; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .cta:hover, .cta:focus-visible { background: var(--action-deep); outline: none; }
+  .all-steps { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .all-steps > h2 { font-size: 20px; line-height: 1.4; margin: 0 0 6px; }
+  .note { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; margin: 0 0 14px; scroll-margin-top: 16px; }
+  .node.solution { border-color: var(--line-strong); }
+  .node h3 { font-size: 17px; line-height: 1.5; margin: 0 0 10px; }
+  .node > p { font-size: 14.5px; margin: 0 0 10px; }
+  .node .help { font-size: 13px; color: var(--muted); background: rgba(181, 69, 27, 0.05); border-left: 3px solid var(--terracotta); padding: 9px 12px; border-radius: 0 6px 6px 0; }
+  .node .warn { font-size: 13.5px; font-weight: 500; color: var(--terracotta-deep); background: rgba(181, 69, 27, 0.09); border-radius: 8px; padding: 11px 13px; }
+  .node .text2 { color: var(--ink-soft); }
+  ol.steps { margin: 4px 0 14px; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps li { counter-increment: step; position: relative; padding: 8px 0 8px 36px; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--action); color: #fff; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  .tools-box { margin: 14px 0 4px; padding: 14px 16px; background: var(--card); border: 1px solid var(--rule-soft); border-radius: 12px; }
+  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
+  .tool-list { list-style: none; margin: 0; padding: 0; }
+  .tool-list li { padding: 10px 0; border-top: 1px dashed var(--rule-soft); }
+  .tool-list li:first-child { border-top: 0; padding-top: 4px; }
+  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .tool-link:hover .tool-name, .tool-link:focus-visible .tool-name { color: var(--terracotta-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .tool-link:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: 3px; }
+  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .tool-link .tool-name { min-width: 0; }
+  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .tool-reason { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+  .deals-line { margin: 12px 0 0; font-size: 13px; }
+  p.next-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
+  .next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }
+  .next-list a:hover, .next-list a:focus-visible { border-color: var(--action); background: var(--action-tint); outline: none; }
+  .ext-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .page-foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 12px; color: var(--muted); }
+  .page-foot a { color: var(--terracotta-deep); }
+  .footer-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  @media (max-width: 480px) { .page { padding: 18px 14px 32px; } }
+</style>
+</head>
+<body>
+<!-- BUILD:SITEBAR:START -->
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<!-- BUILD:SITEBAR:END -->
+<main class="page yapps-navigator">
+  <nav class="breadcrumb" aria-label="パンくず">
+    <ol>
+      <li><a href="/">道具箱</a></li>
+      <li><a href="/fixit/">直し方ナビ</a></li>
+      <li aria-current="page">自作PCが起動しない／ビープ音が鳴る</li>
+    </ol>
+  </nav>
+
+  <header>
+    <p class="kicker">切り分け 03</p>
+    <h1>自作PCが起動しない／ビープ音が鳴る</h1>
+    <p class="lead"><span class="lead-sub">電源は入るのに画面が出ない・ビープ音で止まる時の切り分け</span> ビープ音＝GPU故障とは限りません。安く試せる対処から順に切り分けます（ビープコードの意味はマザーボードのマニュアルで要確認）。</p>
+    <p class="article-link"><a href="https://note.com/yzrswork/n/n2c9286a10d3e" target="_blank" rel="noopener noreferrer">元記事（note） ↗</a></p>
+    <a class="cta" href="/fixit/#pc-boot">対話式で切り分ける →</a>
+  </header>
+
+  <section class="all-steps" aria-labelledby="all-steps-title">
+    <h2 id="all-steps-title">切り分けの全手順</h2>
+    <p class="note">対話式と同じ分岐を、質問と解決手順のすべてで並べています。選択肢の項目から次の項目へ移動できます。</p>
+
+<article class="node question" id="node-p0">
+  <p class="kicker">質問</p>
+  <h3>自作PCで、電源は入るのに起動しない・ビープ音が鳴りますか？</h3>
+  <p class="help">ビープ音＝GPU故障とは限りません。安く試せる対処から順に切り分けます（ビープコードの意味はマザーボードのマニュアルで要確認）。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-p1">ビープ音が鳴る</a></li>
+    <li><a href="#node-pBasic">電源は入るが画面が出ない（ビープなし）</a></li>
+    <li><a href="#node-pOther">別の自作PCトラブル</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-p1">
+  <p class="kicker">質問</p>
+  <h3>ビープ音のパターンは？</h3>
+  <p class="help">メーカーで意味が違うことがあります。長音1＋短音2は映像（VGA）系の定番。マザーのマニュアルやビープ一覧で確認を。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-pVga">長音1＋短音2（映像・VGA系）</a></li>
+    <li><a href="#node-pBasic">その他のパターン／よく分からない</a></li>
+    <li><a href="#node-pBeep">ビープ音の意味を一覧で見たい</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-pBasic">
+  <p class="kicker">質問</p>
+  <h3>まず基本の切り分けをします（安く確実）</h3>
+  <ol class="steps">
+    <li>CPU補助電源（8ピン）を差し直す</li>
+    <li>メモリを1枚だけにして起動テスト</li>
+    <li>GPUを一度外して再装着</li>
+    <li>CMOSクリア（マザーボードのボタン電池を抜く）</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-pWin">これで直った</a></li>
+    <li><a href="#node-pVga">変わらない</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-pOther">
+  <p class="kicker">解決手順</p>
+  <h3>このナビは「起動時のビープ音・画面が出ない」向けです</h3>
+  <p class="text2">組み立て全体や他のトラブルは、はじめての自作PCまとめ（ハブ記事）が地図になります。</p>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/nae5cdc6a50f1" target="_blank" rel="noopener noreferrer">↗ はじめての自作PCまとめ</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-pVga">
+  <p class="kicker">質問</p>
+  <h3>受け取り側（モニター・ケーブル・中継機器）を疑います</h3>
+  <p class="help">元記事の構成では、モニターやケーブルを確認したあとにHDMIセレクターを挟むと再発しなくなりました。ただし、EDIDや信号タイミングが原因だったかは未検証の仮説です。まず別ポート、既知正常なケーブル、別モニターで切り分けます。</p>
+  <ol class="steps">
+    <li>モニターの入力ポートを変える（HDMI1／HDMI2／DisplayPort）</li>
+    <li>ケーブルを別規格・別メーカーに交換する</li>
+    <li>可能なら別のモニターで試す</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-pWin">これで直った</a></li>
+    <li><a href="#node-pSelector">まだ鳴る／画面が出ない</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-pBeep">
+  <p class="kicker">解決手順</p>
+  <h3>ビープ音の意味（早見）</h3>
+  <p class="help">BIOSメーカーで意味が異なります。回数・長短・繰り返しを正確に数えてから、マザーボードのマニュアルで最終確認を。</p>
+  <ol class="steps">
+    <li>AWARD系｜短音1回: 正常起動（問題なし）</li>
+    <li>AWARD系｜長音1＋短音2: グラフィック（VGA）エラー ← 今回の本命</li>
+    <li>AWARD系｜長音1＋短音1: メインメモリ（RAM）エラー</li>
+    <li>AWARD系｜短音2回: CMOS（設定）エラー</li>
+    <li>AWARD系｜長音の連続: メモリの接続不良・破損</li>
+    <li>AWARD系｜短音の連続: 電源供給のエラー</li>
+    <li>AMI系｜長音1回: 正常（AWARDと逆なので注意）／短音くり返し: メモリ系</li>
+  </ol>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n2c9286a10d3e" target="_blank" rel="noopener noreferrer">↗ ビープ音トラブルの記事</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="#node-pVga">VGA系だった → 映像側を切り分ける</a></li>
+    <li><a href="#node-pBasic">まず基本の切り分けへ</a></li>
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-pWin">
+  <p class="kicker">解決手順</p>
+  <h3>解決しました。おつかれさまでした。</h3>
+  <p class="text2">ビープ音＝GPU故障とは限りません。モニター・ケーブル・中継機器を含めて一項目ずつ切り分けます。HDMIセレクターを挟んだ構成で再発しなくなった場合も、原因がEDIDや信号タイミングだったとは確定していません。</p>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n2c9286a10d3e" target="_blank" rel="noopener noreferrer">↗ 元記事で全手順を見る</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-pSelector">
+  <p class="kicker">解決手順</p>
+  <h3>HDMIセレクターで追加検証する</h3>
+  <p class="text2">切替器を挟むのは、映像経路を変えて反応を見る切り分けの一例です。元記事の構成ではその後再発しなくなりましたが、EDIDや信号タイミング説は未検証で、一般的な原因・解決策とは断定できません。改善しない場合は切替器を外し、マザーボード公式の診断へ進んでください。</p>
+  <ol class="steps">
+    <li>モニターとPCの間にHDMIセレクターを挟む</li>
+    <li>起動してビープ音・表示を確認する</li>
+  </ol>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="#node-pWin">解消した！</a></li>
+    <li><a href="#node-pBios">まだダメ</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-pBios">
+  <p class="kicker">解決手順</p>
+  <h3>マニュアルを確認してから行う最終段階</h3>
+  <ol class="steps">
+    <li>CMOSクリアはPCの電源を切ってコンセントを抜き、マザーボードの説明書にある端子と手順で行う</li>
+    <li>BIOS更新はマザーボードの正確な型番・リビジョンに一致する公式ファイルだけを使い、安定電源とBitLocker回復キーを準備して、説明書どおりに行う</li>
+    <li>画面が出ない、型番を確認できない、更新中の電源断が心配な場合は更新を行わず、販売店・メーカー・修理業者へ相談する</li>
+    <li>切り分け後も改善しない場合に、GPUの交換や保証対応を検討する</li>
+  </ol>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n2c9286a10d3e" target="_blank" rel="noopener noreferrer">↗ ビープ音トラブルの記事</a></li>
+    <li><a href="https://note.com/yzrswork/n/nae5cdc6a50f1" target="_blank" rel="noopener noreferrer">↗ はじめての自作PCまとめ</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+  </section>
+
+  <footer class="page-foot">
+    <p><a class="cta" href="/fixit/#pc-boot">対話式で切り分ける →</a></p>
+    <p class="footer-meta">Amazonのアソシエイトとして、や印工務店は適格販売により収入を得ています。</p>
+    <p class="footer-meta"><a href="/">道具箱トップ</a> ・ <a href="/fixit/">直し方ナビ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/about/">運営者について</a></p>
+    <p class="footer-meta">© や印工務店 / yzrswork — 直し方ナビ</p>
+  </footer>
+</main>
+</body>
+</html>
