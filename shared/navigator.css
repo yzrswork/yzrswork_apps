@@ -368,6 +368,11 @@
   color: #fff;
 }
 
+/* 本文中の素のリンクは強調色。下のボタン型リンク（.pick a など）と詳細度が同じなので、ボタンの規則より前に置く（後ろに置くとボタンの文字が強調色になり、青地で読めなくなる）。 */
+.yapps-navigator a:not([class]) {
+  color: var(--terracotta);
+}
+
 .yapps-navigator :is(.p-buy, .affiliate, .cc-accept, .cc-buy, .model-accept, .model-buy, .pick a) {
   background: var(--action);
   color: #fff;
@@ -379,10 +384,6 @@
 
 .yapps-navigator .yapps-nav-result .card {
   border-top-color: var(--rule);
-}
-
-.yapps-navigator a:not([class]) {
-  color: var(--terracotta);
 }
 
 .yapps-navigator .fold {
