@@ -13,7 +13,7 @@
   "manifestHref": "./manifest.webmanifest",
   "manifestFile": "manifest.webmanifest",
   "hasServiceWorker": true,
-  "swVersion": 19,
+  "swVersion": 20,
   "assets": [
     "./",
     "./index.html",
@@ -48,6 +48,10 @@
     "href": "../",
     "text": "← 道具箱（ほかの実用ツール）"
   },
+  "treePages": [
+    "yahoo-mail",
+    "aux-no-sound"
+  ],
   "robots": null,
   "applicationCategory": "UtilitiesApplication",
   "analyticsSrc": "../analytics.js",

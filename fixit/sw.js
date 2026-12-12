@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fixit-v19';
+const CACHE_NAME = 'fixit-v20';
 const CACHE_PREFIX = 'fixit-';
 const ASSETS = [
   './',
