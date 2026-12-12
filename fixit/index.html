@@ -354,12 +354,20 @@
   }
   .ext-link:hover { color: var(--terracotta); border-color: var(--terracotta); }
   .ext-link .lab { font-family: var(--mono); font-size: 11px; color: var(--muted); }
-  .tools { margin-top: 16px; }
-  .tools-lead { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-  .ext-link.tool .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .tools { margin-top: 16px; padding: 14px 16px; background: var(--card); border: 1px solid var(--rule-soft); border-radius: 12px; }
+  .tools-title { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .tool-list { list-style: none; margin: 0; padding: 0; }
+  .tool-list li { padding: 10px 0; border-top: 1px dashed var(--rule-soft); }
+  .tool-list li:first-child { border-top: 0; padding-top: 4px; }
+  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .tool-link:hover .tool-name { color: var(--terracotta-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .tool-link .lab[data-ad-label] { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .tool-reason { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+  .tools-deals { margin: 12px 0 0; font-size: 13px; }
+  .tools-deals a { color: var(--terracotta-deep); }
   .onepage { margin: 16px 0 0; font-size: 13px; }
   .onepage a { color: var(--terracotta-deep); }
-  .ext-link.tool .lab[data-ad-label] { flex-shrink: 0; border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
   .affiliate {
     display: block;
     background: var(--action);
@@ -1213,6 +1221,24 @@ function amazonUrl(keyword) {
   return window.yzrsAffiliate.searchUrl(keyword);
 }
 
+/* ---------- 道具箱（解決手順の「直すのに使った道具」） ---------- */
+// 商品は承認済み・実使用（evidence.level が used）のものだけ。リンクの先頭に「広告」、
+// 次に商品名、評価ラベル、推薦理由の1行を出す。URL・rel・計測属性は affiliate.js の urlFor のまま。
+function toolBoxHtml(treeId, node) {
+  if (!node.tools || !node.tools.length || !window.yzrsAffiliate) return '';
+  let items = '';
+  node.tools.slice(0, 2).forEach((key) => {
+    const p = window.yzrsAffiliate.getProduct(key);
+    if (!p || p.ownerReview !== 'approved' || !p.evidence || p.evidence.level !== 'used') return;
+    let url;
+    try { url = window.yzrsAffiliate.urlFor(key); } catch (e) { return; }
+    const evidence = window.yzrsAffiliate.evidenceLabels[p.evidence.level] || '実使用';
+    items += `<li><a class="tool-link" href="${esc(url)}" data-product-key="${esc(key)}" data-track-label="${esc(key)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">${esc(p.label)}</span><span class="tag">${esc(evidence)}</span></a><p class="tool-reason">${esc(p.recommendationReason || '')}</p></li>`;
+  });
+  if (!items) return '';
+  return `<div class="tools"><div class="tools-title">直すのに使った道具</div><ul class="tool-list">${items}</ul><p class="tools-deals"><a href="../deals/?yzrs_ref=fixit-${esc(treeId)}-deals">工房の道具箱を見る →</a></p></div>`;
+}
+
 /* ---------- レンダリング ---------- */
 function renderHome() {
   lockedTree = null;
@@ -1306,18 +1332,8 @@ function renderNode(tree, node) {
     html += '</ol>';
   }
 
-  // 手順で使う道具（解決手順のみ・承認済みかつ実使用の商品だけ、最大2件）
-  if (isSolution && node.tools && node.tools.length && window.yzrsAffiliate) {
-    let toolsHtml = '';
-    node.tools.slice(0, 2).forEach((key) => {
-      const p = window.yzrsAffiliate.getProduct(key);
-      if (!p || p.ownerReview !== 'approved' || !p.evidence || p.evidence.level !== 'used') return;
-      let url;
-      try { url = window.yzrsAffiliate.urlFor(key); } catch (e) { return; }
-      toolsHtml += `<a class="ext-link tool" href="${esc(url)}" data-product-key="${esc(key)}" data-track-label="${esc(key)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span>${esc(p.label)}<span class="tag">${esc(window.yzrsAffiliate.evidenceLabels[p.evidence.level] || '実使用')}</span></a><br>`;
-    });
-    if (toolsHtml) html += `<div class="tools"><div class="tools-lead">次にやること：手順で使う道具</div>${toolsHtml}</div>`;
-  }
+  // 解決手順の「直すのに使った道具」箱（承認済みかつ実使用の商品だけ、最大2件）
+  if (isSolution) html += toolBoxHtml(current.treeId, node);
 
   // 選択肢
   if (node.options && node.options.length) {

@@ -447,6 +447,14 @@ function renderCatalog(catalog) {
     lines.push('</div>');
   }
 
+  // 工房の道具箱(DEALS)への入口。ツール一覧の末尾、説明ボックスの前に置く。
+  lines.push('');
+  lines.push('<section class="deals-band" aria-labelledby="deals-band-title">');
+  lines.push('  <h2 id="deals-band-title">工房の道具箱</h2>');
+  lines.push('  <p>工房で実際に使っている道具と、選び方の根拠をまとめた棚です。</p>');
+  lines.push('  <a href="./deals/?yzrs_ref=apps-top-deals">道具箱の棚を見る →</a>');
+  lines.push('</section>');
+
   return lines.map((line) => (line ? `  ${line}` : '')).join('\n');
 }
 
@@ -930,7 +938,8 @@ function main() {
       const compatibility = note.replace(/^YZRS実使用品。/, '');
       const sources = p.relatedArticles.map(article => `<li><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(article.label)}（新しいタブ）">${escapeHtml(article.label)}</a></li>`).join('');
       const image = `<a data-commerce-image="${escapeHtml(key)}" data-amazon-href="${escapeHtml(url)}" href="${escapeHtml(url)}" hidden target="_blank" rel="noopener noreferrer sponsored nofollow" aria-label="${escapeHtml(p.label)}の商品画像をAmazonで確認（新しいタブ）"><img alt="" decoding="async" /></a>`;
-      return `<article class="commerce-card" data-deals-card="${escapeHtml(key)}" data-deals-use="${escapeHtml(p.useCases.join(' '))}">
+      // data-ad-labeled: 商品枠の先頭の「広告」タグが、枠内のAmazonリンク全体の表示を担う。analytics.js はこの枠内にバッジを重ねない。
+      return `<article class="commerce-card" data-deals-card="${escapeHtml(key)}" data-deals-use="${escapeHtml(p.useCases.join(' '))}" data-ad-labeled>
 <p class="commerce-ad-label">広告</p>
 <div class="commerce-identification"><div class="commerce-heading">${image}<div class="commerce-title"><h2>${escapeHtml(p.label)}</h2><p class="commerce-trust">${escapeHtml(EVIDENCE_LABELS[p.evidence.level])}</p></div></div><p class="commerce-use">用途：${escapeHtml(uses)}</p><p class="commerce-spec">${escapeHtml(p.specSummary)}</p>${leadWarning ? `<p class="commerce-warning"><strong>注意：</strong>${escapeHtml(leadWarning)}</p>` : compatibility ? `<p class="commerce-compatibility">${escapeHtml(compatibility)}</p>` : ''}</div>
 <div class="commerce-purchase"><div data-commerce-slot="${escapeHtml(key)}" hidden></div><a href="${escapeHtml(url)}" data-commerce-cta="${escapeHtml(key)}" aria-label="${escapeHtml(p.label)}をAmazonで確認（新しいタブ）" target="_blank" rel="noopener noreferrer sponsored nofollow">Amazonで詳細を見る</a></div>

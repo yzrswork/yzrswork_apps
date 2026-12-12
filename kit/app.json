@@ -13,7 +13,7 @@
   "manifestHref": "./manifest.webmanifest",
   "manifestFile": "manifest.webmanifest",
   "hasServiceWorker": true,
-  "swVersion": 25,
+  "swVersion": 26,
   "assets": [
     "./",
     "./index.html",

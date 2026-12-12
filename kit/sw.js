@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kit-v25';
+const CACHE_NAME = 'kit-v26';
 const CACHE_PREFIX = 'kit-';
 const ASSETS = [
   './',

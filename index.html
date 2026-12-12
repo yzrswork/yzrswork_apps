@@ -114,6 +114,11 @@
   a.app .name{font-size:1rem; font-weight:700; color:var(--ink)}
   a.app .desc{max-width:72ch; overflow-wrap:anywhere; margin:3px 0 0; color:var(--muted); font-size:.82rem; line-height:1.65}
 
+  .deals-band{margin:24px 0 0; padding:14px 18px; background:var(--card); border:1px solid var(--line); border-radius:12px}
+  .deals-band h2{margin:0; font-size:1rem; font-weight:700}
+  .deals-band p{margin:4px 0 6px; font-size:.82rem; color:var(--muted); line-height:1.65}
+  .deals-band a{display:inline-flex; align-items:center; min-height:44px; font-size:.88rem; font-weight:700; color:var(--action-deep); text-decoration:none}
+  .deals-band a:hover{text-decoration:underline; text-underline-offset:3px}
   .note-cta{display:flex; align-items:center; justify-content:center; min-height:48px; text-align:center; text-decoration:none; background:var(--raised); color:var(--sub); border:1px solid var(--sub); padding:10px 14px; border-radius:8px; font-weight:700; margin-top:26px}
   .note-cta:hover{background:var(--sub-tint)}
   .muted{color:var(--muted); font-size:.78rem}
@@ -208,6 +213,12 @@
       <p class="desc">タップの下穴、ボルトのバカ穴、木ねじの下穴。ねじのサイズを選ぶだけで開けるドリル径がわかる早見ナビ。</p>
     </a>
   </div>
+
+  <section class="deals-band" aria-labelledby="deals-band-title">
+    <h2 id="deals-band-title">工房の道具箱</h2>
+    <p>工房で実際に使っている道具と、選び方の根拠をまとめた棚です。</p>
+    <a href="./deals/?yzrs_ref=apps-top-deals">道具箱の棚を見る →</a>
+  </section>
 <!-- BUILD:CATALOG:END -->
 
   <section class="about-detail" aria-labelledby="about-tools">

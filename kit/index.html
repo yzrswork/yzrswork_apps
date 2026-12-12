@@ -202,6 +202,7 @@
   .item .it-basis.basis-article { color: var(--action-deep); border-color: var(--action); background: var(--paper-2); }
   .item .it-basis.basis-spec { color: var(--muted); }
   .item .it-why { font-size: 13px; color: var(--muted); margin: 5px 0 8px; }
+  .item .it-product-reason { font-size: 12.5px; color: var(--ink-soft); line-height: 1.6; margin: 4px 0 6px; }
   .item .it-label {
     display: block; margin-bottom: 2px; font-family: var(--mono); font-size: 10px;
     font-weight: 600; letter-spacing: 0.06em; color: var(--terracotta);
@@ -327,7 +328,10 @@
   .cart-item .ci-actions { display: flex; gap: 6px; flex-shrink: 0; }
   .cart-empty { font-size: 13px; color: var(--muted); padding: 20px 0; text-align: center; }
   .mini { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; color: var(--ink); text-decoration: none; }
-  .mini.buy { background: var(--action); color: #fff; border-color: var(--action); }
+  .mini.buy { background: var(--action); color: #fff; border-color: var(--action); white-space: nowrap; }
+  .mini .lab[data-ad-label] { flex-shrink: 0; margin-right: 6px; padding: 0 4px; border: 1px solid currentColor; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 400; line-height: 1.5; white-space: nowrap; }
+  .kit-deals { margin: 10px 0 0; font-size: 13px; }
+  .kit-deals a { color: var(--action-deep); }
   .mini.del { color: var(--terracotta); }
   .modal .m-row { display: flex; gap: 10px; margin-top: 16px; }
   .modal .m-row { flex-wrap: wrap; }
@@ -370,6 +374,7 @@
     </section>
 
     <div class="yapps-nav-result" id="list"></div>
+    <p class="kit-deals"><a href="../deals/?yzrs_ref=kit-deals">工房の道具箱を見る →</a></p>
 
     <details class="fold buying-guide yapps-nav-support"><summary>買う前の考え方<span class="fold-sub">選ぶ基準・ラベルの読み方</span></summary><div class="fold-body">
       <div class="group-head"><span class="g-jp">道具を選ぶ基準</span><span class="g-en">Before buying</span></div>
@@ -446,7 +451,7 @@
   <div class="modal-bg" id="cart-bg" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
       <h2 id="cart-title">買い物リスト</h2>
-      <p class="m-sub">リストに追加した候補だけ、1項目につき1つの「Amazonで確認」から検索できます。価格・在庫・販売元・配送予定・最新仕様は購入時に確認してください。</p>
+      <p class="m-sub">リストに追加した候補だけ、1項目につき1つのAmazonリンクから確認できます。価格・在庫・販売元・配送予定・最新仕様は購入時に確認してください。</p>
       <div id="cart-items"></div>
       <div class="m-row">
         <button id="copyList">リストをコピー</button>
@@ -550,13 +555,30 @@ function itemAmazonUrl(item) {
   return item.asin ? amazonProductUrl(item.asin) : amazonUrl(item.kw);
 }
 function itemAmazonLabel(item) {
-  return catalogProduct(item) || item.asin ? 'Amazonで商品を見る' : 'Amazonで探す';
+  return catalogProduct(item) || item.asin ? 'Amazonで詳細を見る' : 'Amazonで探す';
 }
 function itemPickLabel(item) {
   const p = catalogProduct(item);
   return p ? p.label : item.pick;
 }
-function basisLabel(item) { return BASIS_LABELS[item.basis] || BASIS_LABELS.spec; }
+/* 商品台帳に載っている行は、評価ラベルと推薦理由の1行も台帳の値を使う */
+const EVIDENCE_KEYS = { used: 'used', article: 'article', specification: 'spec' };
+function evidenceOf(item) {
+  const p = catalogProduct(item);
+  if (!p || !p.evidence) return null;
+  const key = EVIDENCE_KEYS[p.evidence.level] || 'spec';
+  return {
+    key,
+    label: window.yzrsAffiliate.evidenceLabels[p.evidence.level] || BASIS_LABELS[key],
+    reason: firstSentence(p.recommendationReason || '')
+  };
+}
+function firstSentence(text) {
+  const m = String(text).match(/^[^。]+。?/);
+  return m ? m[0] : String(text);
+}
+function basisKey(item) { const e = evidenceOf(item); return e ? e.key : (item.basis || 'spec'); }
+function basisLabel(item) { const e = evidenceOf(item); return e ? e.label : (BASIS_LABELS[item.basis] || BASIS_LABELS.spec); }
 function byId(id) { return ITEMS.find(i => i.id === id); }
 
 /* ---------- 2つの質問 ---------- */
@@ -639,10 +661,13 @@ function moreHtml(i) {
 }
 function itemHtml(i, showReason) {
   const st = stateOf(i.id);
+  const ev = evidenceOf(i);
+  const reasonLine = ev && ev.reason ? `<p class="it-product-reason">${esc(ev.reason)}</p>` : '';
   const tri = `<div class="tri" role="group" aria-label="${esc(i.title)}">${[['have', '持ってる'], ['buy', 'リストへ'], ['later', '今はいい']].map(([k, label]) =>
     `<button type="button" data-set="${k}" data-id="${i.id}"${k === 'buy' ? ` data-add="${i.id}"` : ''} aria-pressed="${st === k}">${label}</button>`).join('')}</div>`;
   if (st) {
-    return `<div class="item decided${st === 'have' ? ' owned' : ''}"><div class="it-top"><div class="it-title">${esc(i.title)}</div><span class="it-basis basis-${esc(i.basis || 'spec')}">${esc(basisLabel(i))}</span></div>
+    return `<div class="item decided${st === 'have' ? ' owned' : ''}"><div class="it-top"><div class="it-title">${esc(i.title)}</div><span class="it-basis basis-${esc(basisKey(i))}">${esc(basisLabel(i))}</span></div>
+      ${reasonLine}
       <details class="it-more"><summary>用途・選び方を見る</summary>
         <div class="it-why"><span class="it-label">用途</span>${esc(i.why)}</div>
         ${i.pick ? `<div class="it-reco"><span class="it-label">候補例</span><span class="pick">${esc(i.pick)}</span></div>` : ''}
@@ -654,8 +679,9 @@ function itemHtml(i, showReason) {
     <div class="item">
       <div class="it-top">
         <div class="it-title">${esc(i.title)}</div>
-        <span class="it-basis basis-${esc(i.basis || 'spec')}">${esc(basisLabel(i))}</span>
+        <span class="it-basis basis-${esc(basisKey(i))}">${esc(basisLabel(i))}</span>
       </div>
+      ${reasonLine}
       ${showReason ? `<span class="it-reason">${esc(laterReason(i))}</span>` : ''}
       <div class="it-why"><span class="it-label">用途</span>${esc(i.why)}</div>
       ${i.pick ? `<div class="it-reco"><span class="it-label">候補例</span><span class="pick">${esc(i.pick)}</span></div>` : ''}
@@ -787,7 +813,7 @@ function cartRowsHtml() {
       <div class="cart-item">
         <div><div class="ci-name">${esc(i.title)}［${esc(basisLabel(i))}］</div><div class="ci-pick">${esc(itemPickLabel(i))}</div></div>
         <div class="ci-actions">
-          <a class="mini buy" href="${esc(itemAmazonUrl(i))}" data-item-key="kit-${esc(i.id)}" data-track-label="${esc(i.title)}" target="_blank" rel="noopener sponsored nofollow">${esc(itemAmazonLabel(i))}</a>
+          <a class="mini buy" href="${esc(itemAmazonUrl(i))}" data-item-key="kit-${esc(i.id)}" data-track-label="${esc(i.title)}" target="_blank" rel="noopener sponsored nofollow"><span class="lab" data-ad-label>広告</span>${esc(itemAmazonLabel(i))}</a>
           <button class="mini del" data-del="${i.id}">外す</button>
         </div>
       </div>`;

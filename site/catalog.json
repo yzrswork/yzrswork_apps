@@ -549,6 +549,67 @@
             "description": "YZRS実使用品(電子工作vol.2で紹介)。対応機種FX-600 / FX-601 / PRESTO / DASHに基づく推薦です。",
             "sourceUrl": "https://www.hakko.com/japan/products/hakko_fh300.html"
           }
+        },
+        "print-bambu-a1-mini": {
+          "kind": "product",
+          "label": "Bambu Lab A1 mini 3Dプリンター",
+          "maker": "Bambu Lab",
+          "model": "A1 mini",
+          "asin": "B0CRYJBKQQ",
+          "category": "3dprint",
+          "specSummary": "造形サイズ180×180×180mm / オートキャリブレーション",
+          "note": "工房で使用中（購入先は公式ストアの記録あり。Amazonで買ったとは書かない）。",
+          "sourceUrl": "https://bambulab.com/ja/a1-mini",
+          "lastVerified": "2026-12-13",
+          "ownerReview": "pending",
+          "tags": [
+            "3d-printer"
+          ],
+          "useCases": [
+            "maker"
+          ],
+          "recommendationReason": "工房の3Dプリントの主力機です。収納用のフックや治具を、この機械で何度も刷っています。",
+          "displayOn": [
+            "deals"
+          ],
+          "relatedArticles": [],
+          "evidence": {
+            "level": "used",
+            "description": "工房で使用中。Vault の print-lab（2026-HW-19）の印刷記録に基づく。",
+            "sourceUrl": "https://bambulab.com/ja/a1-mini"
+          },
+          "enabled": false
+        },
+        "print-bambu-pla-basic": {
+          "kind": "product",
+          "label": "Bambu Lab PLA Basic フィラメント 1kg",
+          "maker": "Bambu Lab",
+          "model": "PLA Basic",
+          "asin": "B0CGQYRSNT",
+          "category": "3dprint",
+          "specSummary": "PLA / 1.75mm / 1kg",
+          "note": "工房で使用中。",
+          "sourceUrl": "https://bambulab.com/ja/filament/pla-basic",
+          "lastVerified": "2026-12-13",
+          "ownerReview": "pending",
+          "tags": [
+            "filament",
+            "pla"
+          ],
+          "useCases": [
+            "maker"
+          ],
+          "recommendationReason": "A1 miniで普段使いしているPLAです。収納用の部品を刷るのに使っています。",
+          "displayOn": [
+            "deals"
+          ],
+          "relatedArticles": [],
+          "evidence": {
+            "level": "used",
+            "description": "工房で使用中。Vault の print-lab（2026-HW-19）の印刷記録に基づく。",
+            "sourceUrl": "https://bambulab.com/ja/filament/pla-basic"
+          },
+          "enabled": false
         }
       }
     },
@@ -912,7 +973,8 @@
       "themeColor": "#f0ebe3",
       "robots": "noindex, follow",
       "schemaType": "CollectionPage",
-      "tokensHref": "../shared/tokens.css"
+      "tokensHref": "../shared/tokens.css",
+      "analyticsSrc": "../analytics.js"
     }
   ],
   "retiredApps": [
