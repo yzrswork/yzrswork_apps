@@ -22,6 +22,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commerceProjection } from './commerce-catalog.mjs';
 import { renderFixitTreePages } from './fixit-trees.mjs';
+import { renderAdsenseHead } from './adsense.mjs';
 import { SITEBAR_START, SITEBAR_END, renderSitebar } from './sitebar.mjs';
 import { matchesMemory, isCommerceProduct, EVIDENCE_LABELS } from '../shared/commerce-policy.js';
 
@@ -182,17 +183,7 @@ function renderManifest(app) {
 }
 
 // --- AdSense / <head> 生成 ---
-function renderAdsenseHead(catalog) {
-  const adsense = catalog.site.adsense;
-  if (!adsense?.client || !adsense?.publisherId || !adsense?.certificationAuthorityId) {
-    throw new Error('site.adsense の client / publisherId / certificationAuthorityId が必要');
-  }
-  return [
-    `<meta name="google-adsense-account" content="${adsense.client}" />`,
-    `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.client}"`,
-    `     crossorigin="anonymous"></script>`,
-  ].join('\n');
-}
+// renderAdsenseHead は scripts/adsense.mjs（直し方ナビの1ページ版と共用）。
 
 function renderAdsTxt(catalog) {
   const adsense = catalog.site.adsense;
@@ -956,7 +947,7 @@ function main() {
     html = replaceMarked(html, SITEBAR_START, SITEBAR_END, renderSitebar());
     const cards = Object.entries(commerce.products).filter(([, p]) => p.displayOn.includes('deals')).map(([key, p]) => {
       const url = `https://www.amazon.co.jp/dp/${p.asin}?tag=${encodeURIComponent(commerce.config.associateTag)}`;
-      const uses = p.useCases.map(use => ({ game: 'ゲーム', creative: '制作・動画編集', ai: 'ローカルAI', web: 'ブラウジング・文書作業', maker: '電子工作', repair: '修理', storage: '大容量保存', archive: 'アーカイブ' })[use] || use).join(' / ');
+      const uses = p.useCases.map(use => ({ game: 'ゲーム', creative: '制作・動画編集', ai: 'ローカルAI', web: 'ブラウジング・文書作業', maker: '電子工作', repair: '修理', print: '3Dプリント', storage: '大容量保存', archive: 'アーカイブ' })[use] || use).join(' / ');
       const note = p.note || '';
       // Keep hazard/action visible from canonical notes; retain the full note in details.
       const leadWarning = p.tags.includes('lead-containing')

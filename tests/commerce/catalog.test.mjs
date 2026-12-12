@@ -104,9 +104,9 @@ test('static Deals: ordered rows keep judgment and safety visible; full rational
   assert.match(html, /Sn60\/Pb40/); assert.match(html, /鉛入りはんだ/);
   assert.ok(!html.includes('undefined / undefined / undefined'));
   assert.ok(!html.includes('manifest.webmanifest')); assert.ok(!html.includes('serviceWorker'));
-  assert.match(html, /noindex, follow/); assert.ok(!html.includes('commerce-price'));
+  assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/); assert.ok(!html.includes('commerce-price'));
   assert.doesNotMatch(html, /"@type":\s*"(?:Product|Offer|WebApplication)"/);
-  assert.ok(!readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8').includes('/deals/'));
+  assert.ok(readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://apps.yzrswork.com/deals/</loc>'));
 });
 test('static Deals: every product box opens with a 広告 label before any Amazon link (stealth-marketing disclosure)', () => {
   const html = readFileSync(new URL('../../deals/index.html', import.meta.url), 'utf8');

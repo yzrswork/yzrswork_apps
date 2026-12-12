@@ -526,9 +526,9 @@
             }
           ],
           "lastVerified": "2026-10-30",
-          "ownerReview": "approved",
-          "enabled": true,
-          "ownerReviewedAt": "2026-10-30",
+          "ownerReview": "rejected",
+          "enabled": false,
+          "ownerReviewedAt": "2026-12-13",
           "label": "HAKKO FH300-81 こて台（FX-600 / FX-601 / PRESTO / DASH用）",
           "maker": "HAKKO",
           "model": "FH300-81",
@@ -538,15 +538,15 @@
             "compatible": "FX-600/FX-601/PRESTO/DASH"
           },
           "specSummary": "FX-600 / FX-601 / PRESTO / DASH対応 / クリーニングスポンジ付き",
-          "note": "YZRS実使用品。FX600Aと組み合わせて使っている。対応機種を確認してから選ぶ。",
+          "note": "2026-12-13 Owner判断で掲載をやめ、実使用のFX600A（solder-hakko-fx600a）に差し替え。実使用の根拠が記録にないため。",
           "sourceUrl": "https://www.hakko.com/japan/products/hakko_fh300.html",
           "recommendationReason": "FX600Aなどのペン型はんだごてを安全に置いておくための、こて台の候補です。はんだごてと一緒に最初から揃えると楽で、YZRSでもFX600Aと組み合わせて使っています。",
           "displayOn": [
             "deals"
           ],
           "evidence": {
-            "level": "used",
-            "description": "YZRS実使用品(電子工作vol.2で紹介)。対応機種FX-600 / FX-601 / PRESTO / DASHに基づく推薦です。",
+            "level": "article",
+            "description": "電子工作vol.2の推薦リンクのみ。実使用の記録はない（2026-12-13 Owner確認）。",
             "sourceUrl": "https://www.hakko.com/japan/products/hakko_fh300.html"
           }
         },
@@ -558,27 +558,37 @@
           "asin": "B0CRYJBKQQ",
           "category": "3dprint",
           "specSummary": "造形サイズ180×180×180mm / オートキャリブレーション",
-          "note": "工房で使用中（購入先は公式ストアの記録あり。Amazonで買ったとは書かない）。",
+          "note": "工房で使用中（AMS liteなしの単体構成）。",
           "sourceUrl": "https://bambulab.com/ja/a1-mini",
           "lastVerified": "2026-12-13",
-          "ownerReview": "pending",
+          "ownerReview": "approved",
           "tags": [
             "3d-printer"
           ],
           "useCases": [
-            "maker"
+            "print"
           ],
           "recommendationReason": "工房の3Dプリントの主力機です。収納用のフックや治具を、この機械で何度も刷っています。",
           "displayOn": [
             "deals"
           ],
-          "relatedArticles": [],
+          "relatedArticles": [
+            {
+              "label": "Bambu Lab A1 miniを導入した（PRINT:LAB 第1回）",
+              "url": "https://note.com/yzrswork/n/n7a128b1f1587"
+            },
+            {
+              "label": "A1 miniにコンクリ平板を増設して円定規を印刷した（PRINT:LAB 第2回）",
+              "url": "https://note.com/yzrswork/n/n1fd2a0496c3d"
+            }
+          ],
           "evidence": {
             "level": "used",
-            "description": "工房で使用中。Vault の print-lab（2026-HW-19）の印刷記録に基づく。",
+            "description": "YZRS実使用品。工房の3Dプリント（noteの連載 PRINT:LAB）の印刷記録に基づく推薦です。",
             "sourceUrl": "https://bambulab.com/ja/a1-mini"
           },
-          "enabled": false
+          "enabled": true,
+          "ownerReviewedAt": "2026-12-13"
         },
         "print-bambu-pla-basic": {
           "kind": "product",
@@ -591,25 +601,31 @@
           "note": "工房で使用中。",
           "sourceUrl": "https://bambulab.com/ja/filament/pla-basic",
           "lastVerified": "2026-12-13",
-          "ownerReview": "pending",
+          "ownerReview": "approved",
           "tags": [
             "filament",
             "pla"
           ],
           "useCases": [
-            "maker"
+            "print"
           ],
           "recommendationReason": "A1 miniで普段使いしているPLAです。収納用の部品を刷るのに使っています。",
           "displayOn": [
             "deals"
           ],
-          "relatedArticles": [],
+          "relatedArticles": [
+            {
+              "label": "Bambu Lab A1 miniを導入した（PRINT:LAB 第1回）",
+              "url": "https://note.com/yzrswork/n/n7a128b1f1587"
+            }
+          ],
           "evidence": {
             "level": "used",
-            "description": "工房で使用中。Vault の print-lab（2026-HW-19）の印刷記録に基づく。",
+            "description": "YZRS実使用品。A1 miniでの印刷記録（noteの連載 PRINT:LAB）に基づく推薦です。",
             "sourceUrl": "https://bambulab.com/ja/filament/pla-basic"
           },
-          "enabled": false
+          "enabled": true,
+          "ownerReviewedAt": "2026-12-13"
         }
       }
     },
@@ -960,9 +976,8 @@
     {
       "slug": "deals",
       "name": "YZRS DEALS",
-      "readmeDescription": "承認済み推薦品の用途・推薦理由と、Amazonの取得時価格を掲載。noindex。",
+      "readmeDescription": "承認済み推薦品の用途・推薦理由と、Amazonの取得時価格を掲載。",
       "readmeOrder": 30,
-      "sitemap": false,
       "managedHead": true,
       "title": "YZRS DEALS — 用途から選ぶ、おすすめの装備",
       "metaDescription": "YZRSの推薦理由と用途を起点に、承認済み商品のAmazon価格を確認する常設ページ。",
@@ -971,10 +986,10 @@
       "canonical": "https://apps.yzrswork.com/deals/",
       "ogImage": "https://apps.yzrswork.com/icons/og-deals.png?v=20261104",
       "themeColor": "#f8f9fb",
-      "robots": "noindex, follow",
       "schemaType": "CollectionPage",
       "tokensHref": "../shared/tokens.css",
-      "analyticsSrc": "../analytics.js"
+      "analyticsSrc": "../analytics.js",
+      "sitemapPriority": 0.6
     }
   ],
   "retiredApps": [

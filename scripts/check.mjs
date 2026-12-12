@@ -284,9 +284,10 @@ for (const page of catalog.pages) {
   }
   if (page.slug === 'deals') {
     const html = read(join(ROOT, page.slug, 'index.html'));
-    if (page.sitemap !== false || !html.includes('noindex, follow') ||
+    // 2026-12-13 Owner判断で索引に載せる。価格は取得時の値なので、Offer の構造化データは出さない。
+    if (page.sitemap === false || /<meta name="robots" content="[^"]*noindex/.test(html) ||
         !html.includes('https://apps.yzrswork.com/deals/') || html.includes('"@type": "WebApplication"') ||
-        html.includes('"@type": "Offer"')) fail('Phase 0 Deals must be noindex, Apps canonical, and have no Offer markup');
+        html.includes('"@type": "Offer"')) fail('Deals must be indexable, in the sitemap, Apps canonical, and have no Offer markup');
   }
 }
 
@@ -782,7 +783,7 @@ for (const app of catalog.retiredApps) {
 // --- 直し方ナビの静的ページ(fixit/<key>/) ---
 // 対話式の1ページ版への導線(ONE_PAGE_TREES)と treePages が一致すること、
 // canonicalが自分自身であること、sitemapに載ること、H1が1つであること、
-// Amazonリンクは先頭に静的な「広告」ラベルを持つこと、AdSenseを載せないことを確かめる。
+// Amazonリンクは先頭に静的な「広告」ラベルを持つこと、AdSense を載せること（2026-12-13 Owner判断）を確かめる。
 const oneParam = read(join(ROOT, 'fixit', 'index.html')).match(/const ONE_PAGE_TREES = \[([^\]]*)\];/);
 const oneRef = oneParam ? [...oneParam[1].matchAll(/'([^']+)'/g)].map((match) => match[1]) : null;
 if (!oneRef || JSON.stringify([...oneRef].sort()) !== JSON.stringify([...fixitTreeKeys].sort())) {
@@ -804,6 +805,7 @@ for (const key of fixitTreeKeys) {
     fail(`canonicalが自分自身でない: ${label}`);
   }
   if (!sitemap.includes(`<loc>${expectedUrl}</loc>`)) fail(`sitemapに未掲載: ${label}`);
+  if (!html.includes(expectedAdsenseMeta) || !html.includes(expectedAdsenseScript)) fail(`AdSense確認コードがない: ${label}`);
   if (count(visible, /<h1\b[^>]*>/gi) !== 1) fail(`h1は1件必要: ${label}`);
   // 「ほかの困りごと」の節は、自分以外の切り分けすべてへのリンクを持ち、自分自身へのリンクは持たない。
   const otherTrees = visible.match(/<section class="other-trees"[\s\S]*?<\/section>/);
@@ -819,7 +821,6 @@ for (const key of fixitTreeKeys) {
   const amazonAnchors = [...html.matchAll(/<a\b[^>]*\bhref=["']https:\/\/www\.amazon\.co\.jp\//gi)].length;
   const labelled = [...html.matchAll(/<a\b[^>]*\bhref=["']https:\/\/www\.amazon\.co\.jp\/[^"']*["'][^>]*>(?=<span class="lab" data-ad-label>広告<\/span>)/gi)].length;
   if (amazonAnchors !== labelled) fail(`Amazonリンクの先頭に「広告」ラベルがない: ${label}`);
-  if (/adsbygoogle|googlesyndication/.test(html)) fail(`直し方ナビの静的ページにAdSenseを載せない: ${label}`);
   if (!html.includes('src="../../analytics.js"') || !html.includes('src="../../affiliate.js"')) {
     fail(`analytics.js / affiliate.js の読み込みがない: ${label}`);
   }
