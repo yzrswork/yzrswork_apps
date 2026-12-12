@@ -209,18 +209,19 @@ function renderNodeArticle(treeKey, id, node, catalog) {
   if (isSolution) {
     const shown = toolsFor(node, catalog);
     if (shown.length) {
+      // 対話式(fixit/index.html の toolBoxHtml)と同じ見出し・推薦理由の1行・リンク文言にそろえる。
       parts.push(`  <aside class="tools-box" aria-labelledby="tools-${escapeHtml(id)}">`);
-      parts.push(`    <h4 id="tools-${escapeHtml(id)}">この手順で使う道具</h4>`);
+      parts.push(`    <h4 id="tools-${escapeHtml(id)}">直すのに使った道具</h4>`);
       parts.push('    <ul class="tool-list">');
       for (const { key, product } of shown) {
         const url = amazonProductUrl(product.asin, catalog.site.affiliate.associateTag);
         const evidence = EVIDENCE_LABELS[product.evidence.level] || '実使用';
         parts.push(
-          `      <li><a class="tool-link" href="${escapeHtml(url)}" data-product-key="${escapeHtml(key)}" data-track-label="${escapeHtml(key)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">${escapeHtml(product.label)}</span><span class="tag">${escapeHtml(evidence)}</span></a></li>`
+          `      <li><a class="tool-link" href="${escapeHtml(url)}" data-product-key="${escapeHtml(key)}" data-track-label="${escapeHtml(key)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">${escapeHtml(product.label)}</span><span class="tag">${escapeHtml(evidence)}</span></a><p class="tool-reason">${escapeHtml(product.recommendationReason || '')}</p></li>`
         );
       }
       parts.push('    </ul>');
-      parts.push(`    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-${escapeHtml(treeKey)}-deals">工房の道具箱（Amazonの商品まとめ）</a></p>`);
+      parts.push(`    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-${escapeHtml(treeKey)}-deals">工房の道具箱を見る →</a></p>`);
       parts.push('  </aside>');
     }
   }
@@ -276,15 +277,19 @@ const PAGE_STYLE = `
   ol.steps li:last-child { border-bottom: none; }
   ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--action); color: #fff; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
   code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
-  .tools-box { margin: 14px 0 4px; padding: 14px; background: var(--paper-2); border-radius: 10px; }
-  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta-deep); margin: 0 0 8px; }
+  .tools-box { margin: 14px 0 4px; padding: 14px 16px; background: var(--card); border: 1px solid var(--rule-soft); border-radius: 12px; }
+  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
   .tool-list { list-style: none; margin: 0; padding: 0; }
-  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
-  .tool-link:hover, .tool-link:focus-visible { border-color: var(--action); outline: none; }
-  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
-  .tool-link .tool-name { flex: 1 1 200px; font-weight: 500; }
-  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
-  .deals-line { margin: 10px 0 0; font-size: 13px; }
+  .tool-list li { padding: 10px 0; border-top: 1px dashed var(--rule-soft); }
+  .tool-list li:first-child { border-top: 0; padding-top: 4px; }
+  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .tool-link:hover .tool-name, .tool-link:focus-visible .tool-name { color: var(--terracotta-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .tool-link:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: 3px; }
+  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .tool-link .tool-name { min-width: 0; }
+  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .tool-reason { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+  .deals-line { margin: 12px 0 0; font-size: 13px; }
   p.next-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
   .next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }

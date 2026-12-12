@@ -97,15 +97,19 @@
   ol.steps li:last-child { border-bottom: none; }
   ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--action); color: #fff; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
   code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
-  .tools-box { margin: 14px 0 4px; padding: 14px; background: var(--paper-2); border-radius: 10px; }
-  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta-deep); margin: 0 0 8px; }
+  .tools-box { margin: 14px 0 4px; padding: 14px 16px; background: var(--card); border: 1px solid var(--rule-soft); border-radius: 12px; }
+  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
   .tool-list { list-style: none; margin: 0; padding: 0; }
-  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
-  .tool-link:hover, .tool-link:focus-visible { border-color: var(--action); outline: none; }
-  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
-  .tool-link .tool-name { flex: 1 1 200px; font-weight: 500; }
-  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
-  .deals-line { margin: 10px 0 0; font-size: 13px; }
+  .tool-list li { padding: 10px 0; border-top: 1px dashed var(--rule-soft); }
+  .tool-list li:first-child { border-top: 0; padding-top: 4px; }
+  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .tool-link:hover .tool-name, .tool-link:focus-visible .tool-name { color: var(--terracotta-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .tool-link:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: 3px; }
+  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .tool-link .tool-name { min-width: 0; }
+  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .tool-reason { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+  .deals-line { margin: 12px 0 0; font-size: 13px; }
   p.next-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
   .next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }
@@ -207,11 +211,11 @@
     <li>配線を変更したら、AUXとBluetooth、両方の再生を確認する</li>
   </ol>
   <aside class="tools-box" aria-labelledby="tools-xDet">
-    <h4 id="tools-xDet">この手順で使う道具</h4>
+    <h4 id="tools-xDet">直すのに使った道具</h4>
     <ul class="tool-list">
-      <li><a class="tool-link" href="https://www.amazon.co.jp/dp/B07FDBW1PT?tag=yzrs_apps-22" data-product-key="tool-astroai-dt132a" data-track-label="tool-astroai-dt132a" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">AstroAI DT132A デジタルマルチメーター（4000カウント）</span><span class="tag">実使用</span></a></li>
+      <li><a class="tool-link" href="https://www.amazon.co.jp/dp/B07FDBW1PT?tag=yzrs_apps-22" data-product-key="tool-astroai-dt132a" data-track-label="tool-astroai-dt132a" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">AstroAI DT132A デジタルマルチメーター（4000カウント）</span><span class="tag">実使用</span></a><p class="tool-reason">導通確認と電圧確認を中心に、電子工作の「つながっていない」「電圧が想定と違う」を切り分けるためのテスターです。YZRSではジャックの端子の見分けや電源の出力確認に使っています。</p></li>
     </ul>
-    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-aux-no-sound-deals">工房の道具箱（Amazonの商品まとめ）</a></p>
+    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-aux-no-sound-deals">工房の道具箱を見る →</a></p>
   </aside>
   <ul class="ext-links">
     <li><a href="https://yzrswork.com/guides/aux-no-sound/" target="_blank" rel="noopener noreferrer">↗ 関連ガイド：音が出ない系の切り分け（AUX・ジャック）</a></li>
@@ -232,11 +236,11 @@
     <li>接点が変化しない、または音声線が途切れている場合は、ジャックの接点か配線を疑い、配線し直すか部品を交換する</li>
   </ol>
   <aside class="tools-box" aria-labelledby="tools-xContact">
-    <h4 id="tools-xContact">この手順で使う道具</h4>
+    <h4 id="tools-xContact">直すのに使った道具</h4>
     <ul class="tool-list">
-      <li><a class="tool-link" href="https://www.amazon.co.jp/dp/B07FDBW1PT?tag=yzrs_apps-22" data-product-key="tool-astroai-dt132a" data-track-label="tool-astroai-dt132a" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">AstroAI DT132A デジタルマルチメーター（4000カウント）</span><span class="tag">実使用</span></a></li>
+      <li><a class="tool-link" href="https://www.amazon.co.jp/dp/B07FDBW1PT?tag=yzrs_apps-22" data-product-key="tool-astroai-dt132a" data-track-label="tool-astroai-dt132a" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">AstroAI DT132A デジタルマルチメーター（4000カウント）</span><span class="tag">実使用</span></a><p class="tool-reason">導通確認と電圧確認を中心に、電子工作の「つながっていない」「電圧が想定と違う」を切り分けるためのテスターです。YZRSではジャックの端子の見分けや電源の出力確認に使っています。</p></li>
     </ul>
-    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-aux-no-sound-deals">工房の道具箱（Amazonの商品まとめ）</a></p>
+    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-aux-no-sound-deals">工房の道具箱を見る →</a></p>
   </aside>
   <ul class="ext-links">
     <li><a href="https://yzrswork.com/guides/aux-no-sound/" target="_blank" rel="noopener noreferrer">↗ 関連ガイド：音が出ない系の切り分け（AUX・ジャック）</a></li>

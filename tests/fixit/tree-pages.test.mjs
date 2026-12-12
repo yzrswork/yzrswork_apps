@@ -119,7 +119,7 @@ test('tool box links use the same Amazon URL as affiliate.js urlFor, with the tr
     assert.ok(link.includes('data-track-label="tool-astroai-dt132a"'));
   }
   assert.ok(html.includes('href="/deals/?yzrs_ref=fixit-aux-no-sound-deals"'));
-  assert.ok(html.includes('工房の道具箱（Amazonの商品まとめ）'));
+  assert.ok(html.includes('工房の道具箱を見る →'));
   assert.ok(!/data-product-key/.test(pageFor('yahoo-mail').html), 'yahoo-mail has no tools');
 });
 

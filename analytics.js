@@ -61,7 +61,9 @@ function yzrsPrepareAffiliateLinks(root) {
 
     // ページ側で静的に「広告」を付けたリンク（data-ad-label）は重ねない。
     // analytics.js が読み込まれない環境でも表示が残るよう、生成HTML側の表示を優先する。
+    // 商品枠ごとに先頭へ「広告」を付ける枠（data-ad-labeled、/deals/）の中のリンクも同様に重ねない。
     if (a.querySelector("[data-ad-label]")) return;
+    if (a.closest && a.closest("[data-ad-labeled]")) return;
     var badge = document.createElement("span");
     badge.textContent = "広告";
     badge.setAttribute("aria-label", "Amazonアソシエイト広告");
