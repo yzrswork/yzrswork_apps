@@ -93,7 +93,7 @@ test('invalid Product Master stops build before overwriting generated artifacts'
   const temp = mkdtempSync(join(tmpdir(), 'yzrs-commerce-build-'));
   try {
     for (const dir of ['scripts', 'shared', 'site']) mkdirSync(join(temp, dir));
-    for (const file of ['scripts/build.mjs', 'scripts/commerce-catalog.mjs', 'scripts/fixit-trees.mjs', 'shared/commerce-policy.js']) copyFileSync(join(root, file), join(temp, file));
+    for (const file of ['scripts/build.mjs', 'scripts/commerce-catalog.mjs', 'scripts/fixit-trees.mjs', 'scripts/sitebar.mjs', 'shared/commerce-policy.js']) copyFileSync(join(root, file), join(temp, file));
     writeFileSync(join(temp, 'package.json'), '{"type":"module"}');
     const bad = structuredClone(catalog); // MOCK ONLY: a pending product cannot be enabled.
     bad.site.affiliate.products['mock-pending-ddr4-32'] = { ...structuredClone(catalog.site.affiliate.products['mem-team-ddr4-32']),

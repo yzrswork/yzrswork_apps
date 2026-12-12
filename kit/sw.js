@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kit-v26';
+const CACHE_NAME = 'kit-v27';
 const CACHE_PREFIX = 'kit-';
 const ASSETS = [
   './',
@@ -8,6 +8,7 @@ const ASSETS = [
   '../icons/icon-512.png',
   '../icons/icon-512-maskable.png',
   '../shared/tokens.css',
+  '../shared/sitebar.css',
   '../shared/navigator.css'
 ];
 

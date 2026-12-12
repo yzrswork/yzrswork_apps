@@ -14,7 +14,7 @@
   "manifestFile": "manifest.webmanifest",
   "manifestDescription": "はんだの種類と作業から適温を提示。トラブル診断と道具選びつきのはんだ付けナビ。オフライン対応。",
   "hasServiceWorker": true,
-  "swVersion": 8,
+  "swVersion": 9,
   "assets": [
     "./",
     "./index.html",
@@ -23,6 +23,7 @@
     "../icons/icon-512.png",
     "../icons/icon-512-maskable.png",
     "../shared/tokens.css",
+    "../shared/sitebar.css",
     "../shared/navigator.css"
   ],
   "manifestIcons": [

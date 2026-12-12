@@ -10,6 +10,7 @@ import { runInNewContext } from 'node:vm';
 import { dirname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateCommerceCatalog } from './commerce-catalog.mjs';
+import { sitebarBlock } from './sitebar.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const NORMALIZED_ROOT = normalize(ROOT);
@@ -709,6 +710,12 @@ if (legacyRetirement?.enabled) {
   if (existsSync(docsDir)) walkLegacy(docsDir);
 }
 
+// 塗れるくんは build 管理外（managed:false）のため、共通ヘッダーは手で置いている。生成側とずれていないかを見る。
+{
+  const nurerukunHtml = read(join(ROOT, 'nurerukun', 'index.html'));
+  if (!nurerukunHtml.includes(sitebarBlock())) fail('塗れるくんの共通ヘッダーが scripts/sitebar.mjs の出力と一致しない');
+  if (!nurerukunHtml.includes('href="../shared/sitebar.css"')) fail('塗れるくんが shared/sitebar.css を読み込んでいない');
+}
 const nurerukunSw = read(join(ROOT, 'nurerukun', 'sw.js'));
 if (!nurerukunSw.includes("const CACHE_PREFIX = 'nurerukun-';")) {
   fail('塗れるくんSWのCACHE_PREFIXがない');

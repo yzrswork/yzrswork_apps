@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://apps.yzrswork.com/privacy/">
 <script async src="../analytics.js"></script>
 <link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/sitebar.css">
 <style>
   *{box-sizing:border-box}
   body{
@@ -16,8 +17,8 @@
     background:var(--paper); color:var(--ink); line-height:1.8; -webkit-text-size-adjust:100%;
   }
   .wrap{width:100%; max-width:74ch; min-width:0; margin:0 auto; padding:20px 20px 48px}
-  header{padding:24px 0 12px}
-  header h1{margin:0; font-size:1.35rem; letter-spacing:.02em; overflow-wrap:anywhere}
+  .wrap > header{padding:24px 0 12px}
+  .wrap > header h1{margin:0; font-size:1.35rem; letter-spacing:.02em; overflow-wrap:anywhere}
   .back{display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:.86rem; color:var(--terracotta-deep); text-decoration:underline; text-underline-offset:.18em; font-weight:600}
   section{min-width:0; border-top:1px solid var(--line); padding:18px 0 0; margin:20px 0 0}
   h2{font-size:1rem; margin:0 0 8px; color:var(--ink)}
@@ -25,13 +26,16 @@
   p:last-child{margin-bottom:0}
   ul{margin:0 0 10px; padding-left:1.2em; font-size:.92rem}
   li{margin:4px 0}
-  a{color:var(--terracotta-deep); text-decoration:underline; text-underline-offset:.16em; overflow-wrap:anywhere}
-  a:focus-visible{outline:3px solid var(--action); outline-offset:3px; border-radius:2px}
+  .wrap a{color:var(--terracotta-deep); text-decoration:underline; text-underline-offset:.16em; overflow-wrap:anywhere}
+  .wrap a:focus-visible{outline:3px solid var(--action); outline-offset:3px; border-radius:2px}
   .muted{color:var(--muted); font-size:.8rem}
   footer{text-align:center; margin-top:24px}
 </style>
 </head>
 <body>
+<!-- BUILD:SITEBAR:START -->
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<!-- BUILD:SITEBAR:END -->
 <div class="wrap">
   <header>
     <h1>プライバシーポリシー</h1>

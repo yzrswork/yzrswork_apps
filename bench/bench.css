@@ -57,7 +57,7 @@
   .meta-nav a:hover { color: var(--terracotta); }
 
   /* ── Header ─────────────────────────────────── */
-  header {
+  main > header {
     margin-bottom: 40px;
     display: flex;
     align-items: flex-start;
@@ -512,7 +512,7 @@
     .fields.triple { grid-template-columns: 1fr 1fr; }
     .ohm-inputs { grid-template-columns: 1fr 1fr; }
     .guide-grid { grid-template-columns: 1fr; }
-    header { flex-direction: column; }
+    main > header { flex-direction: column; }
   }
 
   /* Wave 5: a compact workshop index before the native calculator details. */

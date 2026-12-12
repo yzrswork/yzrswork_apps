@@ -22,6 +22,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commerceProjection } from './commerce-catalog.mjs';
 import { renderFixitTreePages } from './fixit-trees.mjs';
+import { SITEBAR_START, SITEBAR_END, renderSitebar } from './sitebar.mjs';
 import { matchesMemory, isCommerceProduct, EVIDENCE_LABELS } from '../shared/commerce-policy.js';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -358,7 +359,13 @@ function renderHead(app, catalog) {
     `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />`
   );
   lines.push(`<link rel="stylesheet" href="${app.tokensHref}" />`);
+  lines.push(`<link rel="stylesheet" href="${sitebarHref(app.tokensHref)}" />`);
   return lines.join('\n');
+}
+
+// 共通ヘッダーのCSSは、トークンと同じ shared/ にある(shared/sitebar.css)。
+function sitebarHref(tokensHref) {
+  return tokensHref.replace(/tokens\.css$/, 'sitebar.css');
 }
 
 function renderBackLink(app, catalog) {
@@ -416,6 +423,16 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+// ツールの写真(480x360)。ファイルが無ければ止める(Fail Closed)。
+function toolThumb(slug, { className = '' } = {}) {
+  const src = `images/tools/tool-${slug}.webp`;
+  if (!existsSync(join(ROOT, src))) {
+    throw new Error(`ツールのサムネイルがない: ${src}`);
+  }
+  const cls = className ? ` class="${className}"` : '';
+  return `<img${cls} src="${src}" width="480" height="360" alt="" loading="lazy" decoding="async">`;
+}
+
 function renderCatalog(catalog) {
   const featured = catalog.apps.find((app) => app.slug === catalog.featured.slug);
   if (!featured) {
@@ -424,10 +441,13 @@ function renderCatalog(catalog) {
 
   const lines = [
     `<a class="featured" id="trouble" href="${escapeHtml(featured.slug)}/">`,
-    `  <span class="f-eyebrow">${escapeHtml(catalog.featured.eyebrow)}</span>`,
-    `  <div class="name">${escapeHtml(featured.name)}</div>`,
-    `  <p class="desc">${escapeHtml(featured.description)}</p>`,
-    `  <span class="go">${escapeHtml(catalog.featured.linkText)}</span>`,
+    `  <div class="featured-text">`,
+    `    <span class="f-eyebrow">${escapeHtml(catalog.featured.eyebrow)}</span>`,
+    `    <div class="name">${escapeHtml(featured.name)}</div>`,
+    `    <p class="desc">${escapeHtml(featured.description)}</p>`,
+    `    <span class="go">${escapeHtml(catalog.featured.linkText)}</span>`,
+    `  </div>`,
+    `  ${toolThumb(featured.slug, { className: 'featured-thumb' })}`,
     `</a>`,
   ];
 
@@ -440,8 +460,12 @@ function renderCatalog(catalog) {
     lines.push('<div class="grid">');
     for (const app of apps) {
       lines.push(`  <a class="app" href="${escapeHtml(app.slug)}/">`);
-      lines.push(`    <div class="name">${escapeHtml(app.name)}</div>`);
-      lines.push(`    <p class="desc">${escapeHtml(app.description)}</p>`);
+      lines.push(`    ${toolThumb(app.slug)}`);
+      lines.push('    <div class="app-text">');
+      lines.push(`      <div class="app-cat">${escapeHtml(category.name)}</div>`);
+      lines.push(`      <div class="name">${escapeHtml(app.name)}</div>`);
+      lines.push(`      <p class="desc">${escapeHtml(app.description)}</p>`);
+      lines.push('    </div>');
       lines.push('  </a>');
     }
     lines.push('</div>');
@@ -879,6 +903,7 @@ function replaceMarked(html, startMarker, endMarker, content) {
 function buildIndexHtml(app, catalog) {
   let html = readFileSync(join(app.dir, 'index.html'), 'utf8');
   html = replaceMarked(html, HEAD_START, HEAD_END, renderHead(app, catalog));
+  html = replaceMarked(html, SITEBAR_START, SITEBAR_END, renderSitebar());
   if (app.backLink) {
     html = replaceMarked(html, BACKLINK_START, BACKLINK_END, renderBackLink(app, catalog));
   }
@@ -928,6 +953,7 @@ function main() {
   for (const page of catalog.pages.filter(page => page.managedHead)) {
     const path = join(ROOT, page.slug, 'index.html');
     let html = replaceMarked(readFileSync(path, 'utf8'), HEAD_START, HEAD_END, renderHead(page, catalog));
+    html = replaceMarked(html, SITEBAR_START, SITEBAR_END, renderSitebar());
     const cards = Object.entries(commerce.products).filter(([, p]) => p.displayOn.includes('deals')).map(([key, p]) => {
       const url = `https://www.amazon.co.jp/dp/${p.asin}?tag=${encodeURIComponent(commerce.config.associateTag)}`;
       const uses = p.useCases.map(use => ({ game: 'ゲーム', creative: '制作・動画編集', ai: 'ローカルAI', web: 'ブラウジング・文書作業', maker: '電子工作', repair: '修理', storage: '大容量保存', archive: 'アーカイブ' })[use] || use).join(' / ');
@@ -964,8 +990,16 @@ function main() {
 
   let rootIndex = readFileSync(join(ROOT, 'index.html'), 'utf8');
   rootIndex = replaceMarked(rootIndex, ADSENSE_START, ADSENSE_END, renderAdsenseHead(catalog));
+  rootIndex = replaceMarked(rootIndex, SITEBAR_START, SITEBAR_END, renderSitebar());
   rootIndex = replaceMarked(rootIndex, CATALOG_START, CATALOG_END, renderCatalog(catalog));
   writeIfChanged(join(ROOT, 'index.html'), rootIndex, results);
+
+  // 手書きの静的ページ(運営者・プライバシー)も共通ヘッダーだけは生成して同じ形にする。
+  for (const page of catalog.pages.filter((entry) => !entry.managedHead)) {
+    const indexPath = join(ROOT, page.slug, 'index.html');
+    const html = replaceMarked(readFileSync(indexPath, 'utf8'), SITEBAR_START, SITEBAR_END, renderSitebar());
+    writeIfChanged(indexPath, html, results);
+  }
 
   for (const app of catalog.apps.filter((entry) => entry.managed === false)) {
     const indexPath = join(ROOT, app.slug, 'index.html');

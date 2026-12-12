@@ -9,6 +9,7 @@
 
 import { runInNewContext } from 'node:vm';
 import { EVIDENCE_LABELS } from '../shared/commerce-policy.js';
+import { sitebarBlock } from './sitebar.mjs';
 
 const TREES_MARKER = 'const TREES = {';
 const ORGANIZATION = { '@type': 'Organization', name: 'や印工務店 (yzrswork)', url: 'https://note.com/yzrswork' };
@@ -373,9 +374,11 @@ ${jsonLd(breadcrumb)}
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../../shared/tokens.css" />
 <link rel="stylesheet" href="../../shared/navigator.css" />
+<link rel="stylesheet" href="../../shared/sitebar.css" />
 <style>${PAGE_STYLE}</style>
 </head>
 <body>
+${sitebarBlock()}
 <main class="page yapps-navigator">
   <nav class="breadcrumb" aria-label="パンくず">
     <ol>

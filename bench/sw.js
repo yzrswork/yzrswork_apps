@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bench-v20';
+const CACHE_NAME = 'bench-v21';
 const CACHE_PREFIX = 'bench-';
 const ASSETS = [
   './',
@@ -14,7 +14,8 @@ const ASSETS = [
   '../icons/icon-192.png',
   '../icons/icon-512.png',
   '../icons/icon-512-maskable.png',
-  '../shared/tokens.css'
+  '../shared/tokens.css',
+  '../shared/sitebar.css'
 ];
 
 // ASSETSを絶対URLに正規化したSet（fetch判定で使用）

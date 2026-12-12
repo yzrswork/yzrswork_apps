@@ -970,7 +970,7 @@
       "twitterDescription": "YZRSが仕様から選定した装備を、用途と推薦理由から確認。",
       "canonical": "https://apps.yzrswork.com/deals/",
       "ogImage": "https://apps.yzrswork.com/icons/og-deals.png?v=20261104",
-      "themeColor": "#f0ebe3",
+      "themeColor": "#f8f9fb",
       "robots": "noindex, follow",
       "schemaType": "CollectionPage",
       "tokensHref": "../shared/tokens.css",
