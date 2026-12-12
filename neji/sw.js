@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neji-v9';
+const CACHE_NAME = 'neji-v10';
 const CACHE_PREFIX = 'neji-';
 const ASSETS = [
   './',

@@ -134,8 +134,11 @@
   .pick > div { min-width: 0; }
   .pick .pk-name { font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
   .pick .pk-sub { font-size: 11.5px; color: var(--muted); }
+  .pick .pk-reason { font-size: 12.5px; line-height: 1.6; margin: 2px 0; }
   .pick a { display: inline-flex; align-items: center; min-height: 44px; background: var(--action); color: #fff; text-decoration: none; border-radius: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
   .pick a:hover { background: var(--action-deep); }
+  .ad-lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; margin-right: 6px; text-decoration: none; }
+  .reco .rc-buy .ad-lab, .pick a .ad-lab { color: inherit; border-color: currentColor; }
 
   .disclaimer { font-size: 11.5px; color: var(--muted); margin-top: 16px; line-height: 1.6; }
   .disclaimer a { color: var(--ink-soft); }
@@ -329,7 +332,7 @@ function renderReco() {
   const kw = (ddr + ' ' + u.search + ' デスクトップ メモリ').trim();
   const conditionUrl = candidateAccepted ? approvedAffiliateUrl('mem-condition-search', { query: kw }) : null;
   const action = candidateAccepted
-    ? (conditionUrl ? `<a class="rc-buy" href="${esc(conditionUrl)}" data-product-key="mem-condition-search" data-track-label="mem-condition-search" target="_blank" rel="noopener noreferrer sponsored nofollow">この条件で探す</a>` : '<span class="rc-sub">候補を確定しました。</span>')
+    ? (conditionUrl ? `<a class="rc-buy" href="${esc(conditionUrl)}" data-product-key="mem-condition-search" data-track-label="mem-condition-search" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="ad-lab" data-ad-label>広告</span>この条件で探す</a>` : '<span class="rc-sub">候補を確定しました。</span>')
     : '<button type="button" class="rc-accept" data-accept-condition aria-pressed="false">この条件を候補にする</button>';
   el.innerHTML = `
     <div class="reco">
@@ -364,7 +367,7 @@ function renderPicks() {
     const productUrl = product ? approvedAffiliateUrl(p.key) : null;
     if (!product || !productUrl) return null;
     const trust = api.evidenceLabels?.[product.evidence.level] || '推薦根拠';
-    return `<div class="pick"><div><div class="pk-trust">${esc(trust)}</div><div class="pk-sub">${esc(product.evidence.description)}</div><div class="pk-name">${esc(product.label)}</div><div>${esc(product.recommendationReason)}</div><div class="pk-sub">${esc(product.conditions.ddr)} / ${esc(product.conditions.capacity)} / ${esc(product.conditions.kit)} — ${esc(product.note || '')}</div><div data-commerce-slot="${esc(p.key)}" hidden></div></div><a href="${esc(productUrl)}" data-commerce-cta="${esc(p.key)}" aria-label="${esc(product.label)}をAmazonで確認（新しいタブ）" data-product-key="${esc(p.key)}" data-track-label="${esc(p.key)}" target="_blank" rel="noopener noreferrer sponsored nofollow">Amazonで詳細を見る</a></div>`;
+    return `<div class="pick"><div><div class="pk-trust">${esc(trust)}</div><div class="pk-sub">${esc(product.evidence.description)}</div><div class="pk-name">${esc(product.label)}</div><div class="pk-reason">${esc(product.recommendationReason)}</div><div class="pk-sub">${esc(product.conditions.ddr)} / ${esc(product.conditions.capacity)} / ${esc(product.conditions.kit)} — ${esc(product.note || '')}</div><div data-commerce-slot="${esc(p.key)}" hidden></div></div><a href="${esc(productUrl)}" data-commerce-cta="${esc(p.key)}" aria-label="${esc(product.label)}をAmazonで確認（新しいタブ）" data-product-key="${esc(p.key)}" data-track-label="${esc(p.key)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="ad-lab" data-ad-label>広告</span>Amazonで詳細を見る</a></div>`;
   }).filter(Boolean);
   section.hidden = picks.length === 0;
   picksEl.innerHTML = picks.join('');

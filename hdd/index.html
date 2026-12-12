@@ -114,6 +114,8 @@
   .color-card .cc-warn { font-size: 12.5px; color: var(--terracotta-deep); background: var(--paper-2); border-radius: 8px; padding: 8px 11px; margin: 10px 0 0; }
   .color-card .cc-accept, .color-card .cc-buy { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; background: var(--action); color: #fff; text-decoration: none; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; font-family: var(--jp); font-weight: 700; font-size: 13.5px; }
   .color-card .cc-buy:hover { background: var(--action-deep); }
+  .ad-lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; margin-right: 6px; text-decoration: none; }
+  .color-card .cc-buy .ad-lab, .check-out .model-buy .ad-lab { color: inherit; border-color: currentColor; }
   .color-card .cc-accept:hover { background: var(--action-deep); }
   .ssd-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   .ssd-card .ssd-title { font-weight: 700; font-size: 16px; }
@@ -389,7 +391,7 @@ function renderResult() {
   const c = COLORS[choice.color];
   const buyUrl = colorCandidateAccepted ? approvedAffiliateUrl(c.productKey) : null;
   const action = colorCandidateAccepted
-    ? (buyUrl ? `<a class="cc-buy" href="${esc(buyUrl)}" data-product-key="${esc(c.productKey)}" data-track-label="${esc(c.productKey)}" target="_blank" rel="noopener noreferrer sponsored nofollow">🛒 ${esc(c.name)}の承認済み検索</a>` : '<div class="v-note">承認済みの検索導線を利用できません。</div>')
+    ? (buyUrl ? `<a class="cc-buy" href="${esc(buyUrl)}" data-product-key="${esc(c.productKey)}" data-track-label="${esc(c.productKey)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="ad-lab" data-ad-label>広告</span>Amazonで${esc(c.name)}のHDDを探す</a>` : '<div class="v-note">いまは検索リンクを表示できません。</div>')
     : '<button type="button" class="cc-accept" id="accept-color">この条件を候補にする</button>';
   el.innerHTML = `
     <div class="color-card" style="border-left-color:${c.hex}">
@@ -459,7 +461,7 @@ function checkModel(raw) {
     const action = modelCandidateAccepted
       ? (() => {
           const url = approvedAffiliateUrl('hdd-model-search', { query: v });
-          return url ? `<a class="model-buy" href="${esc(url)}" data-product-key="hdd-model-search" data-track-label="hdd-model-search" target="_blank" rel="noopener noreferrer sponsored nofollow">🛒 承認済みの型番検索</a>` : '<div class="v-note">承認済みの検索導線を利用できません。</div>';
+          return url ? `<a class="model-buy" href="${esc(url)}" data-product-key="hdd-model-search" data-track-label="hdd-model-search" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="ad-lab" data-ad-label>広告</span>Amazonでこの型番を探す</a>` : '<div class="v-note">いまは検索リンクを表示できません。</div>';
         })()
       : '<button type="button" class="model-accept" id="accept-model">この型番を候補にする</button>';
     const exactClass = result.hit.v === 'cmr' ? 'v-exact-cmr' : 'v-exact-smr';

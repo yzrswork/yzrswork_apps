@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usbc-v11';
+const CACHE_NAME = 'usbc-v12';
 const CACHE_PREFIX = 'usbc-';
 const ASSETS = [
   './',

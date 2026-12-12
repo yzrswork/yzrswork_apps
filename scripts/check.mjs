@@ -11,6 +11,7 @@ import { dirname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateCommerceCatalog } from './commerce-catalog.mjs';
 import { sitebarBlock } from './sitebar.mjs';
+import { scanRepoForUnlabeledSponsored } from './ad-label-scan.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const NORMALIZED_ROOT = normalize(ROOT);
@@ -846,6 +847,11 @@ for (const script of ['scripts/build.mjs', 'scripts/check.mjs', 'analytics.js'])
   } catch {
     fail(`スクリプト構文エラー: ${script}`);
   }
+}
+
+// --- 「広告」の静的表示: sponsored リンクには HTML 内に data-ad-label の「広告」が必要 ---
+for (const problem of scanRepoForUnlabeledSponsored(ROOT)) {
+  fail(`広告ラベルのない sponsored リンク: ${problem.file}:${problem.line}`);
 }
 
 if (errors.length > 0) {
