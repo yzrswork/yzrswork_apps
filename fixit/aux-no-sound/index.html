@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>BluetoothアンプでAUXだけ音が出ないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f8f9fb" />
+<meta name="description" content="Bluetoothは鳴るのにAUX INは無音（YS-AP50Lなどのアンプ基板）。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://apps.yzrswork.com/fixit/aux-no-sound/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="や印工務店 — YZRS WORK" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:title" content="BluetoothアンプでAUXだけ音が出ないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta property="og:description" content="Bluetoothは鳴るのにAUX INは無音（YS-AP50Lなどのアンプ基板）。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta property="og:url" content="https://apps.yzrswork.com/fixit/aux-no-sound/" />
+<meta property="og:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BluetoothアンプでAUXだけ音が出ないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta name="twitter:description" content="Bluetoothは鳴るのにAUX INは無音（YS-AP50Lなどのアンプ基板）。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="twitter:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "BluetoothアンプでAUXだけ音が出ない",
+  "url": "https://apps.yzrswork.com/fixit/aux-no-sound/",
+  "description": "Bluetoothは鳴るのにAUX INは無音（YS-AP50Lなどのアンプ基板）。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。",
+  "inLanguage": "ja",
+  "publisher": {
+    "@type": "Organization",
+    "name": "や印工務店 (yzrswork)",
+    "url": "https://note.com/yzrswork"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "道具箱",
+      "item": "https://apps.yzrswork.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "直し方ナビ",
+      "item": "https://apps.yzrswork.com/fixit/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BluetoothアンプでAUXだけ音が出ない",
+      "item": "https://apps.yzrswork.com/fixit/aux-no-sound/"
+    }
+  ]
+}
+</script>
+<script src="../../affiliate.js"></script>
+<script async src="../../analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../shared/tokens.css" />
+<link rel="stylesheet" href="../../shared/navigator.css" />
+<style>
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--jp); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 680px; margin: 0 auto; padding: 22px 18px 40px; }
+  .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0 0 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+  .breadcrumb li + li::before { content: "›"; margin-right: 6px; color: var(--line-strong); }
+  .breadcrumb a { color: var(--ink-soft); }
+  .breadcrumb [aria-current] { color: var(--ink); }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 8px; }
+  h1 { font-size: clamp(24px, 6.5vw, 32px); line-height: 1.3; margin: 0 0 14px; letter-spacing: 0.01em; }
+  .lead { font-size: 15px; color: var(--ink-soft); margin: 0 0 12px; }
+  .lead-sub { display: block; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .article-link { font-size: 13.5px; margin: 0 0 4px; }
+  .article-link a, .ext-links a, .deals-line a, .next-list a { color: var(--terracotta-deep); }
+  .cta { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 6px; padding: 12px 18px; background: var(--action); color: #fff; border-radius: 8px; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .cta:hover, .cta:focus-visible { background: var(--action-deep); outline: none; }
+  .all-steps { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .all-steps > h2 { font-size: 20px; line-height: 1.4; margin: 0 0 6px; }
+  .note { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; margin: 0 0 14px; scroll-margin-top: 16px; }
+  .node.solution { border-color: var(--line-strong); }
+  .node h3 { font-size: 17px; line-height: 1.5; margin: 0 0 10px; }
+  .node > p { font-size: 14.5px; margin: 0 0 10px; }
+  .node .help { font-size: 13px; color: var(--muted); background: rgba(181, 69, 27, 0.05); border-left: 3px solid var(--terracotta); padding: 9px 12px; border-radius: 0 6px 6px 0; }
+  .node .warn { font-size: 13.5px; font-weight: 500; color: var(--terracotta-deep); background: rgba(181, 69, 27, 0.09); border-radius: 8px; padding: 11px 13px; }
+  .node .text2 { color: var(--ink-soft); }
+  ol.steps { margin: 4px 0 14px; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps li { counter-increment: step; position: relative; padding: 8px 0 8px 36px; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--action); color: #fff; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  .tools-box { margin: 14px 0 4px; padding: 14px; background: var(--paper-2); border-radius: 10px; }
+  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta-deep); margin: 0 0 8px; }
+  .tool-list { list-style: none; margin: 0; padding: 0; }
+  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+  .tool-link:hover, .tool-link:focus-visible { border-color: var(--action); outline: none; }
+  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .tool-link .tool-name { flex: 1 1 200px; font-weight: 500; }
+  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .deals-line { margin: 10px 0 0; font-size: 13px; }
+  p.next-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
+  .next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }
+  .next-list a:hover, .next-list a:focus-visible { border-color: var(--action); background: var(--action-tint); outline: none; }
+  .ext-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .page-foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 12px; color: var(--muted); }
+  .page-foot a { color: var(--terracotta-deep); }
+  .footer-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  @media (max-width: 480px) { .page { padding: 18px 14px 32px; } }
+</style>
+</head>
+<body>
+<main class="page yapps-navigator">
+  <nav class="breadcrumb" aria-label="パンくず">
+    <ol>
+      <li><a href="/">道具箱</a></li>
+      <li><a href="/fixit/">直し方ナビ</a></li>
+      <li aria-current="page">BluetoothアンプでAUXだけ音が出ない</li>
+    </ol>
+  </nav>
+
+  <header>
+    <p class="kicker">切り分け 05</p>
+    <h1>BluetoothアンプでAUXだけ音が出ない</h1>
+    <p class="lead"><span class="lead-sub">Bluetoothは鳴るのにAUX INは無音（YS-AP50Lなどのアンプ基板）</span> 元記事の環境（YS-AP50L）では、外部AUX INへL / R / GNDだけを延長したため、AUXだけ無音になりました。純正AUXジャックは、プラグを挿すと L / R / GND以外の端子（挿入検出DET、元記事では右上の端子）がGNDへ落ち、アンプはこれを見てAUXへ切り替えています。DETは音声線ではないため、音声線だけ延長すると切り替わりません。前回のSW端子（機械式スイッチ接点）とは役割が違う点にも注意してください。切り分けは「信号源 → ケーブル → 純正入力 → 外部化配線 → 接点」の順で行います。</p>
+    <p class="article-link"><a href="https://note.com/yzrswork/n/n4ca2e1ba5b8e" target="_blank" rel="noopener noreferrer">元記事（note） ↗</a></p>
+    <a class="cta" href="/fixit/#aux-no-sound">対話式で切り分ける →</a>
+  </header>
+
+  <section class="all-steps" aria-labelledby="all-steps-title">
+    <h2 id="all-steps-title">切り分けの全手順</h2>
+    <p class="note">対話式と同じ分岐を、質問と解決手順のすべてで並べています。選択肢の項目から次の項目へ移動できます。</p>
+
+<article class="node question" id="node-x0">
+  <p class="kicker">質問</p>
+  <h3>Bluetoothアンプ基板でAUX入力だけ音が出ませんか？ まず、Bluetooth（ほかの入力）では音が出ますか？</h3>
+  <p class="help">元記事の環境（YS-AP50L）では、外部AUX INへL / R / GNDだけを延長したため、AUXだけ無音になりました。純正AUXジャックは、プラグを挿すと L / R / GND以外の端子（挿入検出DET、元記事では右上の端子）がGNDへ落ち、アンプはこれを見てAUXへ切り替えています。DETは音声線ではないため、音声線だけ延長すると切り替わりません。前回のSW端子（機械式スイッチ接点）とは役割が違う点にも注意してください。切り分けは「信号源 → ケーブル → 純正入力 → 外部化配線 → 接点」の順で行います。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-x1">Bluetoothは鳴る（AUXだけ無音）</a></li>
+    <li><a href="#node-xOther">Bluetoothも鳴らない</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-x1">
+  <p class="kicker">質問</p>
+  <h3>アンプ基板の純正AUX INジャックに、プラグを直接挿すと音は出ますか？</h3>
+  <p class="help">外部ジャックを経由せず、純正AUX INへ直接プラグを挿して確認します。ここで鳴れば、アンプのAUX入力そのものは正常で、問題は外部化した部分に絞られます。元記事でも、信号源とケーブルを先に確認してから、純正ジャックへ挿して切り分けました。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-x2">純正ジャックに直接挿すと鳴る（外部ジャック経由だけ無音）</a></li>
+    <li><a href="#node-x3">純正ジャックでも鳴らない</a></li>
+    <li><a href="#node-x3">ジャックを外部化しておらず、直接挿している</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-xOther">
+  <p class="kicker">解決手順</p>
+  <h3>このナビは「Bluetoothは鳴るのにAUXだけ無音」向けです</h3>
+  <p class="text2">Bluetoothも鳴らない場合は、AUX入力の切り分けとは別の問題の可能性があります。電源の供給、アンプ基板の動作、スピーカーとの接続など、アンプ全体の確認から始めてください。</p>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n4ca2e1ba5b8e" target="_blank" rel="noopener noreferrer">↗ 元記事で構成を確認する</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-x2">
+  <p class="kicker">質問</p>
+  <h3>純正ジャックから外部ジャックへの延長配線は、L / R / GNDの3本だけですか？</h3>
+  <p class="help">純正AUXジャックは音声を通すだけでなく、プラグの挿入を検出するDETの接点も持っています。アンプはDETを見てAUXモードへ切り替えるため、L / R / GNDだけを延長すると、音声が届いてもAUXへ切り替わりません。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-xDet">L / R / GNDの3本だけ</a></li>
+    <li><a href="#node-xContact">DETも含めて配線した／わからない</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-x3">
+  <p class="kicker">質問</p>
+  <h3>信号源（再生機器）とケーブルを、別のものに替えても無音ですか？</h3>
+  <p class="help">信号源→ケーブルの順で切り分けます。純正ジャックでも鳴らない場合、原因は信号源かケーブル、またはアンプのAUX入力側のいずれかです。1つずつ替えて確認します。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-xSource">替えたら鳴った</a></li>
+    <li><a href="#node-xContact">替えても無音</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-xDet">
+  <p class="kicker">解決手順</p>
+  <h3>挿入検出DETを外部ジャックへ渡していなかった可能性が高いです</h3>
+  <p class="help">L / R / GNDが正しくても、機器がDETで入力モードを切り替えている場合は、音声線だけでは同じ動作になりません。用途によっては自動検出を完全に再現する必要はなく、DETをトグルスイッチへ出して、BluetoothとAUXを手動で切り替える方法もあります。</p>
+  <ol class="steps">
+    <li>純正AUXジャックの、L / R / GND以外の端子（元記事のYS-AP50Lでは右上の端子＝DET）とGNDの導通をテスターで測る。プラグを抜いた状態は非導通、挿した状態は導通になるかを確認する</li>
+    <li>DETを外部ジャック側へ渡して自動検出を再現するか、トグルスイッチで手動に置き換える。トグルの場合は <code>DET --- トグル --- GND</code> とし、OFFでBluetooth、ONでAUXになる</li>
+    <li>配線を変更したら、AUXとBluetooth、両方の再生を確認する</li>
+  </ol>
+  <aside class="tools-box" aria-labelledby="tools-xDet">
+    <h4 id="tools-xDet">この手順で使う道具</h4>
+    <ul class="tool-list">
+      <li><a class="tool-link" href="https://www.amazon.co.jp/dp/B07FDBW1PT?tag=yzrs_apps-22" data-product-key="tool-astroai-dt132a" data-track-label="tool-astroai-dt132a" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">AstroAI DT132A デジタルマルチメーター（4000カウント）</span><span class="tag">実使用</span></a></li>
+    </ul>
+    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-aux-no-sound-deals">工房の道具箱（Amazonの商品まとめ）</a></p>
+  </aside>
+  <ul class="ext-links">
+    <li><a href="https://yzrswork.com/guides/aux-no-sound/" target="_blank" rel="noopener noreferrer">↗ 関連ガイド：音が出ない系の切り分け（AUX・ジャック）</a></li>
+    <li><a href="https://note.com/yzrswork/n/n4ca2e1ba5b8e" target="_blank" rel="noopener noreferrer">↗ 元記事で導通チェックの様子を見る</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-xContact">
+  <p class="kicker">解決手順</p>
+  <h3>ジャックの接点と配線をテスターで確認します</h3>
+  <ol class="steps">
+    <li>純正ジャックの、L / R / GND以外の端子（DET候補）とGNDの導通を、プラグを抜いた状態と挿した状態で比べる（抜いて非導通、挿して導通が目安）</li>
+    <li>プラグ側から基板側までのL / R / GNDの導通を確認する</li>
+    <li>接点が変化しない、または音声線が途切れている場合は、ジャックの接点か配線を疑い、配線し直すか部品を交換する</li>
+  </ol>
+  <aside class="tools-box" aria-labelledby="tools-xContact">
+    <h4 id="tools-xContact">この手順で使う道具</h4>
+    <ul class="tool-list">
+      <li><a class="tool-link" href="https://www.amazon.co.jp/dp/B07FDBW1PT?tag=yzrs_apps-22" data-product-key="tool-astroai-dt132a" data-track-label="tool-astroai-dt132a" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span><span class="tool-name">AstroAI DT132A デジタルマルチメーター（4000カウント）</span><span class="tag">実使用</span></a></li>
+    </ul>
+    <p class="deals-line"><a href="/deals/?yzrs_ref=fixit-aux-no-sound-deals">工房の道具箱（Amazonの商品まとめ）</a></p>
+  </aside>
+  <ul class="ext-links">
+    <li><a href="https://yzrswork.com/guides/aux-no-sound/" target="_blank" rel="noopener noreferrer">↗ 関連ガイド：音が出ない系の切り分け（AUX・ジャック）</a></li>
+    <li><a href="https://note.com/yzrswork/n/n4ca2e1ba5b8e" target="_blank" rel="noopener noreferrer">↗ 元記事で導通チェックの様子を見る</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-xSource">
+  <p class="kicker">解決手順</p>
+  <h3>ケーブルか信号源側に原因がありそうです</h3>
+  <ol class="steps">
+    <li>ケーブルと信号源を一つずつ入れ替えて、どちらを替えると鳴るかを確認する</li>
+    <li>無音になっていた方（ケーブルまたは信号源）を交換する</li>
+    <li>交換後、純正AUX INへ直接挿して鳴るか確認する</li>
+  </ol>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n4ca2e1ba5b8e" target="_blank" rel="noopener noreferrer">↗ 元記事で切り分けの順番を見る</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+  </section>
+
+  <footer class="page-foot">
+    <p><a class="cta" href="/fixit/#aux-no-sound">対話式で切り分ける →</a></p>
+    <p class="footer-meta">Amazonのアソシエイトとして、や印工務店は適格販売により収入を得ています。</p>
+    <p class="footer-meta"><a href="/">道具箱トップ</a> ・ <a href="/fixit/">直し方ナビ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/about/">運営者について</a></p>
+    <p class="footer-meta">© や印工務店 / yzrswork — 直し方ナビ</p>
+  </footer>
+</main>
+</body>
+</html>

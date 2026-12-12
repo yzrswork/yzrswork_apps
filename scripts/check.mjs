@@ -94,6 +94,8 @@ if (!catalog.site.baseUrl.endsWith('/')) {
 const categoryIds = catalog.categories.map((category) => category.id);
 const appSlugs = catalog.apps.map((app) => app.slug);
 const pageSlugs = catalog.pages.map((page) => page.slug);
+// 直し方ナビの決定木ごとの静的ページ(fixit/<key>/)。キーは fixit/app.json の treePages が正。
+const fixitTreeKeys = JSON.parse(read(join(ROOT, 'fixit', 'app.json'))).treePages || [];
 const retiredSlugs = catalog.retiredApps.map((app) => app.slug);
 const allSlugs = [...appSlugs, ...pageSlugs, ...retiredSlugs];
 const affiliate = catalog.site.affiliate;
@@ -291,6 +293,7 @@ const publicHtmlFiles = [
   { slug: 'root', path: join(ROOT, 'index.html'), kind: 'root' },
   ...catalog.apps.map((app) => ({ slug: app.slug, path: join(ROOT, app.slug, 'index.html'), kind: 'app', app })),
   ...catalog.pages.map((page) => ({ slug: page.slug, path: join(ROOT, page.slug, 'index.html'), kind: 'page' })),
+  ...fixitTreeKeys.map((key) => ({ slug: `fixit/${key}`, path: join(ROOT, 'fixit', key, 'index.html'), kind: 'tree' })),
 ];
 
 for (const entry of publicHtmlFiles) {
@@ -765,6 +768,45 @@ for (const app of catalog.apps) {
 for (const app of catalog.retiredApps) {
   if (sitemap.includes(`<loc>${catalog.site.baseUrl}${app.slug}/</loc>`)) {
     fail(`退役アプリがsitemapに残っている: ${app.slug}`);
+  }
+}
+
+// --- 直し方ナビの静的ページ(fixit/<key>/) ---
+// 対話式の1ページ版への導線(ONE_PAGE_TREES)と treePages が一致すること、
+// canonicalが自分自身であること、sitemapに載ること、H1が1つであること、
+// Amazonリンクは先頭に静的な「広告」ラベルを持つこと、AdSenseを載せないことを確かめる。
+const oneParam = read(join(ROOT, 'fixit', 'index.html')).match(/const ONE_PAGE_TREES = \[([^\]]*)\];/);
+const oneRef = oneParam ? [...oneParam[1].matchAll(/'([^']+)'/g)].map((match) => match[1]) : null;
+if (!oneRef || JSON.stringify([...oneRef].sort()) !== JSON.stringify([...fixitTreeKeys].sort())) {
+  fail('fixit/index.html の ONE_PAGE_TREES が fixit/app.json の treePages と一致しない');
+}
+if (fixitTreeKeys.length === 0) fail('fixit/app.json の treePages がない');
+for (const key of fixitTreeKeys) {
+  const label = `fixit/${key}`;
+  const path = join(ROOT, 'fixit', key, 'index.html');
+  if (!existsSync(path)) {
+    fail(`公開ページのindex.htmlがない: ${label}`);
+    continue;
+  }
+  const html = read(path);
+  const visible = staticHtml(html);
+  const expectedUrl = `${catalog.site.baseUrl}fixit/${key}/`;
+  const canonicals = tags(visible, 'link').filter((tag) => /\brel=["']canonical["']/i.test(tag));
+  if (canonicals.length !== 1 || attr(canonicals[0], 'href') !== expectedUrl) {
+    fail(`canonicalが自分自身でない: ${label}`);
+  }
+  if (!sitemap.includes(`<loc>${expectedUrl}</loc>`)) fail(`sitemapに未掲載: ${label}`);
+  if (count(visible, /<h1\b[^>]*>/gi) !== 1) fail(`h1は1件必要: ${label}`);
+  const amazonAnchors = [...html.matchAll(/<a\b[^>]*\bhref=["']https:\/\/www\.amazon\.co\.jp\//gi)].length;
+  const labelled = [...html.matchAll(/<a\b[^>]*\bhref=["']https:\/\/www\.amazon\.co\.jp\/[^"']*["'][^>]*>(?=<span class="lab" data-ad-label>広告<\/span>)/gi)].length;
+  if (amazonAnchors !== labelled) fail(`Amazonリンクの先頭に「広告」ラベルがない: ${label}`);
+  if (/adsbygoogle|googlesyndication/.test(html)) fail(`直し方ナビの静的ページにAdSenseを載せない: ${label}`);
+  if (!html.includes('src="../../analytics.js"') || !html.includes('src="../../affiliate.js"')) {
+    fail(`analytics.js / affiliate.js の読み込みがない: ${label}`);
+  }
+  if (/"@type":\s*"(HowTo|FAQPage)"/.test(html)) fail(`HowTo/FAQPageは使わない: ${label}`);
+  for (const match of html.matchAll(/data-product-key=["']([a-z0-9][a-z0-9._-]*)["']/gi)) {
+    if (!affiliateProducts?.[match[1]]) fail(`未登録affiliate product key参照: ${label} -> ${match[1]}`);
   }
 }
 

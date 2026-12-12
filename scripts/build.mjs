@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commerceProjection } from './commerce-catalog.mjs';
+import { renderFixitTreePages } from './fixit-trees.mjs';
 import { matchesMemory, isCommerceProduct, EVIDENCE_LABELS } from '../shared/commerce-policy.js';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -484,7 +485,7 @@ function renderReadmeQuality(catalog) {
   return lines.join('\n');
 }
 
-function renderSitemap(catalog) {
+function renderSitemap(catalog, treePageEntries) {
   const baseUrl = catalog.site.baseUrl;
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -500,6 +501,12 @@ function renderSitemap(catalog) {
     if (page.sitemap === false) continue;
     lines.push(
       `  <url><loc>${baseUrl}${page.slug}/</loc><priority>${page.sitemapPriority}</priority></url>`
+    );
+  }
+  // 直し方ナビの決定木ごとの静的ページ。優先度は親アプリ(fixit)と同じにする。
+  for (const entry of treePageEntries) {
+    lines.push(
+      `  <url><loc>${baseUrl}${entry.dir}/</loc><changefreq>monthly</changefreq><priority>${entry.priority}</priority></url>`
     );
   }
   lines.push('</urlset>');
@@ -886,12 +893,28 @@ function writeIfChanged(path, content, results) {
   }
 }
 
+// 直し方ナビの決定木ごとの静的ページ(fixit/<key>/)。TREESはfixit/index.htmlから切り出す。
+function buildFixitTreePages(catalog) {
+  const appConfig = JSON.parse(readFileSync(join(ROOT, 'fixit', 'app.json'), 'utf8'));
+  const source = readFileSync(join(ROOT, 'fixit', 'index.html'), 'utf8');
+  const catalogApp = catalog.apps.find((app) => app.slug === 'fixit');
+  if (!catalogApp) throw new Error('catalog.apps に fixit がない');
+  return renderFixitTreePages({ catalog, appConfig, source }).map((page) => ({
+    ...page,
+    priority: catalogApp.sitemapPriority,
+  }));
+}
+
 function main() {
   const catalog = loadCatalog();
   const commerce = commerceProjection(catalog);
   const slugs = listAppDirs();
   const results = [];
   const generated = '// Generated from site/catalog.json by scripts/build.mjs. Do not edit.\n';
+  const treePages = buildFixitTreePages(catalog);
+  for (const page of treePages) {
+    writeIfChanged(join(ROOT, page.dir, 'index.html'), page.html, results);
+  }
   writeIfChanged(join(ROOT, 'shared/commerce-config.js'), `${generated}export const commerceConfig = Object.freeze(${jsonForScript(commerce)});\n`, results);
   writeIfChanged(join(ROOT, 'workers/commerce-api/generated-products.js'), `${generated}export const commerceConfig = Object.freeze(${jsonForScript(commerce)});\n`, results);
   for (const page of catalog.pages.filter(page => page.managedHead)) {
@@ -959,7 +982,7 @@ function main() {
     renderReadmeQuality(catalog)
   );
   writeIfChanged(join(ROOT, 'README.md'), readmeWithQuality, results);
-  writeIfChanged(join(ROOT, 'sitemap.xml'), renderSitemap(catalog), results);
+  writeIfChanged(join(ROOT, 'sitemap.xml'), renderSitemap(catalog, treePages), results);
   writeIfChanged(join(ROOT, 'ads.txt'), renderAdsTxt(catalog), results);
 
   for (const retiredApp of catalog.retiredApps) {

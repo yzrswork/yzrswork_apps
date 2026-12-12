@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>iPhoneでYahoo!メールが急に使えないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f8f9fb" />
+<meta name="description" content="「パスワードが正しくありません」と出る／IMAP・SMTP設定の直し方。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://apps.yzrswork.com/fixit/yahoo-mail/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="や印工務店 — YZRS WORK" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:title" content="iPhoneでYahoo!メールが急に使えないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta property="og:description" content="「パスワードが正しくありません」と出る／IMAP・SMTP設定の直し方。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta property="og:url" content="https://apps.yzrswork.com/fixit/yahoo-mail/" />
+<meta property="og:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="iPhoneでYahoo!メールが急に使えないときの切り分け手順 | 直し方ナビ | や印工務店の道具箱" />
+<meta name="twitter:description" content="「パスワードが正しくありません」と出る／IMAP・SMTP設定の直し方。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。" />
+<meta name="twitter:image" content="https://apps.yzrswork.com/icons/og-fixit.png?v=20261104" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "iPhoneでYahoo!メールが急に使えない",
+  "url": "https://apps.yzrswork.com/fixit/yahoo-mail/",
+  "description": "「パスワードが正しくありません」と出る／IMAP・SMTP設定の直し方。直し方ナビの質問と分岐を、すべての手順まで1ページで確認できます。",
+  "inLanguage": "ja",
+  "publisher": {
+    "@type": "Organization",
+    "name": "や印工務店 (yzrswork)",
+    "url": "https://note.com/yzrswork"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "道具箱",
+      "item": "https://apps.yzrswork.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "直し方ナビ",
+      "item": "https://apps.yzrswork.com/fixit/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "iPhoneでYahoo!メールが急に使えない",
+      "item": "https://apps.yzrswork.com/fixit/yahoo-mail/"
+    }
+  ]
+}
+</script>
+<script src="../../affiliate.js"></script>
+<script async src="../../analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../shared/tokens.css" />
+<link rel="stylesheet" href="../../shared/navigator.css" />
+<style>
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--jp); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 680px; margin: 0 auto; padding: 22px 18px 40px; }
+  .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0 0 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+  .breadcrumb li + li::before { content: "›"; margin-right: 6px; color: var(--line-strong); }
+  .breadcrumb a { color: var(--ink-soft); }
+  .breadcrumb [aria-current] { color: var(--ink); }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 8px; }
+  h1 { font-size: clamp(24px, 6.5vw, 32px); line-height: 1.3; margin: 0 0 14px; letter-spacing: 0.01em; }
+  .lead { font-size: 15px; color: var(--ink-soft); margin: 0 0 12px; }
+  .lead-sub { display: block; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .article-link { font-size: 13.5px; margin: 0 0 4px; }
+  .article-link a, .ext-links a, .deals-line a, .next-list a { color: var(--terracotta-deep); }
+  .cta { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 6px; padding: 12px 18px; background: var(--action); color: #fff; border-radius: 8px; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .cta:hover, .cta:focus-visible { background: var(--action-deep); outline: none; }
+  .all-steps { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .all-steps > h2 { font-size: 20px; line-height: 1.4; margin: 0 0 6px; }
+  .note { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; margin: 0 0 14px; scroll-margin-top: 16px; }
+  .node.solution { border-color: var(--line-strong); }
+  .node h3 { font-size: 17px; line-height: 1.5; margin: 0 0 10px; }
+  .node > p { font-size: 14.5px; margin: 0 0 10px; }
+  .node .help { font-size: 13px; color: var(--muted); background: rgba(181, 69, 27, 0.05); border-left: 3px solid var(--terracotta); padding: 9px 12px; border-radius: 0 6px 6px 0; }
+  .node .warn { font-size: 13.5px; font-weight: 500; color: var(--terracotta-deep); background: rgba(181, 69, 27, 0.09); border-radius: 8px; padding: 11px 13px; }
+  .node .text2 { color: var(--ink-soft); }
+  ol.steps { margin: 4px 0 14px; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps li { counter-increment: step; position: relative; padding: 8px 0 8px 36px; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--action); color: #fff; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  .tools-box { margin: 14px 0 4px; padding: 14px; background: var(--paper-2); border-radius: 10px; }
+  .tools-box h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta-deep); margin: 0 0 8px; }
+  .tool-list { list-style: none; margin: 0; padding: 0; }
+  .tool-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+  .tool-link:hover, .tool-link:focus-visible { border-color: var(--action); outline: none; }
+  .tool-link .lab { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .tool-link .tool-name { flex: 1 1 200px; font-weight: 500; }
+  .tool-link .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .deals-line { margin: 10px 0 0; font-size: 13px; }
+  p.next-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
+  .next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }
+  .next-list a:hover, .next-list a:focus-visible { border-color: var(--action); background: var(--action-tint); outline: none; }
+  .ext-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .page-foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 12px; color: var(--muted); }
+  .page-foot a { color: var(--terracotta-deep); }
+  .footer-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  @media (max-width: 480px) { .page { padding: 18px 14px 32px; } }
+</style>
+</head>
+<body>
+<main class="page yapps-navigator">
+  <nav class="breadcrumb" aria-label="パンくず">
+    <ol>
+      <li><a href="/">道具箱</a></li>
+      <li><a href="/fixit/">直し方ナビ</a></li>
+      <li aria-current="page">iPhoneでYahoo!メールが急に使えない</li>
+    </ol>
+  </nav>
+
+  <header>
+    <p class="kicker">切り分け 01</p>
+    <h1>iPhoneでYahoo!メールが急に使えない</h1>
+    <p class="lead"><span class="lead-sub">「パスワードが正しくありません」と出る／IMAP・SMTP設定の直し方</span> Yahoo!は2026年2月26日、サードパーティ製メールアプリのアクセス設定を推奨状態へ順次変更すると告知しました。元記事の実例ではIMAP/SMTPが無効になっており、再度「利用する」にして復旧しています。同じ表示でも、IDロックやパスワード設定など別の原因もあります。</p>
+    <p class="article-link"><a href="https://note.com/yzrswork/n/n1b799d6967c5" target="_blank" rel="noopener noreferrer">元記事（note） ↗</a></p>
+    <a class="cta" href="/fixit/#yahoo-mail">対話式で切り分ける →</a>
+  </header>
+
+  <section class="all-steps" aria-labelledby="all-steps-title">
+    <h2 id="all-steps-title">切り分けの全手順</h2>
+    <p class="note">対話式と同じ分岐を、質問と解決手順のすべてで並べています。選択肢の項目から次の項目へ移動できます。</p>
+
+<article class="node question" id="node-y0">
+  <p class="kicker">質問</p>
+  <h3>iPhoneの標準メールで、Yahoo!メールが急に送受信できなくなりましたか？</h3>
+  <p class="help">Yahoo!は2026年2月26日、サードパーティ製メールアプリのアクセス設定を推奨状態へ順次変更すると告知しました。元記事の実例ではIMAP/SMTPが無効になっており、再度「利用する」にして復旧しています。同じ表示でも、IDロックやパスワード設定など別の原因もあります。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-y1">はい（パスワードは変えていない）</a></li>
+    <li><a href="#node-yAcct">パスワード自体を忘れた／変えた</a></li>
+    <li><a href="#node-ySettings">メールソフトのIMAP/SMTP設定値が知りたい</a></li>
+    <li><a href="#node-yOther">症状がちょっと違う</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-y1">
+  <p class="kicker">質問</p>
+  <h3>まず落ち着いてください。先にやることがあります。</h3>
+  <p class="warn">焦ってパスワードを何度も入れると、Yahoo! JAPAN IDが一時的にロックされます。iPhoneのダイアログはいったんキャンセルして、先にPCで設定を変えます。</p>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-y2">了解。次へ</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-yAcct">
+  <p class="kicker">解決手順</p>
+  <h3>それはアカウント側の問題です</h3>
+  <ol class="steps">
+    <li>ブラウザで Yahoo! JAPAN にアクセスし、ID／パスワードを再設定する</li>
+    <li>何度もパスワードを間違えてロックされている場合は、しばらく時間を置いてから再試行する</li>
+    <li>パスワードが確定したら、このナビの最初に戻ってメール設定を確認する</li>
+  </ol>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-ySettings">
+  <p class="kicker">解決手順</p>
+  <h3>メールソフトのサーバ設定値（IMAP / SMTP / POP）</h3>
+  <p class="text2">iPhone標準メール以外（Thunderbird等）で設定する場合の値です。先にPC側で「IMAP/POP/SMTPアクセス」を有効化しておく必要があります。</p>
+  <p class="help">シークレットIDを使っている場合は、ログイン名にもシークレットIDを設定します。サーバ値は変わることがあるため、最新はYahoo!メール公式ヘルプで確認してください。</p>
+  <ol class="steps">
+    <li>受信 IMAP: <code>imap.mail.yahoo.co.jp</code> ／ ポート <code>993</code> ／ SSL(SSL/TLS) 有効</li>
+    <li>受信 POP: <code>pop.mail.yahoo.co.jp</code> ／ ポート <code>995</code> ／ SSL 有効</li>
+    <li>送信 SMTP: <code>smtp.mail.yahoo.co.jp</code> ／ ポート <code>465</code> ／ SSL 有効・認証あり</li>
+    <li>認証にはYahoo! JAPAN IDのパスワードを使う（パスワード未設定のIDは、先にパスワードを設定）</li>
+    <li>つながらない時は、先にアクセス許可（IMAP/SMTPを「利用する」）を確認</li>
+  </ol>
+  <ul class="ext-links">
+    <li><a href="https://support.yahoo-net.jp/PccMail/s/article/H000007321" target="_blank" rel="noopener noreferrer">↗ Yahoo!メール公式のサーバ設定</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="#node-y3">アクセス許可の設定手順へ</a></li>
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-yOther">
+  <p class="kicker">解決手順</p>
+  <h3>このナビはYahoo!のIMAP/SMTP遮断トラブル向けです</h3>
+  <p class="text2">Yahoo!公式では、アクセス許可以外にもメールボックスのロック、設定値の誤り、パスワード未設定・変更、海外アクセス制限、セキュリティソフトなどを原因として案内しています。</p>
+  <ul class="ext-links">
+    <li><a href="https://support.yahoo-net.jp/PccMail/s/article/H000007333" target="_blank" rel="noopener noreferrer">↗ Yahoo!公式の送受信トラブル確認項目</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-y2">
+  <p class="kicker">質問</p>
+  <h3>PCのブラウザでYahoo!メールにログインできますか？</h3>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-y3">できる</a></li>
+    <li><a href="#node-y2b">PCがない（スマホだけ）</a></li>
+    <li><a href="#node-yAcct">そもそもログインできない</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-y3">
+  <p class="kicker">質問</p>
+  <h3>PC側でIMAPとSMTPを有効にします</h3>
+  <p class="help">「許可する」に切り替えただけでは不十分。IMAPとSMTPを個別に「利用する」にするのが盲点です。</p>
+  <ol class="steps">
+    <li>mail.yahoo.co.jp にログイン</li>
+    <li>右上の歯車アイコン → 「メールの設定」 → 「IMAP/POP/SMTPアクセス」</li>
+    <li>「許可しない（推奨）」を「許可する」に切り替える</li>
+    <li>IMAPを「利用する」に変更して保存（受信用）</li>
+    <li>SMTPも「利用する」に変更して保存（送信用）</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-y4">保存した。次へ</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-y2b">
+  <p class="kicker">質問</p>
+  <h3>スマホのブラウザでも設定できます</h3>
+  <ol class="steps">
+    <li>Safari等で mail.yahoo.co.jp を開く</li>
+    <li>ページ下部などから「PC版」表示に切り替える</li>
+    <li>PCと同じ設定画面が出れば、そのまま次の手順へ</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-y3">PC版表示にできた。次へ</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-y4">
+  <p class="kicker">質問</p>
+  <h3>iPhoneに戻って、パスワードを入れ直します</h3>
+  <ol class="steps">
+    <li>キャンセルしたダイアログが残っていれば、Yahoo!のパスワードを入力してOK</li>
+    <li>消えていれば <code>設定 → メール → アカウント → Yahoo!</code> を開き、パスワード欄を入力し直す</li>
+  </ol>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-y5">送受信できるか確認した</a></li>
+  </ul>
+</article>
+
+<article class="node question" id="node-y5">
+  <p class="kicker">質問</p>
+  <h3>送受信できるようになりましたか？</h3>
+  <p class="next-label">次の分岐</p>
+  <ul class="next-list">
+    <li><a href="#node-yWin">両方できた！</a></li>
+    <li><a href="#node-y5smtp">受信はできるが、送信だけできない</a></li>
+    <li><a href="#node-y5stuck">まだ全部だめ</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-yWin">
+  <p class="kicker">解決手順</p>
+  <h3>解決しました。おつかれさまでした。</h3>
+  <p class="text2">元記事の実例では、Yahoo!側で無効になっていたIMAP/SMTPアクセスを個別に「利用する」へ戻すことで、送受信とも復旧しました。</p>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n1b799d6967c5" target="_blank" rel="noopener noreferrer">↗ 元記事で詳しい設定手順を読む</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-y5smtp">
+  <p class="kicker">解決手順</p>
+  <h3>SMTP（送信）が有効になっていない可能性</h3>
+  <ol class="steps">
+    <li>PC側の「IMAP/POP/SMTPアクセス」をもう一度開く</li>
+    <li>SMTPが「利用する」になっているか確認し、なっていなければ変更して保存</li>
+    <li>iPhoneで送信を再試行する</li>
+  </ol>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="#node-yWin">送信もできた！</a></li>
+    <li><a href="#node-y5stuck">まだだめ</a></li>
+  </ul>
+</article>
+
+<article class="node solution" id="node-y5stuck">
+  <p class="kicker">解決手順</p>
+  <h3>考えられる原因をつぶします</h3>
+  <ol class="steps">
+    <li>パスワードを連続入力してID一時ロック中かも → しばらく時間を置く</li>
+    <li>ブラウザ版Yahoo!メールへ一度ログインし、メールボックスのロックや追加認証を解除する</li>
+    <li>iPhone側のパスワードをもう一度入力し直す（<code>設定 → メール → アカウント</code>）</li>
+    <li>IMAPとSMTPが両方「利用する」で保存済みか、PCで再確認する</li>
+    <li>パスワードを使わないログイン設定の場合は、メールソフト用にYahoo! JAPAN IDのパスワードを設定する</li>
+    <li>海外アクセス制限、セキュリティソフト／ルーター、Yahoo!側の送信制限も確認する</li>
+  </ol>
+  <ul class="ext-links">
+    <li><a href="https://note.com/yzrswork/n/n1b799d6967c5" target="_blank" rel="noopener noreferrer">↗ 元記事で手順を見る</a></li>
+  </ul>
+  <p class="next-label">次の案内</p>
+  <ul class="next-list">
+    <li><a href="/fixit/">最初に戻る</a></li>
+  </ul>
+</article>
+  </section>
+
+  <footer class="page-foot">
+    <p><a class="cta" href="/fixit/#yahoo-mail">対話式で切り分ける →</a></p>
+    <p class="footer-meta">Amazonのアソシエイトとして、や印工務店は適格販売により収入を得ています。</p>
+    <p class="footer-meta"><a href="/">道具箱トップ</a> ・ <a href="/fixit/">直し方ナビ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/about/">運営者について</a></p>
+    <p class="footer-meta">© や印工務店 / yzrswork — 直し方ナビ</p>
+  </footer>
+</main>
+</body>
+</html>
