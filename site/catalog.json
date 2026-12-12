@@ -899,7 +899,7 @@
     {
       "slug": "deals",
       "name": "YZRS DEALS",
-      "readmeDescription": "承認済み推薦品のCommerce基盤。Phase 0は表示停止・noindex。",
+      "readmeDescription": "承認済み推薦品の用途・推薦理由と、Amazonの取得時価格を掲載。noindex。",
       "readmeOrder": 30,
       "sitemap": false,
       "managedHead": true,

@@ -52,7 +52,7 @@ amazonSupportApprovedは旧gate名を維持していますが、今回はOwner�
 | ねじ下穴ナビ | タップ下穴、バカ穴、木ねじ下穴の径をねじサイズから早見 | `neji/` |
 | プライバシーポリシー | GA4、広告、Amazonアソシエイトについて | `privacy/` |
 | 運営者について | や印工務店、サイトの成り立ち、お問い合わせ | `about/` |
-| YZRS DEALS | 承認済み推薦品のCommerce基盤。Phase 0は表示停止・noindex。 | `deals/` |
+| YZRS DEALS | 承認済み推薦品の用途・推薦理由と、Amazonの取得時価格を掲載。noindex。 | `deals/` |
 <!-- BUILD:README-TOOLS:END -->
 
 ## コンテンツ品質監査

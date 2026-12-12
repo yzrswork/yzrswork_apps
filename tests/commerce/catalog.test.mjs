@@ -108,6 +108,19 @@ test('static Deals: ordered rows keep judgment and safety visible; full rational
   assert.doesNotMatch(html, /"@type":\s*"(?:Product|Offer|WebApplication)"/);
   assert.ok(!readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8').includes('/deals/'));
 });
+test('static Deals: every product box opens with a 広告 label before any Amazon link (stealth-marketing disclosure)', () => {
+  const html = readFileSync(new URL('../../deals/index.html', import.meta.url), 'utf8');
+  const rows = [...html.matchAll(/<article\b[^>]*data-deals-card="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
+  assert.equal(rows.length, Object.keys(browser.products).length);
+  for (const [card, key] of rows) {
+    const label = card.match(/<p\b[^>]*class="[^"]*\bcommerce-ad-label\b[^"]*"[^>]*>広告<\/p>/);
+    assert.ok(label, `${key}: 広告 label inside the product box`);
+    assert.equal(label.index, card.indexOf('<p'), `${key}: label is the first element of the box`);
+    assert.ok(label.index < card.indexOf('<a '), `${key}: label precedes the image link`);
+    assert.ok(label.index < card.indexOf('data-commerce-cta'), `${key}: label precedes the Amazon CTA`);
+  }
+  assert.equal([...html.matchAll(/class="commerce-ad-label"/g)].length, rows.length, 'one 広告 label per product box');
+});
 test('pending cannot be enabled; approved cannot bypass product review; dynamic data rejected', () => {
   for (const mutate of [p => { p.enabled = true; }, p => { p.ownerReview = 'approved'; p.enabled = true; }, p => { p.price = 9000; }]) {
     const fixture = withPending(catalog); mutate(fixture.site.affiliate.products[PENDING_KEY]);
