@@ -14,7 +14,7 @@ const read = path => readFileSync(join(root, path), 'utf8');
 const catalog = JSON.parse(read('site/catalog.json'));
 const fixitApp = JSON.parse(read('fixit/app.json'));
 const indexHtml = read('fixit/index.html');
-const KEYS = ['yahoo-mail', 'aux-no-sound'];
+const KEYS = ['yahoo-mail', 'win-share', 'pc-boot', 'obsidian-sync', 'aux-no-sound'];
 const BASE = 'https://apps.yzrswork.com/';
 
 // 出力HTMLの見た目の文字列（タグ除去・実体参照の復元）。テストは実装の escape 方式に依存させない。

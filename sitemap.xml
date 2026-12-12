@@ -17,5 +17,8 @@
   <url><loc>https://apps.yzrswork.com/about/</loc><priority>0.4</priority></url>
   <url><loc>https://apps.yzrswork.com/privacy/</loc><priority>0.3</priority></url>
   <url><loc>https://apps.yzrswork.com/fixit/yahoo-mail/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://apps.yzrswork.com/fixit/win-share/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://apps.yzrswork.com/fixit/pc-boot/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://apps.yzrswork.com/fixit/obsidian-sync/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://apps.yzrswork.com/fixit/aux-no-sound/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
