@@ -193,6 +193,65 @@ function plainForMeta(value) {
   return String(value).replace(/<[^>]+>/g, '');
 }
 
+// fixit/app.json の treeRelated(ツリーのキー → 関連する道具の配列)を、表示用の配列にする。
+// slug は catalog.apps(公開アプリ)にあるものだけ通す。外れた指定は例外にして、ビルドを止める(Fail Closed)。
+function relatedToolsFor(key, appConfig, catalog) {
+  const map = appConfig.treeRelated || {};
+  if (!Object.hasOwn(map, key)) return [];
+  const entries = map[key];
+  if (!Array.isArray(entries)) throw new Error(`fixit/app.json の treeRelated.${key} が配列ではない`);
+  const publicSlugs = new Set(catalog.apps.map(app => app.slug));
+  return entries.map((entry, index) => {
+    const where = `treeRelated.${key}[${index}]`;
+    if (!entry || typeof entry !== 'object') throw new Error(`${where} が不正`);
+    const { slug, label, reason } = entry;
+    if (typeof slug !== 'string' || !/^[a-z0-9-]+$/.test(slug)) throw new Error(`${where} の slug が不正: ${slug}`);
+    if (!publicSlugs.has(slug)) throw new Error(`${where} の slug が公開アプリ(catalog.apps)にない: ${slug}`);
+    if (typeof label !== 'string' || label === '' || typeof reason !== 'string' || reason === '') {
+      throw new Error(`${where} の label / reason が不正`);
+    }
+    return { slug, label, reason };
+  });
+}
+
+// 直し方ナビの1行(困りごとの行と同じ形)。href は同じオリジンのルート相対パスだけを渡す。
+function rowLink(href, title, sub) {
+  return [
+    `      <li><a class="row-link" href="${escapeHtml(href)}">`,
+    `<span class="row-text"><span class="row-title">${escapeHtml(title)}</span><span class="row-sub">${escapeHtml(sub)}</span></span>`,
+    '<span class="row-arrow" aria-hidden="true">→</span></a></li>',
+  ].join('');
+}
+
+function relatedToolsSection(related) {
+  if (!related.length) return '';
+  const rows = related.map(item => rowLink(`/${item.slug}/`, item.label, item.reason)).join('\n');
+  return [
+    '  <section class="related-tools" aria-labelledby="related-tools-title">',
+    '    <h2 id="related-tools-title">関連する道具</h2>',
+    '    <ul class="row-list">',
+    rows,
+    '    </ul>',
+    '  </section>',
+  ].join('\n');
+}
+
+// 「ほかの困りごと」: 自分以外の切り分けを treePages の順で並べる。
+function otherTreesSection(key, treeKeys, trees) {
+  const rows = treeKeys
+    .filter(other => other !== key)
+    .map(other => rowLink(`/fixit/${other}/`, trees[other].title, trees[other].sub))
+    .join('\n');
+  return [
+    '  <section class="other-trees" aria-labelledby="other-trees-title">',
+    '    <h2 id="other-trees-title">ほかの困りごと</h2>',
+    '    <ul class="row-list other-list">',
+    rows,
+    '    </ul>',
+    '  </section>',
+  ].join('\n');
+}
+
 function renderNodeArticle(treeKey, id, node, catalog) {
   const isSolution = node.type === 'solution';
   const parts = [];
@@ -296,13 +355,25 @@ const PAGE_STYLE = `
   .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }
   .next-list a:hover, .next-list a:focus-visible { border-color: var(--action); background: var(--action-tint); outline: none; }
   .ext-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .related-tools, .other-trees { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .related-tools > h2, .other-trees > h2 { font-size: 18px; line-height: 1.4; margin: 0 0 12px; }
+  .row-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .row-link { display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+  .row-link:hover { border-color: var(--line-strong); background: var(--action-tint); }
+  .row-link:focus-visible { border-color: var(--action); outline: 3px solid var(--terracotta-deep); outline-offset: 3px; }
+  .row-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .row-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; word-break: auto-phrase; }
+  .row-sub { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .row-arrow { flex-shrink: 0; color: var(--muted); font-size: 16px; }
+  @media (min-width: 720px) { .other-list { grid-template-columns: 1fr 1fr; } }
   .page-foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 12px; color: var(--muted); }
   .page-foot a { color: var(--terracotta-deep); }
   .footer-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
   @media (max-width: 480px) { .page { padding: 18px 14px 32px; } }
 `;
 
-export function renderFixitTreePage({ key, tree, catalog, appConfig }) {
+// trees は TREES の全ツリー、treeKeys は fixit/app.json の treePages の順。
+export function renderFixitTreePage({ key, tree, trees, treeKeys, catalog, appConfig }) {
   const base = catalog.site.baseUrl;
   const siteName = catalog.site.name;
   const canonical = `${base}fixit/${key}/`;
@@ -337,6 +408,10 @@ export function renderFixitTreePage({ key, tree, catalog, appConfig }) {
     ? `<p class="article-link"><a href="${escapeHtml(httpsUrl(tree.article.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(tree.article.label)} ↗</a></p>`
     : '';
   const startHelp = startNode.help ? ` ${safeInline(startNode.help)}` : '';
+  const moreSections = [
+    relatedToolsSection(relatedToolsFor(key, appConfig, catalog)),
+    otherTreesSection(key, treeKeys, trees),
+  ].filter(Boolean).join('\n\n');
   const ogTitle = escapeHtml(title);
   const ogDescription = escapeHtml(description);
 
@@ -403,6 +478,8 @@ ${sitebarBlock()}
 ${articles}
   </section>
 
+${moreSections}
+
   <footer class="page-foot">
     <p><a class="cta" href="/fixit/#${escapeHtml(key)}">対話式で切り分ける →</a></p>
     <p class="footer-meta">Amazonのアソシエイトとして、や印工務店は適格販売により収入を得ています。</p>
@@ -422,9 +499,13 @@ export function renderFixitTreePages({ catalog, appConfig, source }) {
     throw new Error('fixit/app.json の treePages が不正');
   }
   const trees = extractFixitTrees(source, keys);
+  // treeRelated は treePages にあるキーだけを持つ。綴りの違いで関連が黙って消えないようにする。
+  for (const key of Object.keys(appConfig.treeRelated || {})) {
+    if (!keys.includes(key)) throw new Error(`fixit/app.json の treeRelated に treePages にないキーがある: ${key}`);
+  }
   return keys.map(key => ({
     key,
     dir: `fixit/${key}`,
-    html: renderFixitTreePage({ key, tree: trees[key], catalog, appConfig }),
+    html: renderFixitTreePage({ key, tree: trees[key], trees, treeKeys: keys, catalog, appConfig }),
   }));
 }

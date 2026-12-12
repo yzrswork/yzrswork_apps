@@ -56,6 +56,27 @@
     "obsidian-sync",
     "aux-no-sound"
   ],
+  "treeRelated": {
+    "pc-boot": [
+      {
+        "slug": "mem",
+        "label": "メモリ選びナビ",
+        "reason": "メモリを1枚ずつ試す前に、DDRの規格と2枚構成の組み方を確かめる"
+      },
+      {
+        "slug": "build",
+        "label": "自作PC 構成プランナー",
+        "reason": "CPUソケットとメモリ規格、電源容量の目安を、構成全体で見直す"
+      }
+    ],
+    "aux-no-sound": [
+      {
+        "slug": "haisen",
+        "label": "配線ナビ(初級)",
+        "reason": "ステレオ・モノラルジャックの端子を色分けで確かめ、DETとGNDを見分ける"
+      }
+    ]
+  },
   "robots": null,
   "applicationCategory": "UtilitiesApplication",
   "analyticsSrc": "../analytics.js",
