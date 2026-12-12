@@ -116,6 +116,17 @@
   .next-list a { display: block; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; font-size: 14px; text-decoration: none; }
   .next-list a:hover, .next-list a:focus-visible { border-color: var(--action); background: var(--action-tint); outline: none; }
   .ext-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .related-tools, .other-trees { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .related-tools > h2, .other-trees > h2 { font-size: 18px; line-height: 1.4; margin: 0 0 12px; }
+  .row-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .row-link { display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+  .row-link:hover { border-color: var(--line-strong); background: var(--action-tint); }
+  .row-link:focus-visible { border-color: var(--action); outline: 3px solid var(--terracotta-deep); outline-offset: 3px; }
+  .row-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .row-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; word-break: auto-phrase; }
+  .row-sub { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .row-arrow { flex-shrink: 0; color: var(--muted); font-size: 16px; }
+  @media (min-width: 720px) { .other-list { grid-template-columns: 1fr 1fr; } }
   .page-foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 12px; color: var(--muted); }
   .page-foot a { color: var(--terracotta-deep); }
   .footer-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
@@ -334,6 +345,16 @@
     <li><a href="/fixit/">最初に戻る</a></li>
   </ul>
 </article>
+  </section>
+
+  <section class="other-trees" aria-labelledby="other-trees-title">
+    <h2 id="other-trees-title">ほかの困りごと</h2>
+    <ul class="row-list other-list">
+      <li><a class="row-link" href="/fixit/yahoo-mail/"><span class="row-text"><span class="row-title">iPhoneでYahoo!メールが急に使えない</span><span class="row-sub">「パスワードが正しくありません」と出る／IMAP・SMTP設定の直し方</span></span><span class="row-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="row-link" href="/fixit/pc-boot/"><span class="row-text"><span class="row-title">自作PCが起動しない／ビープ音が鳴る</span><span class="row-sub">電源は入るのに画面が出ない・ビープ音で止まる時の切り分け</span></span><span class="row-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="row-link" href="/fixit/obsidian-sync/"><span class="row-text"><span class="row-title">iPhoneのObsidianがiCloudで同期できない</span><span class="row-sub">「Store in iCloud」が押せない／保管庫のマトリョーシカ現象</span></span><span class="row-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="row-link" href="/fixit/aux-no-sound/"><span class="row-text"><span class="row-title">BluetoothアンプでAUXだけ音が出ない</span><span class="row-sub">Bluetoothは鳴るのにAUX INは無音（YS-AP50Lなどのアンプ基板）</span></span><span class="row-arrow" aria-hidden="true">→</span></a></li>
+    </ul>
   </section>
 
   <footer class="page-foot">

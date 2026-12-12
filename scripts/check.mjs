@@ -805,6 +805,17 @@ for (const key of fixitTreeKeys) {
   }
   if (!sitemap.includes(`<loc>${expectedUrl}</loc>`)) fail(`sitemapに未掲載: ${label}`);
   if (count(visible, /<h1\b[^>]*>/gi) !== 1) fail(`h1は1件必要: ${label}`);
+  // 「ほかの困りごと」の節は、自分以外の切り分けすべてへのリンクを持ち、自分自身へのリンクは持たない。
+  const otherTrees = visible.match(/<section class="other-trees"[\s\S]*?<\/section>/);
+  if (!otherTrees) {
+    fail(`「ほかの困りごと」の節がない: ${label}`);
+  } else {
+    for (const other of fixitTreeKeys) {
+      const linked = otherTrees[0].includes(`href="/fixit/${other}/"`);
+      if (other === key && linked) fail(`「ほかの困りごと」に自分自身へのリンクがある: ${label}`);
+      if (other !== key && !linked) fail(`「ほかの困りごと」に fixit/${other} へのリンクがない: ${label}`);
+    }
+  }
   const amazonAnchors = [...html.matchAll(/<a\b[^>]*\bhref=["']https:\/\/www\.amazon\.co\.jp\//gi)].length;
   const labelled = [...html.matchAll(/<a\b[^>]*\bhref=["']https:\/\/www\.amazon\.co\.jp\/[^"']*["'][^>]*>(?=<span class="lab" data-ad-label>広告<\/span>)/gi)].length;
   if (amazonAnchors !== labelled) fail(`Amazonリンクの先頭に「広告」ラベルがない: ${label}`);
