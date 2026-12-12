@@ -356,7 +356,8 @@
   .ext-link .lab { font-family: var(--mono); font-size: 11px; color: var(--muted); }
   .tools { margin-top: 16px; }
   .tools-lead { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-  .ext-link.tool .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; }
+  .ext-link.tool .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .ext-link.tool .lab[data-ad-label] { flex-shrink: 0; border: 1px solid var(--rule-soft); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
   .affiliate {
     display: block;
     background: var(--action);
@@ -1308,7 +1309,7 @@ function renderNode(tree, node) {
       if (!p || p.ownerReview !== 'approved' || !p.evidence || p.evidence.level !== 'used') return;
       let url;
       try { url = window.yzrsAffiliate.urlFor(key); } catch (e) { return; }
-      toolsHtml += `<a class="ext-link tool" href="${esc(url)}" data-product-key="${esc(key)}" data-track-label="${esc(key)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab">広告</span>${esc(p.label)}<span class="tag">${esc(window.yzrsAffiliate.evidenceLabels[p.evidence.level] || '実使用')}</span></a><br>`;
+      toolsHtml += `<a class="ext-link tool" href="${esc(url)}" data-product-key="${esc(key)}" data-track-label="${esc(key)}" target="_blank" rel="noopener noreferrer sponsored nofollow"><span class="lab" data-ad-label>広告</span>${esc(p.label)}<span class="tag">${esc(window.yzrsAffiliate.evidenceLabels[p.evidence.level] || '実使用')}</span></a><br>`;
     });
     if (toolsHtml) html += `<div class="tools"><div class="tools-lead">次にやること：手順で使う道具</div>${toolsHtml}</div>`;
   }

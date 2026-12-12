@@ -59,10 +59,14 @@ function yzrsPrepareAffiliateLinks(root) {
     ["noopener", "noreferrer", "sponsored", "nofollow"].forEach(function (value) { rel.add(value); });
     a.setAttribute("rel", Array.from(rel).join(" "));
 
+    // ページ側で静的に「広告」を付けたリンク（data-ad-label）は重ねない。
+    // analytics.js が読み込まれない環境でも表示が残るよう、生成HTML側の表示を優先する。
+    if (a.querySelector("[data-ad-label]")) return;
     var badge = document.createElement("span");
     badge.textContent = "広告";
     badge.setAttribute("aria-label", "Amazonアソシエイト広告");
-    badge.style.cssText = "display:inline-block;margin-right:.45em;padding:.08em .42em;border:1px solid currentColor;border-radius:999px;font-size:.68em;font-weight:700;line-height:1.35;vertical-align:.12em;opacity:.82";
+    badge.setAttribute("data-ad-label", "");
+    badge.style.cssText = "display:inline-block;margin-right:.45em;padding:.08em .42em;border:1px solid currentColor;border-radius:4px;font-family:var(--mono,ui-monospace,monospace);font-size:.72em;font-weight:400;line-height:1.35;vertical-align:.12em;opacity:.82;white-space:nowrap;flex-shrink:0";
     a.insertBefore(badge, a.firstChild);
   });
 }

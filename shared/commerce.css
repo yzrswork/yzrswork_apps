@@ -13,6 +13,7 @@
 .commerce-card [data-commerce-image] img { width: 84px; height: 84px; object-fit: contain; }
 .commerce-card h2 { margin: 0; font-size: 20px; line-height: 1.5; }
 .commerce-card p { margin: 10px 0 0; }
+.commerce-card .commerce-ad-label { grid-column: 1 / -1; justify-self: start; margin: 0; padding: 1px 6px; border: 1px solid var(--rule-soft); border-radius: 4px; font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--muted); }
 .commerce-card .commerce-trust { margin-top: 6px; font-size: 14px; }
 .commerce-use, .commerce-spec { font-size: 15px; }
 .commerce-compatibility { font-size: 14px; color: var(--ink-soft); }
