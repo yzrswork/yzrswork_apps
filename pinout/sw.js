@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pinout-v9';
+const CACHE_NAME = 'pinout-v10';
 const CACHE_PREFIX = 'pinout-';
 const ASSETS = [
   './',
@@ -8,6 +8,7 @@ const ASSETS = [
   '../icons/icon-512.png',
   '../icons/icon-512-maskable.png',
   '../shared/tokens.css',
+  '../shared/sitebar.css',
   '../shared/navigator.css'
 ];
 

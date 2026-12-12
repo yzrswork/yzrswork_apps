@@ -41,7 +41,11 @@
   }
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/sitebar.css">
 <style>
   /* yzrswork.com と同じハイブリッド配色: ボタン・選択は青灰、強調文字はテラコッタ。黒と緑の面は使わない。 */
   :root{--rule:var(--line-strong); --sub:var(--action); --sub-tint:var(--action-tint); --tint:var(--action-tint); --raised:var(--card)}
@@ -50,13 +54,8 @@
   body{
     margin:0; font-family:var(--jp); background:var(--paper); color:var(--ink); line-height:1.6; -webkit-text-size-adjust:100%;
   }
-  .sitebar{background:var(--card); border-bottom:1px solid var(--line)}
-  .sitebar-inner{width:100%; max-width:720px; margin:0 auto; padding:4px 20px; display:flex; align-items:center; justify-content:space-between; gap:0 16px}
-  .sitebar a{display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--ink); text-decoration:none}
-  .sitebar b{font-size:16px; letter-spacing:.06em}
-  .sitebar span{color:var(--muted); font:500 11px/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase}
-  .sitebar .to-site{font-size:13px; font-weight:700; color:var(--sub)}
-  .wrap{width:100%; max-width:720px; min-width:0; margin:0 auto; padding:8px 20px 48px}
+  /* 幅は共通ヘッダー(shared/sitebar.css)と同じ。左右の余白は幅の側で取る。 */
+  .wrap{width:min(1120px,calc(100% - 40px)); min-width:0; margin:0 auto; padding:8px 0 48px}
   .wrap > header{padding:22px 0 4px}
   .wrap > header h1{margin:0; font-size:clamp(1.5rem,6vw,2rem); line-height:1.3; letter-spacing:.02em}
   .wrap > header h1 .a{color:var(--terracotta)}
@@ -70,18 +69,20 @@
   }
   .quick-nav a:hover{border-color:var(--action); color:var(--action-deep)}
   .quick-nav a:first-child{background:var(--action-tint); border-color:var(--action); color:var(--action-deep)}
-  :is(.quick-nav a,.featured,.app,.note-cta,.sitebar a,footer a):focus-visible{outline:3px solid var(--sub); outline-offset:3px}
+  :is(.quick-nav a,.featured,.app,.note-cta,.yzrs-sitebar a,.site-footer a):focus-visible{outline:3px solid var(--sub); outline-offset:3px}
   .about-detail{margin:28px 0 0; padding:16px 18px; border:1px solid var(--line); border-left:4px solid var(--sub); background:var(--card); border-radius:0 12px 12px 0}
   .about-detail h2{font-size:1rem; margin:0 0 8px; color:var(--ink)}
   .about-detail p{font-size:.84rem; color:var(--ink-soft); line-height:1.8; margin:0}
 
-  /* ── 最初の入口 ── */
+  /* ── 最初の入口(直し方ナビ): 左に文字、PC幅では右に写真 ── */
   a.featured{
-    display:block; min-width:0; text-decoration:none; color:inherit;
+    display:flex; align-items:center; gap:20px; min-width:0; text-decoration:none; color:inherit;
     background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);
     padding:18px 20px; margin:20px 0 8px;
   }
   a.featured:active{transform:translateY(1px)}
+  .featured-text{flex:1 1 auto; min-width:0}
+  .featured-thumb{display:block; flex:0 0 240px; width:240px; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:8px}
   .f-eyebrow{
     display:inline-block; font-family:var(--mono); font-size:11px; letter-spacing:.12em;
     text-transform:uppercase; color:var(--terracotta-deep); font-weight:500; margin-bottom:6px;
@@ -92,6 +93,7 @@
     display:inline-flex; align-items:center; min-height:44px; background:var(--action); color:#fff; font-weight:700;
     font-size:.88rem; padding:8px 18px; border-radius:8px;
   }
+  a.featured:hover .go{background:var(--action-deep)}
 
   /* ── カテゴリ ── */
   .cat-head{
@@ -101,18 +103,26 @@
   .cat-head h2{margin:0; font-size:1rem; font-weight:700; letter-spacing:.02em}
   .cat-head .cnt{margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--terracotta-deep); letter-spacing:.12em; text-transform:uppercase}
 
-  .grid{display:grid; gap:8px; min-width:0}
+  .grid{display:grid; gap:16px; min-width:0}
+  @media (min-width:600px) and (max-width:899px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:900px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 
+  /* ツールカード: 山の写真の下に文字。サイト本体の .home-tool と同じ形。 */
   a.app{
-    position:relative; display:block; min-width:0; text-decoration:none; color:inherit;
-    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 40px 12px 16px;
+    display:flex; flex-direction:column; height:100%; min-width:0; overflow:hidden;
+    text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:12px;
+    transition:border-color .15s ease;
   }
-  a.app::after{content:"→"; position:absolute; right:16px; top:50%; transform:translateY(-50%); color:var(--sub); font-weight:700}
+  a.app img{
+    display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top;
+    border-bottom:1px solid var(--line); background:var(--paper-2);
+  }
+  .app-text{flex:1 1 auto; min-width:0; padding:14px 16px 16px}
+  .app-cat{font-family:var(--mono); font-size:11px; line-height:1.6; letter-spacing:.1em; color:var(--muted)}
+  a.app .name{display:block; margin:4px 0 2px; font-size:16px; font-weight:700; line-height:1.45; color:var(--ink)}
+  a.app .desc{max-width:72ch; overflow-wrap:anywhere; margin:0; color:var(--muted); font-size:13px; line-height:1.6}
   a.app:hover{border-color:var(--action)}
-  a.featured:hover .go{background:var(--action-deep)}
   a.app:active{transform:translateY(1px)}
-  a.app .name{font-size:1rem; font-weight:700; color:var(--ink)}
-  a.app .desc{max-width:72ch; overflow-wrap:anywhere; margin:3px 0 0; color:var(--muted); font-size:.82rem; line-height:1.65}
 
   .deals-band{margin:24px 0 0; padding:14px 18px; background:var(--card); border:1px solid var(--line); border-radius:12px}
   .deals-band h2{margin:0; font-size:1rem; font-weight:700}
@@ -121,17 +131,46 @@
   .deals-band a:hover{text-decoration:underline; text-underline-offset:3px}
   .note-cta{display:flex; align-items:center; justify-content:center; min-height:48px; text-align:center; text-decoration:none; background:var(--raised); color:var(--sub); border:1px solid var(--sub); padding:10px 14px; border-radius:8px; font-weight:700; margin-top:26px}
   .note-cta:hover{background:var(--sub-tint)}
-  .muted{color:var(--muted); font-size:.78rem}
-  footer{text-align:center; margin-top:24px}
+
+  /* ── フッター: サイト本体の .site-footer と同じ4列 ── */
+  .site-footer{margin-top:56px}
+  .footer-inner{width:min(1120px,calc(100% - 40px)); margin-inline:auto; padding-block:40px 24px}
+  .footer-grid{display:grid; grid-template-columns:1.15fr repeat(3,minmax(0,1fr)); gap:32px}
+  .footer-brand{font-size:17px; font-weight:700}
+  .footer-intro{margin:8px 0 0; color:var(--muted); font-size:12px}
+  .footer-title{color:var(--muted); font-size:13px}
+  .footer-links{margin:8px 0 0; padding:0; list-style:none; font-size:13px}
+  .footer-links a{min-height:44px; display:inline-flex; align-items:center; color:var(--ink); text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:4px}
+  .footer-links a:hover{color:var(--terracotta); text-decoration-color:currentColor}
+  .footer-bottom{margin-top:24px; padding-top:16px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
+
+  @media (max-width:1000px){
+    .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:680px){
+    .footer-grid{gap:20px 16px}
+    .footer-grid > div:first-child{grid-column:1 / -1}
+  }
+  @media (max-width:599px){
+    /* スマホは写真を左に小さく置いた横並びにして、縦に流し読みできるようにする(サイト本体と同じ) */
+    .grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    a.app{flex-direction:row; align-items:center}
+    a.app img{flex:0 0 104px; width:104px; height:auto; aspect-ratio:4/3; border-bottom:0; border-right:1px solid var(--line)}
+    .app-text{padding:8px 12px}
+    a.app .name{margin:0 0 2px; font-size:15px}
+    a.app .desc{font-size:12.5px; line-height:1.55}
+    .featured-thumb{display:none}
+  }
   @media (max-width:520px){
-    .wrap,.sitebar-inner{padding-inline:16px}
     .quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 </style>
 <script async src="analytics.js"></script>
 </head>
 <body>
-<header class="sitebar"><div class="sitebar-inner"><a href="./" aria-label="や印工務店の道具箱 トップ"><b>や印工務店</b><span>toolbox</span></a><a class="to-site" href="https://yzrswork.com/">工房サイト yzrswork.com →</a></div></header>
+<!-- BUILD:SITEBAR:START -->
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<!-- BUILD:SITEBAR:END -->
 <div class="wrap">
   <header>
     <h1>や印工務店の<span class="a">道具箱</span></h1>
@@ -148,69 +187,120 @@
 
   <!-- BUILD:CATALOG:START -->
   <a class="featured" id="trouble" href="fixit/">
-    <span class="f-eyebrow">まず、困りごとを直す</span>
-    <div class="name">直し方ナビ</div>
-    <p class="desc">質問に答えるだけでトラブルを切り分ける診断ナビ。Yahoo!メール、Windows共有、自作PCビープ、Obsidian同期、BluetoothアンプのAUX無音に対応。</p>
-    <span class="go">診断を始める →</span>
+    <div class="featured-text">
+      <span class="f-eyebrow">まず、困りごとを直す</span>
+      <div class="name">直し方ナビ</div>
+      <p class="desc">質問に答えるだけでトラブルを切り分ける診断ナビ。Yahoo!メール、Windows共有、自作PCビープ、Obsidian同期、BluetoothアンプのAUX無音に対応。</p>
+      <span class="go">診断を始める →</span>
+    </div>
+    <img class="featured-thumb" src="images/tools/tool-fixit.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
   </a>
 
   <div class="cat-head" id="category-electronics"><h2>電子工作</h2><span class="cnt">5 TOOLS</span></div>
   <div class="grid">
     <a class="app" href="kit/">
-      <div class="name">装備ナビ</div>
-      <p class="desc">電子工作の工具と部品ストックをステップ別にチェック。足りないものだけ買い物リストに集約。</p>
+      <img src="images/tools/tool-kit.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">電子工作</div>
+        <div class="name">装備ナビ</div>
+        <p class="desc">電子工作の工具と部品ストックをステップ別にチェック。足りないものだけ買い物リストに集約。</p>
+      </div>
     </a>
     <a class="app" href="bench/">
-      <div class="name">工房の電卓</div>
-      <p class="desc">LED抵抗計算、カラーコード読み、555タイマー、電池駆動時間。作業台に常駐する計算ツール集。</p>
+      <img src="images/tools/tool-bench.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">電子工作</div>
+        <div class="name">工房の電卓</div>
+        <p class="desc">LED抵抗計算、カラーコード読み、555タイマー、電池駆動時間。作業台に常駐する計算ツール集。</p>
+      </div>
     </a>
     <a class="app" href="handa/">
-      <div class="name">はんだ付けナビ</div>
-      <p class="desc">はんだの種類と作業から適正なこて先温度を提示。イモはんだやブリッジのトラブル診断と道具選びつき。</p>
+      <img src="images/tools/tool-handa.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">電子工作</div>
+        <div class="name">はんだ付けナビ</div>
+        <p class="desc">はんだの種類と作業から適正なこて先温度を提示。イモはんだやブリッジのトラブル診断と道具選びつき。</p>
+      </div>
     </a>
     <a class="app" href="pinout/">
-      <div class="name">ピンアサインナビ</div>
-      <p class="desc">Raspberry Pi 3 Model B、Arduino Uno R3互換、classic ESP32/WROOM-32系に限定したピン早見表。公式資料リンクと対象外のS3明記つき。</p>
+      <img src="images/tools/tool-pinout.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">電子工作</div>
+        <div class="name">ピンアサインナビ</div>
+        <p class="desc">Raspberry Pi 3 Model B、Arduino Uno R3互換、classic ESP32/WROOM-32系に限定したピン早見表。公式資料リンクと対象外のS3明記つき。</p>
+      </div>
     </a>
     <a class="app" href="haisen/">
-      <div class="name">配線ナビ(初級)</div>
-      <p class="desc">ジャックやDCジャック、タクトスイッチ、LEDや電解コンデンサなど、初心者がつまずく部品の端子と極性を色分け表示。テスターでの確かめ方つき。</p>
+      <img src="images/tools/tool-haisen.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">電子工作</div>
+        <div class="name">配線ナビ(初級)</div>
+        <p class="desc">ジャックやDCジャック、タクトスイッチ、LEDや電解コンデンサなど、初心者がつまずく部品の端子と極性を色分け表示。テスターでの確かめ方つき。</p>
+      </div>
     </a>
   </div>
 
   <div class="cat-head" id="category-pc"><h2>自作PC</h2><span class="cnt">4 TOOLS</span></div>
   <div class="grid">
     <a class="app" href="mem/">
-      <div class="name">メモリ選びナビ</div>
-      <p class="desc">ソケットからDDR規格を確認し、用途から容量を選び、2枚構成で組むための選び方ナビ。</p>
+      <img src="images/tools/tool-mem.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">自作PC</div>
+        <div class="name">メモリ選びナビ</div>
+        <p class="desc">ソケットからDDR規格を確認し、用途から容量を選び、2枚構成で組むための選び方ナビ。</p>
+      </div>
     </a>
     <a class="app" href="hdd/">
-      <div class="name">HDD選びナビ</div>
-      <p class="desc">WDのHDDを用途から色で選び、型番末尾でCMR/SMRを判定。NASにSMRを避ける早見つき。</p>
+      <img src="images/tools/tool-hdd.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">自作PC</div>
+        <div class="name">HDD選びナビ</div>
+        <p class="desc">WDのHDDを用途から色で選び、型番末尾でCMR/SMRを判定。NASにSMRを避ける早見つき。</p>
+      </div>
     </a>
     <a class="app" href="build/">
-      <div class="name">自作PC構成プランナー</div>
-      <p class="desc">CPU、GPU、ストレージを選ぶと、電源容量の目安と構成サマリーが出る。組み立てチェックリストつき。</p>
+      <img src="images/tools/tool-build.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">自作PC</div>
+        <div class="name">自作PC構成プランナー</div>
+        <p class="desc">CPU、GPU、ストレージを選ぶと、電源容量の目安と構成サマリーが出る。組み立てチェックリストつき。</p>
+      </div>
     </a>
     <a class="app" href="usbc/">
-      <div class="name">USB-C見分けナビ</div>
-      <p class="desc">USB-Cの型番・性能表記から、60W/100W/240W EPR、USB 5〜80Gbps、DP Alt Mode、Thunderboltを確認。</p>
+      <img src="images/tools/tool-usbc.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">自作PC</div>
+        <div class="name">USB-C見分けナビ</div>
+        <p class="desc">USB-Cの型番・性能表記から、60W/100W/240W EPR、USB 5〜80Gbps、DP Alt Mode、Thunderboltを確認。</p>
+      </div>
     </a>
   </div>
 
   <div class="cat-head" id="category-diy"><h2>DIYと模型</h2><span class="cnt">3 TOOLS</span></div>
   <div class="grid">
     <a class="app" href="glue/">
-      <div class="name">接着剤選びナビ</div>
-      <p class="desc">くっつけたい素材を2つ選ぶだけで、接着剤タイプと推奨製品、注意点が分かる診断ナビ。素材の見分け方つき。</p>
+      <img src="images/tools/tool-glue.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">DIYと模型</div>
+        <div class="name">接着剤選びナビ</div>
+        <p class="desc">くっつけたい素材を2つ選ぶだけで、接着剤タイプと推奨製品、注意点が分かる診断ナビ。素材の見分け方つき。</p>
+      </div>
     </a>
     <a class="app" href="nurerukun/">
-      <div class="name">塗れるくん</div>
-      <p class="desc">住所を入れるだけで、家具・木部・金属などのDIY塗装ができるタイミングを気温、湿度、露点、降水、風から判定。</p>
+      <img src="images/tools/tool-nurerukun.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">DIYと模型</div>
+        <div class="name">塗れるくん</div>
+        <p class="desc">住所を入れるだけで、家具・木部・金属などのDIY塗装ができるタイミングを気温、湿度、露点、降水、風から判定。</p>
+      </div>
     </a>
     <a class="app" href="neji/">
-      <div class="name">ねじ下穴ナビ</div>
-      <p class="desc">タップの下穴、ボルトのバカ穴、木ねじの下穴。ねじのサイズを選ぶだけで開けるドリル径がわかる早見ナビ。</p>
+      <img src="images/tools/tool-neji.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+      <div class="app-text">
+        <div class="app-cat">DIYと模型</div>
+        <div class="name">ねじ下穴ナビ</div>
+        <p class="desc">タップの下穴、ボルトのバカ穴、木ねじの下穴。ねじのサイズを選ぶだけで開けるドリル径がわかる早見ナビ。</p>
+      </div>
     </a>
   </div>
 
@@ -228,11 +318,45 @@
 
   <a class="note-cta" href="https://note.com/yzrswork" target="_blank" rel="noopener">や印工務店の note 記事一覧を見る</a>
 
-  <footer>
-    <p class="muted">や印工務店 / yzrswork。各ツールは単一HTML(PWA)です。</p>
-    <p class="muted">Amazonのアソシエイトとして、や印工務店は適格販売により収入を得ています。</p>
-    <p class="muted"><a href="about/" style="color:inherit">運営者について</a> ・ <a href="privacy/" style="color:inherit">プライバシーポリシー</a></p>
-  </footer>
 </div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">や印工務店</div>
+        <p class="footer-intro">電子工作・自作PC・DIY・模型のための実用ツール。個人運営。</p>
+      </div>
+      <div>
+        <div class="footer-title">困りごとから探す</div>
+        <ul class="footer-links">
+          <li><a href="fixit/">直し方ナビ</a></li>
+          <li><a href="kit/">装備ナビ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">道具と読み物</div>
+        <ul class="footer-links">
+          <li><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide 01</a></li>
+          <li><a href="https://yzrswork.com/times/">YZRS Times</a></li>
+          <li><a href="https://note.com/yzrswork">note</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">工房案内</div>
+        <ul class="footer-links">
+          <li><a href="https://yzrswork.com/about/">運営者情報</a></li>
+          <li><a href="./about/">道具箱について</a></li>
+          <li><a href="./privacy/">プライバシーポリシー</a></li>
+          <li><a href="https://yzrswork.com/about/#advertising">広告・Amazon関連表記</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Amazonのアソシエイトとして、や印工務店は適格販売により収入を得ています。</span>
+      <span>© や印工務店 / yzrswork</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

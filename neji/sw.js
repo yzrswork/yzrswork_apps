@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neji-v8';
+const CACHE_NAME = 'neji-v9';
 const CACHE_PREFIX = 'neji-';
 const ASSETS = [
   './',
@@ -8,6 +8,7 @@ const ASSETS = [
   '../icons/icon-512.png',
   '../icons/icon-512-maskable.png',
   '../shared/tokens.css',
+  '../shared/sitebar.css',
   '../shared/navigator.css'
 ];
 

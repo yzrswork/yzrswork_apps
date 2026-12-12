@@ -38,6 +38,7 @@
 }
 </script>
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="../shared/sitebar.css">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,10 +52,10 @@
     -webkit-text-size-adjust:100%;
   }
   .wrap{width:100%; max-width:620px; min-width:0; margin:0 auto; padding:16px 18px 48px;}
-  header{padding:20px 0 10px; text-align:left}
-  header h1{margin:0; font-size:1.55rem; letter-spacing:.02em}
-  header h1 .drop{color:var(--terracotta)}
-  header .tag{margin:4px 0 0; color:var(--muted); font-size:.82rem}
+  .wrap > header{padding:20px 0 10px; text-align:left}
+  .wrap > header h1{margin:0; font-size:1.55rem; letter-spacing:.02em}
+  .wrap > header h1 .drop{color:var(--terracotta)}
+  .wrap > header .tag{margin:4px 0 0; color:var(--muted); font-size:.82rem}
   .card{min-width:0; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:none; padding:16px; margin:12px 0}
   .input-card{padding:16px}
   .inputrow{display:flex; gap:8px; min-width:0}
@@ -152,6 +153,9 @@
 <script src="../affiliate.js"></script>
 </head>
 <body>
+<!-- BUILD:SITEBAR:START -->
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<!-- BUILD:SITEBAR:END -->
 <div class="wrap">
   <header>
     <h1>塗<span class="drop">れる</span>くん</h1>
@@ -652,6 +656,5 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', ()=> navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
-<a href="../" aria-label="アプリ一覧へ戻る" style="position:fixed;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);z-index:999999;margin:8px;padding:6px 11px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Hiragino Sans',system-ui,sans-serif;color:#fff;background:var(--action);border-radius:9px;text-decoration:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 1px 4px rgba(0,0,0,.25)">&larr; アプリ一覧</a>
 </body>
 </html>

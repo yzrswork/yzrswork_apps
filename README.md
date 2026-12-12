@@ -84,6 +84,7 @@ amazonSupportApprovedは旧gate名を維持していますが、今回はOwner�
 - `analytics.js` が全ツール共通のGA4計測(ID未設定時はno-op)
 - `.nojekyll` でGitHub PagesのJekyll処理を無効化
 - `shared/tokens.css` が全ツール共通のデザイントークン(paper系)。各ツールは `<link>` で読み込む(重複定義しない)
+- `shared/sitebar.css` は yzrswork-site の `public/styles/yzrs-header.css` のコピー(共通ヘッダー)。`scripts/sitebar.mjs` が生成するヘッダーとあわせて、道具箱の公開ページすべてに入る。元ファイルを変えたら、ここも同じ内容にそろえる(`tests/sitebar` が、兄弟リポジトリがあるときに差分を検出する)
 - `site/catalog.json` が公開ツール、カテゴリ、掲載順、サイトマップ、退役アプリ移転先の正。トップ、READMEの収録表、sitemapをここから生成する
 - `scripts/build.mjs` がcatalogと各ツールの `app.json` から、トップ/README/sitemap、`sw.js`、`manifest.webmanifest`、`<head>`定型部分、退役スタブを生成する(`npm run build`)。生成物は必ずコミットする(Cloudflare Pages / GitHub Pagesともビルドレスでリポジトリ直下を配信するため)
 - `npm run check` が生成ドリフト、catalog整合性、参照アセット、公開状態、全Service Workerの構文とキャッシュ削除範囲を検証する(CIでも実行)

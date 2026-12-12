@@ -8,7 +8,7 @@
 <meta name="google-adsense-account" content="ca-pub-8467165715973366" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8467165715973366"
      crossorigin="anonymous"></script>
-<meta name="theme-color" content="#f0ebe3" />
+<meta name="theme-color" content="#f8f9fb" />
 <meta name="robots" content="noindex, follow" />
 <link rel="canonical" href="https://apps.yzrswork.com/deals/" />
 <meta property="og:type" content="website" />
@@ -43,6 +43,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/sitebar.css" />
 <!-- BUILD:HEAD:END -->
 <link rel="stylesheet" href="../shared/commerce.css" />
 <style>
@@ -53,10 +54,10 @@
   h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.25; }
   .status { max-width: 72ch; margin-block: 24px; }
   .status h2 { font-size: 18px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 24px; }
-  nav a, .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  a { color: var(--terracotta-deep); }
-  a:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: 4px; }
+  main nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 24px; }
+  main nav a, .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  main a { color: var(--terracotta-deep); }
+  main a:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: 4px; }
   small { color: var(--muted); }
   /* DEALSページだけの見た目。テラコッタ軸＋青灰の補助色 */
   :root { --sub: var(--action); --sub-tint: var(--action-tint); --tint: var(--action-tint); }
@@ -68,11 +69,11 @@
   .navis { margin: 22px 0 0; }
   .navis h2, .uses h2 { margin: 0 0 8px; font-size: 14px; color: var(--muted); font-weight: 700; }
   .navis nav { margin: 0; gap: 8px; }
-  .navis nav a { padding: 0 14px; border: 1px solid var(--rule-soft); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
+  .navis nav a { padding: 0 14px; border: 1px solid var(--rule-soft); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
   .navis nav a:hover { border-color: var(--action); color: var(--action-deep); }
   .uses { margin: 26px 0 6px; }
   .use-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .use-chips button { min-height: 44px; padding: 0 16px; border: 1px solid var(--rule-soft); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 14px var(--jp); cursor: pointer; }
+  .use-chips button { min-height: 44px; padding: 0 16px; border: 1px solid var(--rule-soft); border-radius: 8px; background: var(--card); color: var(--ink); font: 700 14px var(--jp); cursor: pointer; }
   .use-chips button span { margin-left: 6px; font: 500 12px var(--mono); color: var(--muted); }
   .use-chips button[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
   .use-chips button[aria-pressed="true"] span { color: #fff; }
@@ -88,6 +89,9 @@
 <script type="module" src="../shared/commerce.js"></script>
 </head>
 <body>
+<!-- BUILD:SITEBAR:START -->
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<!-- BUILD:SITEBAR:END -->
 <main>
   <p class="eyebrow">YZRS WORK / DEALS</p>
   <h1>用途から選ぶ、おすすめの装備。</h1>
