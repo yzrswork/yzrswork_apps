@@ -10,6 +10,7 @@
 import { runInNewContext } from 'node:vm';
 import { EVIDENCE_LABELS } from '../shared/commerce-policy.js';
 import { sitebarBlock } from './sitebar.mjs';
+import { renderAdsenseHead } from './adsense.mjs';
 
 const TREES_MARKER = 'const TREES = {';
 const ORGANIZATION = { '@type': 'Organization', name: 'や印工務店 (yzrswork)', url: 'https://note.com/yzrswork' };
@@ -444,6 +445,7 @@ ${jsonLd(breadcrumb)}
 </script>
 <script src="../../affiliate.js"></script>
 <script async src="../../analytics.js"></script>
+${renderAdsenseHead(catalog)}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />

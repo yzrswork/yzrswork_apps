@@ -140,3 +140,15 @@ test('the interactive tool links to the one-page version for these two trees onl
   assert.deepEqual(keys, [...KEYS].sort());
   assert.ok(indexHtml.includes('この切り分けを1ページで読む'));
 });
+
+test('one-page trees load AdSense the same way the apps do (2026-12-13 Owner判断), once each, in <head>', () => {
+  const client = catalog.site.adsense.client;
+  for (const key of KEYS) {
+    for (const html of [pageFor(key).html, read(`fixit/${key}/index.html`)]) {
+      const head = html.slice(0, html.indexOf('</head>'));
+      assert.equal(head.split(`<meta name="google-adsense-account" content="${client}" />`).length - 1, 1, `adsense meta: ${key}`);
+      assert.equal(html.split(`adsbygoogle.js?client=${client}`).length - 1, 1, `adsense script once: ${key}`);
+      assert.ok(head.includes(`adsbygoogle.js?client=${client}`), `adsense script in head: ${key}`);
+    }
+  }
+});

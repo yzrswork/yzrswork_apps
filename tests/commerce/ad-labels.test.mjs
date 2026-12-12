@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, dirname, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commerceProjection } from '../../scripts/commerce-catalog.mjs';
 
@@ -66,48 +66,50 @@ test('analytics.js: skips its own 広告 badge inside data-ad-labeled boxes and 
   assert.ok(source.includes('a.querySelector("[data-ad-label]")'), 'existing data-ad-label check kept');
 });
 
-test('pending Bambu Lab entries: pending, disabled, never approved, deals-only, used evidence', () => {
+test('Bambu Lab entries: approved by the Owner on 2026-12-13, enabled, deals-only, used evidence, note articles linked', () => {
   const products = catalog.site.affiliate.products;
   for (const [key, asin] of Object.entries(BAMBU)) {
     const p = products[key];
     assert.ok(p, `entry missing: ${key}`);
     assert.equal(p.kind, 'product');
     assert.equal(p.asin, asin);
-    assert.equal(p.ownerReview, 'pending', key);
-    assert.equal(p.enabled, false, key);
-    assert.ok(!Object.hasOwn(p, 'ownerReviewedAt'), `${key} must not carry an approval date`);
+    assert.equal(p.ownerReview, 'approved', key);
+    assert.equal(p.enabled, true, key);
+    assert.equal(p.ownerReviewedAt, '2026-12-13', key);
     assert.deepEqual(p.displayOn, ['deals']);
     assert.equal(p.evidence.level, 'used');
-    assert.equal(p.lastVerified, '2026-12-13');
     assert.equal(p.sourceUrl, p.evidence.sourceUrl);
+    assert.ok(p.relatedArticles.some(a => a.url === 'https://note.com/yzrswork/n/n7a128b1f1587'), `${key} links the A1 mini note article`);
   }
 });
 
-test('pending Bambu Lab entries are absent from every public file and leave the commerce revision unchanged', () => {
-  const files = [];
-  const walk = dir => {
-    for (const name of readdirSync(dir)) {
-      if (['.git', 'node_modules', 'tests'].includes(name)) continue;
-      const path = join(dir, name);
-      if (statSync(path).isDirectory()) walk(path);
-      else if (/\.(html|js|mjs|json|xml|webmanifest|txt|md)$/.test(name) && relative(root, path) !== join('site', 'catalog.json')) {
-        files.push(path);
-      }
-    }
-  };
-  walk(root);
-  assert.ok(files.length > 50, 'public files scanned');
-  for (const path of files) {
-    const source = readFileSync(path, 'utf8');
-    for (const asin of Object.values(BAMBU)) {
-      assert.ok(!source.includes(asin), `pending ASIN ${asin} leaked into ${relative(root, path)}`);
-    }
+test('Bambu Lab entries reach the Deals shelf with a 広告 box and the apps tracking tag', () => {
+  const deals = read('deals/index.html');
+  for (const [key, asin] of Object.entries(BAMBU)) {
+    const card = deals.match(new RegExp(`<article\\b[^>]*data-deals-card="${key}"[^>]*>[\\s\\S]*?</article>`));
+    assert.ok(card, `deals card missing: ${key}`);
+    assert.ok(card[0].includes(`https://www.amazon.co.jp/dp/${asin}?tag=yzrs_apps-22`), `${key} uses the apps tag`);
+    assert.ok(card[0].includes('commerce-ad-label'), `${key} carries the box-level 広告 tag`);
   }
+  assert.ok(commerceProjection(catalog).products['print-bambu-a1-mini'], 'A1 mini is in the commerce projection');
+  // 社内向けのメモ（Vault、購入先の注意書き）を公開面に出さない。
+  for (const internal of ['Vault', '書かない', 'print-lab', '2026-HW-19']) assert.ok(!deals.includes(internal), `internal wording on the shelf: ${internal}`);
+});
 
-  const withoutPending = structuredClone(catalog);
-  for (const key of Object.keys(BAMBU)) delete withoutPending.site.affiliate.products[key];
-  assert.equal(commerceProjection(catalog).revision, commerceProjection(withoutPending).revision,
-    'pending entries must not change the commerce projection revision');
+test('HAKKO FH300-81 is off the shelf: not used by the Owner, replaced by the FX600A (2026-12-13)', () => {
+  const products = catalog.site.affiliate.products;
+  const fh = products['solder-hakko-fh300'];
+  assert.equal(fh.enabled, false);
+  assert.equal(fh.ownerReview, 'rejected');
+  assert.notEqual(fh.evidence.level, 'used', 'no 実使用 claim without a record');
+  const fx = products['solder-hakko-fx600a'];
+  assert.equal(fx.enabled, true);
+  assert.equal(fx.evidence.level, 'used');
+  const deals = read('deals/index.html');
+  assert.ok(!deals.includes('data-deals-card="solder-hakko-fh300"'), 'FH300-81 card removed');
+  assert.ok(!deals.includes('B017SQ0TUO'), 'FH300-81 ASIN gone from the shelf');
+  assert.ok(deals.includes('data-deals-card="solder-hakko-fx600a"'), 'FX600A stays');
+  assert.ok(!commerceProjection(catalog).products['solder-hakko-fh300'], 'not priced by the Worker');
 });
 
 test('apps top: 工房の道具箱 band sits in the generated tool list, before the closing explanation box', () => {
