@@ -19,6 +19,7 @@ State source: [.github/yzrs-repository.yml](.github/yzrs-repository.yml).
 no-offer / stale / 障害時も推薦と通常CTAを残し、価格・Dealのみ停止します。
 Worker: yzrs-commerce-api。公開GET /v1/offersはKVを読むだけ、固定Origin、query禁止。
 Cronは毎時0分。SecretsはCloudflareのみ。AuthとsnapshotはPoCとは別namespaceです。
+価格が出ているかは、週1回の GitHub Actions（`.github/workflows/deals-watch.yml`、毎週日曜 18:17 JST、手動実行も可）が `/v1/offers` を読んで確かめます。価格が出ている商品が下限（`MIN_FRESH`、2026-12-13 の基準12品中10品から2品減まで）を下回るか、読めなければ失敗にします（2026-12-14 Owner 判断）。
 amazonSupportApprovedは旧gate名を維持していますが、今回はOwnerによる通常Web公開GOで解除した出版gateです。Amazon個別回答取得を意味しません。
 以下のPhase 0 / support回答待ち記述は過去の記録です。公開後の障害時はWorkerのLIVE_API_ENABLED / COMMERCE_PUBLIC_ENABLEDをfalse、Cronを空、workers_devをfalseに戻し、catalog表示も停止します。
 
