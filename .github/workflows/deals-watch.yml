@@ -1,0 +1,29 @@
+name: DEALS price watch
+
+# 週1回、/deals/ の価格が出ているかを確かめる（2026-12-14 Owner 判断）。
+# 価格は公開 GET /v1/offers（KV を読むだけ、Amazon には問い合わせない）を、ページと同じ Origin で読む。
+# 失敗したら、この実行が赤くなる。Claude Duet の見張り係が D2（公開リポジトリの Actions の失敗）として拾う。
+# 2026-11-10 から 12-13 まで、価格が黙って消えていたことがある（Worker の版ずれ）。
+
+on:
+  schedule:
+    - cron: "17 9 * * 0" # 毎週日曜 18:17 JST。Duet の週の見回り（日曜 20:00 JST）の前
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: 価格が出ている商品の数を確かめる
+        env:
+          # 2026-12-13 朝の基準は、/deals/ の12品中10品に価格（2品は no-offer）。2品までの減りは許す。
+          MIN_FRESH: "8"
+        run: node scripts/deals-watch.mjs
