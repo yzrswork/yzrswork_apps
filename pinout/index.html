@@ -145,6 +145,7 @@
   .b3-stage text { font: 700 11.5px var(--jp); fill: var(--ink); stroke: #fff; stroke-width: 3.5px; paint-order: stroke; stroke-linejoin: round; }
   .b3-tags button { position: absolute; left: 0; top: 0; min-height: 24px; padding: 0 6px; border: 1.5px solid var(--pc); border-radius: 6px; background: #fff; color: var(--pc); font: 700 12px/1 var(--jp); white-space: nowrap; cursor: pointer; }
   .b3-tags b { margin-right: 4px; font-family: var(--mono); font-weight: 500; color: var(--ink); } .b3-tags button[aria-pressed="true"], .b3-tags button[aria-pressed="true"] b { background: var(--pc); color: #fff; }
+  .b3-tags button.hid { border-style: dashed; }
   .b3-tags button:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 1; }
   .b3-hint { position: absolute; left: 10px; bottom: 6px; font-size: 11px; color: var(--muted); pointer-events: none; }
   @media (min-width: 600px) { .b3-stage { height: 480px; } }
@@ -437,12 +438,12 @@ function pinPos(b, side, i) {
   const left = side === 'left';
   if (b === 'rpi') return turned(32.5 + (i - 9.5) * 2.54, 52.5 + (left ? -1.27 : 1.27), 85, 56);
   if (b === 'uno') return turned((left ? (i < 8 ? 1100 + i * 100 : 2000 + (i - 9) * 100) : (i < 10 ? 740 + i * 100 : 1800 + (i - 11) * 100)) * MIL, (left ? 100 : 2000) * MIL, 2700 * MIL, 2100 * MIL);
-  return [left ? -12.7 : 12.7, (i - 9) * 2.54 + 1.9];
+  return [left ? -12.7 : 12.7, (i - 9) * 2.54 + 3.1];
 }
 const PIN_COL = { v: [181, 69, 27], g: [58, 70, 82], io: [31, 115, 183], w: [168, 63, 34], x: [139, 152, 165] };
 const GOLD = [222, 184, 96], STEEL = [200, 206, 212], CHIP = [62, 72, 84], PALE = [214, 220, 226];
 
-function boardMesh(b, lit, sel) {
+function boardMesh(b, lit, sel, tops) {
   const tris = []; let g = 0;
   const quad = (col, A, B, C, D, n) => { g++; tris.push([A, B, C, n, col, g], [A, C, D, n, col, g]); };
   /* x、zの中心と幅、y0からy1までの箱 */
@@ -476,25 +477,24 @@ function boardMesh(b, lit, sel) {
     put(CHIP, 21, 37, 6, 6, 1.2); put(STEEL, 27, 24, 11, 4.4, 3.4); put(STEEL, 6, 49, 6, 6, 3.4); { const p = at(6, 49); disc([181, 69, 27], p[0], p[1], 1.7, 3.5); }
     [['left', 0, 7], ['left', 9, 14], ['right', 0, 9], ['right', 11, 18]].forEach((h) => { const p = pinPos(b, h[0], h[1]), q = pinPos(b, h[0], h[2]); box(CHIP, p[0], (p[1] + q[1]) / 2, 2.5, q[1] - p[1] + 2.54, 0, 8.5); });
   } else {
-    box([78, 88, 100], 0, 0, 27.9, 54.4, -1.5, 0);
+    box([78, 88, 100], 0, 3.1, 27.9, 48.2, -1.5, 0); // アンテナは基板の上端からはみ出す
     box([58, 68, 80], 0, -15.3, 18, 25.5, 0, 0.9); box(STEEL, 0, -11.9, 15.8, 17.6, 0.9, 3.2);
     [[-6, -27, 1, 5], [-3, -27, 1, 5], [0, -27, 1, 5], [3, -27, 1, 5], [6, -27, 1, 5]].forEach((m) => box(GOLD, m[0], -25, 0.7, 3.6, 0.9, 1)); box(GOLD, 0, -26.8, 12.7, 0.7, 0.9, 1);
     box(CHIP, 0, 9.5, 5, 5, 0, 1.1); box(CHIP, -6.4, 9, 3.6, 6.5, 0, 1.6);
     box(STEEL, 0, 25.4, 7.8, 5.8, 0, 2.8); box(CHIP, 0, 28.35, 6, 0.2, 0.7, 2.2);
     [-7.6, 7.6].forEach((x) => { box(STEEL, x, 23.4, 4, 4, 0, 1.7); disc(CHIP, x, 23.4, 1.1, 1.75); });
-    [-12.7, 12.7].forEach((x) => box(CHIP, x, 1.9, 2.5, 48.3, -4, -1.5));
+    [-12.7, 12.7].forEach((x) => box(CHIP, x, 3.1, 2.5, 48.2, -4, -1.5));
   }
   ['left', 'right'].forEach((side) => BOARDS[b][side].forEach((p, i) => {
     if (p === 'gap') return;
     const q = pinPos(b, side, i), id = side + i, on = lit === null || lit.has(id), col = lit === null ? (p[3] === 'v' || p[3] === 'g' ? PIN_COL[p[3]] : GOLD) : on ? PIN_COL[p[3]] : PALE;
     const w = on && lit !== null ? 1.6 : 1.3, y = b === 'uno' ? 8.5 : 0, h = (b === 'rpi' ? 8.5 : b === 'uno' ? 9.1 : 1.6) + (on && lit !== null ? 1.4 : 0) + (sel === id ? 2.5 : 0);
-    box(col, q[0], q[1], w, w, y, h);
+    tops[id] = h + 0.3; box(col, q[0], q[1], w, w, y, h);
     if (on && lit !== null) box([255, 190, 110], q[0], q[1], 2.5, 2.5, y, (b === 'rpi' ? 2.5 : y) + 0.7); // 黒いGNDも埋もれないよう、根元に明るい縁を付ける
     if (b === 'esp32') box(on ? col : PALE, q[0], q[1], 0.7, 0.7, -9, -4);
   }));
   return tris;
 }
-const pinTip = (b, side, i) => { const q = pinPos(b, side, i); return [q[0], b === 'rpi' ? 9 : b === 'uno' ? 10 : 2.4, q[1]]; };
 /* 向きを見分ける目印 [文字, 位置, 'all'なら全体を見るときだけ] */
 const LANDMARK = {
   rpi: [['1番→', [16.5, 9, -34.1], 'all'], ['USB', [10, 15.6, 35.5]], ['LAN', [-17.75, 13.4, 34]], ['HDMI', [-23.3, 6.2, -10.5]], ['電源', [-23, 2.8, -31.9]]],
@@ -505,10 +505,17 @@ const CAMS = { slant: ['ななめ', Math.PI / 2 + 0.1, 0.9], top: ['真上', Mat
 /* 基板ごとの、図の中心と、収める幅と高さ(mm)、名札のために左右へ空ける幅(px) */
 const FRAME = { rpi: [[0, 3, 1.5], 64, 87, 8, 86], uno: [[0, 3, -2.5], 58, 73, 58, 58], esp32: [[0, 0, 0.5], 32, 56, 68, 68] };
 
+/* 押した所のピン。見えているピンだけから選び、重なって見分けられないときはnull、近くにないときは'' */
+function pickAt(spots, x, y) {
+  const near = spots.filter((q) => !q.hid).map((q) => ({ id: q.id, x: q.x, y: q.y, d: Math.hypot(q.x - x, q.y - y) })).sort((m, n) => m.d - n.d), first = near[0];
+  if (!first || first.d >= 16) return '';
+  return spots.some((q) => q.id !== first.id && Math.hypot(q.x - first.x, q.y - first.y) < 5) ? null : first.id;
+}
+
 function createBoardView(onPick) {
   const root = document.createElement('div'); root.className = 'b3';
   root.innerHTML = '<div class="b3-stage"><canvas tabindex="0" role="img"></canvas><svg aria-hidden="true"></svg><div class="b3-tags"></div><span class="b3-hint">なぞると回ります</span></div><div class="fig-pick b3-cams">' + Object.keys(CAMS).map((k) => '<button type="button" class="fig-btn" data-cam="' + k + '">' + CAMS[k][0] + '</button>').join('') + '</div>';
-  const stage = root.firstChild, cv = stage.querySelector('canvas'), over = stage.querySelector('svg'), tagBox = stage.querySelector('.b3-tags'), ctx = cv.getContext('2d');
+  const stage = root.firstChild, cv = stage.querySelector('canvas'), over = stage.querySelector('svg'), tagBox = stage.querySelector('.b3-tags'), hint = stage.querySelector('.b3-hint'), ctx = cv.getContext('2d');
   let a = CAMS.slant[1], p = CAMS.slant[2], S = null, mesh = [], tags = [], raf = 0, timer = 0, fast = false, spots = [], drag = null;
   const dot3 = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
 
@@ -538,13 +545,13 @@ function createBoardView(onPick) {
     for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) { const q = y * W + x; if (gb[q] !== gb[q + 1] || gb[q] !== gb[q + W]) { px[q * 4] = 27; px[q * 4 + 1] = 37; px[q * 4 + 2] = 48; px[q * 4 + 3] = 200; } }
     cv.width = W; cv.height = H; ctx.putImageData(img, 0, 0);
     const flat = (q) => { const e = proj(q); return [e[0] / sc, e[1] / sc, e[2]]; };
-    const covered = (q, gap) => { const e = proj(q), i = Math.round(e[1]) * W + Math.round(e[0]); return zb[i] > e[2] + gap; };
+    const covered = (q, gap) => { const e = proj(q), x = Math.round(e[0]), y = Math.round(e[1]); return x >= 0 && y >= 0 && x < W && y < H && zb[y * W + x] > e[2] + gap; };
     label(cw, ch, flat, covered);
   }
 
   function label(cw, ch, flat, covered) {
     const B = BOARDS[S.board]; spots = [];
-    ['left', 'right'].forEach((side) => B[side].forEach((q, i) => { if (q !== 'gap') { const tip = pinTip(S.board, side, i), e = flat(tip); spots.push({ id: side + i, side, x: e[0], y: e[1], z: e[2] }); } }));
+    ['left', 'right'].forEach((side) => B[side].forEach((q, i) => { if (q !== 'gap') { const at = pinPos(S.board, side, i), tip = [at[0], S.tops[side + i], at[1]], e = flat(tip); spots.push({ id: side + i, side, x: e[0], y: e[1], hid: covered(tip, 0.8) }); } }));
     const mean = (side) => { const s = spots.filter((q) => q.side === side); return s.reduce((n, q) => n + q.x, 0) / s.length; }, leftFirst = mean('left') <= mean('right');
     let svg = LANDMARK[S.board].filter((m) => (!m[2] || !tags.length) && !covered(m[1], 0.6)).map((m) => { const e = flat(m[1]); return '<text x="' + e[0].toFixed(1) + '" y="' + e[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + m[0] + '</text>'; }).join('');
     ['left', 'right'].forEach((side) => {
@@ -556,7 +563,9 @@ function createBoardView(onPick) {
       list.forEach((m) => {
         const x = toLeft ? Math.max(4, edge - m.w) : Math.min(cw - m.w - 4, edge), c = m.t.col;
         m.t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (m.y - m.h / 2).toFixed(1) + 'px)';
-        svg += '<path d="M' + m.q.x.toFixed(1) + ' ' + m.q.y.toFixed(1) + ' L' + (toLeft ? x + m.w : x).toFixed(1) + ' ' + m.y.toFixed(1) + '" stroke="' + c + '"/>';
+        /* 手前の物に隠れたピンは、別のピンを指して見えるので線を引かず、名札を点線にする */
+        m.t.el.classList.toggle('hid', m.q.hid);
+        if (!m.q.hid) svg += '<path d="M' + m.q.x.toFixed(1) + ' ' + m.q.y.toFixed(1) + ' L' + (toLeft ? x + m.w : x).toFixed(1) + ' ' + m.y.toFixed(1) + '" stroke="' + c + '"/>';
       });
     });
     over.innerHTML = svg;
@@ -564,7 +573,7 @@ function createBoardView(onPick) {
     root.querySelectorAll('[data-cam]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cam === cam)));
   }
   const paint = (moving) => { clearTimeout(timer); fast = !!moving; if (!raf) raf = requestAnimationFrame(draw); if (moving) timer = setTimeout(() => paint(false), 140); };
-  const turn = (na, np) => { a = na; p = Math.max(0.2, Math.min(1.5, np)); paint(true); };
+  const turn = (na, np) => { a = na; p = Math.max(0.2, Math.min(1.5, np)); hint.textContent = 'なぞると回ります'; paint(true); };
 
   cv.addEventListener('pointerdown', (e) => { if (drag || !e.isPrimary || e.button) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, a, p, far: false }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', (e) => {
@@ -577,18 +586,18 @@ function createBoardView(onPick) {
     if (!drag || e.pointerId !== drag.id) return;
     const tap = !drag.far; drag = null;
     if (!tap) return;
-    const b = cv.getBoundingClientRect(), near = spots.map((q) => [Math.hypot(q.x - e.clientX + b.left, q.y - e.clientY + b.top), q.id]).sort((m, n) => m[0] - n[0])[0];
-    if (near && near[0] < 16) onPick(near[1]);
+    const b = cv.getBoundingClientRect(), id = pickAt(spots, e.clientX - b.left, e.clientY - b.top);
+    if (id) onPick(id); else if (id === null) hint.textContent = 'ピンが重なっています。「真上」にすると選べます';
   });
   ['pointercancel', 'lostpointercapture'].forEach((n) => cv.addEventListener(n, () => { drag = null; }));
   cv.addEventListener('keydown', (e) => { const m = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] }[e.key]; if (m) { e.preventDefault(); turn(a + m[0], p + m[1]); } });
-  root.querySelector('.b3-cams').addEventListener('click', (e) => { const b = e.target.closest('[data-cam]'); if (b) { a = CAMS[b.dataset.cam][1]; p = CAMS[b.dataset.cam][2]; paint(false); } });
+  root.querySelector('.b3-cams').addEventListener('click', (e) => { const b = e.target.closest('[data-cam]'); if (b) { a = CAMS[b.dataset.cam][1]; p = CAMS[b.dataset.cam][2]; hint.textContent = 'なぞると回ります'; paint(false); } });
   if (window.ResizeObserver) new ResizeObserver(() => paint(false)).observe(stage);
 
   return {
     root,
     show(board, use, pick) {
-      S = { board };
+      S = { board, tops: {} };
       const B = BOARDS[board], lit = use || pick ? new Set() : null; tags = []; tagBox.innerHTML = '';
       ['left', 'right'].forEach((side) => B[side].forEach((q, i) => {
         const id = side + i;
@@ -599,8 +608,8 @@ function createBoardView(onPick) {
         el.innerHTML = (board === 'rpi' ? '<b>' + q[0] + '番</b>' : q[0] && String(q[0]).replace('~', '') !== name.replace(/^(GPIO|D)(?=\d)/, '') ? '<b>' + esc(q[0]) + '</b>' : '') + esc(name);
         tagBox.appendChild(el); tags.push({ id, side, el, col });
       }));
-      mesh = boardMesh(board, lit, pick);
-      cv.setAttribute('aria-label', B.name + 'の立体図。' + (tags.length ? '光っているピンは ' + tags.map((t) => t.el.textContent).join('、') : '電源は赤、GNDは黒、ほかは金色') + '。矢印キーで回せます');
+      mesh = boardMesh(board, lit, pick, S.tops);
+      cv.setAttribute('aria-label', B.name + 'の立体図。' + (tags.length ? '光っているピンは ' + tags.map((t) => t.el.textContent).join('、') + (pick ? '。選んだピンは ' + tags.find((t) => t.id === pick).el.textContent : '') : use ? 'この用途に使えるピンはありません' : '電源は赤、GNDは黒、ほかは金色') + '。矢印キーで回せます');
       paint(false);
     }
   };
@@ -610,7 +619,9 @@ function createBoardView(onPick) {
 let board = BOARDS[location.hash.slice(1)] ? location.hash.slice(1) : 'rpi';
 let use = '', pick = null;
 const appEl = document.getElementById('app');
-const togglePick = (id) => { pick = pick === id ? null : id; render(); };
+const pinOf = (id) => BOARDS[board][id.replace(/\d+$/, '')][+id.match(/\d+$/)[0]];
+/* 選んだ用途と関係ないピンを押したら、用途の選択は外す。光るピンと答えを食い違わせない */
+const togglePick = (id) => { pick = pick === id ? null : id; if (pick && use && !pinOf(pick)[4].split(' ').includes(use)) use = ''; render(); };
 const view3d = createBoardView(togglePick); // 向きを保つため、描き直しても同じ要素を使い回す
 const tabs = Array.from(document.querySelectorAll('[data-board]'));
 
@@ -645,7 +656,7 @@ function columnHtml(side) {
 }
 
 function render() {
-  const B = BOARDS[board], a = use ? B.uses[use] : B.first, p = pick ? B[pick.replace(/\d+$/, '')][+pick.match(/\d+$/)[0]] : null;
+  const B = BOARDS[board], a = use ? B.uses[use] : B.first, p = pick ? pinOf(pick) : null;
   const active = document.activeElement, keep = active && appEl.contains(active) ? (active.dataset.pin ? '[data-pin="' + active.dataset.pin + '"]' : active.dataset.use !== undefined ? '[data-use="' + active.dataset.use + '"]' : active.dataset.tag ? '[data-tag="' + active.dataset.tag + '"]' : active.tagName === 'CANVAS' ? '.b3 canvas' : '') : '';
   tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.board === board)));
   const N = NOTICES[board], mid = B.midText ? '<div class="pb-mid" aria-hidden="true">' + B.midText.map((t) => t === 'USB' ? '<i>USB</i>' : '<span>' + t + '</span>').join('') + '</div>' : '<div></div>';
@@ -661,7 +672,7 @@ function render() {
   document.getElementById('b3-slot').replaceWith(view3d.root);
   view3d.show(board, use, pick);
   document.getElementById('live').textContent = document.getElementById('pin-out').innerText;
-  if (keep) { const el = appEl.querySelector(keep); if (el) el.focus({ preventScroll: true }); }
+  if (keep) { const el = appEl.querySelector(keep) || appEl.querySelector('.b3 canvas'); if (el) el.focus({ preventScroll: true }); }
 }
 
 tabs.forEach((t) => t.addEventListener('click', () => setBoard(t.dataset.board)));

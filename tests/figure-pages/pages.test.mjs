@@ -107,7 +107,7 @@ test('オームの法則: 0が残っていても、次の正しい入力で計�
 test('ピンアサインナビ: 立体図のピンは、図面どおりの間隔で基板の上に並ぶ', () => {
   const code = between(pin, 'const G = (n)', 'const USES') + between(pin, 'const MIL', 'const PIN_COL');
   const at = run(code, `p: Object.fromEntries(Object.keys(BOARDS).map((b) => [b, ['left', 'right'].map((s) => BOARDS[b][s].map((q, i) => q === 'gap' ? null : pinPos(b, s, i)))]))`).p;
-  const half = { rpi: [28, 42.5], uno: [26.7, 34.3], esp32: [14, 27.2] }, rows = { rpi: 2.54, uno: 48.26, esp32: 25.4 };
+  const half = { rpi: [28, 42.5], uno: [26.7, 34.3], esp32: [13.95, 27.2] }, rows = { rpi: 2.54, uno: 48.26, esp32: 25.4 };
   for (const b of Object.keys(half)) {
     const [l, r] = at[b];
     assert.ok(Math.abs(r[0][0] - l[0][0] - rows[b]) < 0.01, b + ' 列の間隔');
@@ -119,4 +119,17 @@ test('ピンアサインナビ: 立体図のピンは、図面どおりの間隔
   }
   // Uno: D8とD7の間は4.064mm、VINとA0の間は5.08mm
   assert.ok(Math.abs(at.uno[1][11][1] - at.uno[1][9][1] - 4.064) < 0.01); assert.ok(Math.abs(at.uno[0][9][1] - at.uno[0][7][1] - 5.08) < 0.01);
+});
+test('ピンアサインナビ: 立体図が鏡写しや上下逆になっていない', () => {
+  const code = between(pin, 'const G = (n)', 'const USES') + between(pin, 'const MIL', 'const PIN_COL') + between(pin, 'const LANDMARK', 'const CAMS');
+  const r = run(code, `m: LANDMARK, a: { pi1: pinPos('rpi', 'left', 0), pi2: pinPos('rpi', 'right', 0), pi39: pinPos('rpi', 'left', 19), a5: pinPos('uno', 'left', 14), d0: pinPos('uno', 'right', 18), e3v: pinPos('esp32', 'left', 0), e5v: pinPos('esp32', 'left', 18) }`);
+  const mark = (b, n) => r.m[b].find((q) => q[0] === n)[1];
+  assert.ok(r.a.pi1[0] < r.a.pi2[0] && r.a.pi2[0] > 20 && r.a.pi1[1] < r.a.pi39[1] && r.a.pi39[1] < mark('rpi', 'USB')[2], 'Pi: 2番が外側、1番はUSBの反対の端');
+  assert.ok(mark('rpi', 'HDMI')[0] < 0, 'Pi: HDMIはピンの反対側');
+  assert.ok(r.a.a5[0] < 0 && r.a.d0[0] > 0 && mark('uno', 'USB')[2] < 0 && mark('uno', 'USB')[0] > 0 && mark('uno', 'DC電源')[0] < 0, 'Uno: USBが上でデジタル側、DC電源はアナログ側');
+  assert.ok(r.a.e3v[0] < 0 && r.a.e3v[1] < 0 && r.a.e5v[1] > 0 && mark('esp32', 'USB')[2] > 0 && mark('esp32', 'アンテナ')[2] < r.a.e3v[1], 'ESP32: 5VはUSB側、3.3Vはアンテナ側');
+});
+test('ピンアサインナビ: 隠れたピンや重なったピンを、押し間違いで選ばない', () => {
+  const r = run(between(pin, 'function pickAt', 'function createBoardView'), `a: pickAt([{ id: 'a', x: 50, y: 50 }, { id: 'b', x: 60, y: 50 }], 52, 50), hid: pickAt([{ id: 'a', x: 50, y: 50, hid: true }, { id: 'b', x: 60, y: 50 }], 51, 50), lap: pickAt([{ id: 'a', x: 50, y: 50 }, { id: 'b', x: 52, y: 50, hid: true }], 50, 50), far: pickAt([{ id: 'a', x: 50, y: 50 }], 90, 50)`);
+  assert.deepEqual(r, { a: 'a', hid: 'b', lap: null, far: '' });
 });
