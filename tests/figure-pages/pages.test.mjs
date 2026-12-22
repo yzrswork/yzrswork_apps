@@ -104,3 +104,19 @@ test('オームの法則: 0が残っていても、次の正しい入力で計�
   put('ohm-I', '10'); assert.equal(now(), '|10|330|', '残った0といちばん古い値が消える');
   put('ohm-P', '-1'); put('ohm-R', '100'); assert.equal(now(), '|10|100|');
 });
+test('ピンアサインナビ: 立体図のピンは、図面どおりの間隔で基板の上に並ぶ', () => {
+  const code = between(pin, 'const G = (n)', 'const USES') + between(pin, 'const MIL', 'const PIN_COL');
+  const at = run(code, `p: Object.fromEntries(Object.keys(BOARDS).map((b) => [b, ['left', 'right'].map((s) => BOARDS[b][s].map((q, i) => q === 'gap' ? null : pinPos(b, s, i)))]))`).p;
+  const half = { rpi: [28, 42.5], uno: [26.7, 34.3], esp32: [14, 27.2] }, rows = { rpi: 2.54, uno: 48.26, esp32: 25.4 };
+  for (const b of Object.keys(half)) {
+    const [l, r] = at[b];
+    assert.ok(Math.abs(r[0][0] - l[0][0] - rows[b]) < 0.01, b + ' 列の間隔');
+    for (const col of [l, r]) col.forEach((q, i) => {
+      if (!q) return;
+      assert.ok(Math.abs(q[0]) < half[b][0] && Math.abs(q[1]) < half[b][1], b + i + ' 基板の内側');
+      if (col[i - 1]) assert.ok(Math.abs(q[1] - col[i - 1][1] - 2.54) < 0.01, b + i + ' 隣との間隔');
+    });
+  }
+  // Uno: D8とD7の間は4.064mm、VINとA0の間は5.08mm
+  assert.ok(Math.abs(at.uno[1][11][1] - at.uno[1][9][1] - 4.064) < 0.01); assert.ok(Math.abs(at.uno[0][9][1] - at.uno[0][7][1] - 5.08) < 0.01);
+});
