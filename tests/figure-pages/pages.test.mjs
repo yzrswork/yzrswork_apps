@@ -92,3 +92,15 @@ test('はんだ付けナビ: こて先の面がランドと足の両方に接す
   assert.ok(xy.filter(([, y]) => y === 95).length === 2 && xy.some(([x, y]) => y === 95 && x < 121), 'ランド(x<=121, y=95)に面で触れる');
 });
 test('手直しの前に電源を外す案内がある', () => { assert.match(handa, /直し方<\/h2>'[^\n]*'black'[^\n]*先に電源と電池を外す/); });
+test('はんだ付けナビ: 最初の答えと読み上げにも電源断が入る', () => { assert.match(handa, /id="trouble-out">'[^\n]*電源と電池を外してから[^\n]*class="big"/); });
+test('オームの法則: 0が残っていても、次の正しい入力で計算できる', () => {
+  const box = Object.fromEntries(['V', 'I', 'R', 'P'].map((k) => ['ohm-' + k, { value: '', on: null, addEventListener(_, f) { this.on = f; } }]));
+  Object.assign(box['ohm-V'], { value: '3.3' }); Object.assign(box['ohm-R'], { value: '330' });
+  const $ = (id) => box[id], val = (id) => (box[id].value === '' ? null : Number(box[id].value));
+  vm.runInNewContext(between(benchJs, 'let ohmOrder', 'function calcOhm'), { $, val, calcOhm() {} });
+  const put = (id, v) => { box[id].value = v; box[id].on(); };
+  const now = () => ['V', 'I', 'R', 'P'].map((k) => box['ohm-' + k].value).join('|');
+  put('ohm-P', '0'); assert.equal(now(), '3.3||330|0', '0ではほかの欄を消さない');
+  put('ohm-I', '10'); assert.equal(now(), '|10|330|', '残った0といちばん古い値が消える');
+  put('ohm-P', '-1'); put('ohm-R', '100'); assert.equal(now(), '|10|100|');
+});

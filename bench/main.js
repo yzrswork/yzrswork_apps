@@ -127,7 +127,11 @@ const OHM_IDS = ['ohm-V', 'ohm-I', 'ohm-R', 'ohm-P'];
 OHM_IDS.forEach((id) => $(id).addEventListener('input', () => {
   // 使うのは最後に入れた2つ。正しい3つ目が入ったときだけ、いちばん古い欄を空にする(0や空欄では、ほかの欄を消さない)
   ohmOrder = ohmOrder.filter((x) => x !== id && $(x).value !== '');
-  if (val(id) > 0 && Number.isFinite(val(id))) ohmOrder.unshift(id);
+  if (val(id) > 0 && Number.isFinite(val(id))) {
+    ohmOrder.unshift(id);
+    // ほかの欄に残った0や負の数は、正しい値を入れた時点で空にする
+    OHM_IDS.forEach((x) => { if (!ohmOrder.includes(x)) $(x).value = ''; });
+  }
   ohmOrder.splice(2).forEach((x) => { $(x).value = ''; });
   calcOhm();
 }));

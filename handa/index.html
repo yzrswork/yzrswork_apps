@@ -631,7 +631,7 @@ function renderTemp() {
 function renderTrouble() {
   const t = TROUBLES.find((x) => x.id === troubleSel);
   paint('<div class="fig-label">見た目が近いものを選ぶ</div><div class="sym">' + TROUBLES.map((x) => '<button type="button" class="fig-btn" data-key="trouble:' + x.id + '" aria-pressed="' + (x.id === troubleSel) + '">' + BAD[x.id]().replace('role="img"', 'aria-hidden="true"').replace(/<text[\s\S]*?<\/text>/g, '') + esc(x.label) + '</button>').join('') + '</div>'
-    + '<div class="fig-out" id="trouble-out"><b class="big">' + esc(t.fix[0]) + '</b><p>' + esc(t.label) + 'のとき、最初に試すこと。' + (t.sub ? '<br>見分け方: ' + esc(t.sub) : '') + '</p></div>'
+    + '<div class="fig-out" id="trouble-out">' + (t.id === 'black' ? '' : '<p style="margin:0 0 4px"><b>電源と電池を外してから</b></p>') + '<b class="big">' + esc(t.fix[0]) + '</b><p>' + esc(t.label) + 'のとき、最初に試すこと。' + (t.sub ? '<br>見分け方: ' + esc(t.sub) : '') + '</p></div>'
     + '<div class="fig-stage cmp"><figure>' + BAD[t.id]() + '<figcaption>いまの状態</figcaption></figure><figure>' + (GOOD[t.id] || goodFig)() + '<figcaption>目指す形</figcaption></figure></div>'
     + '<section class="fig-card"><h2>原因</h2><p style="margin:0;font-size:14px">' + esc(t.cause) + '</p></section>'
     + '<section class="fig-card"><h2>直し方</h2>' + (t.id === 'black' ? '' : '<p class="fig-out warn" style="margin-top:0"><b>先に電源と電池を外す。</b>大きいコンデンサがある基板は、電圧が残っていないかテスターで確かめる。</p>') + '<ol>' + t.fix.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ol>' + (t.warn ? '<p class="fig-out warn" style="margin-bottom:0"><b>' + esc(t.warn) + '</b></p>' : '') + '</section>');
