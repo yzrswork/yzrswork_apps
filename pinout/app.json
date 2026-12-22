@@ -14,7 +14,7 @@
   "manifestFile": "manifest.webmanifest",
   "manifestDescription": "Raspberry Pi 3 Model B、Arduino Uno R3互換、classic ESP32/WROOM-32系のピン早見表。",
   "hasServiceWorker": true,
-  "swVersion": 11,
+  "swVersion": 12,
   "assets": [
     "./",
     "./index.html",
@@ -24,6 +24,7 @@
     "../icons/icon-512-maskable.png",
     "../shared/tokens.css",
     "../shared/sitebar.css",
+    "../shared/figure.css",
     "../shared/navigator.css"
   ],
   "manifestIcons": [

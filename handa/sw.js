@@ -1,4 +1,4 @@
-const CACHE_NAME = 'handa-v10';
+const CACHE_NAME = 'handa-v11';
 const CACHE_PREFIX = 'handa-';
 const ASSETS = [
   './',
@@ -9,6 +9,7 @@ const ASSETS = [
   '../icons/icon-512-maskable.png',
   '../shared/tokens.css',
   '../shared/sitebar.css',
+  '../shared/figure.css',
   '../shared/navigator.css'
 ];
 

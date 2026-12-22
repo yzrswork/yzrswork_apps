@@ -58,6 +58,35 @@
 <link rel="stylesheet" href="../shared/sitebar.css" />
 <!-- BUILD:HEAD:END -->
 <link rel="stylesheet" href="./bench.css" />
+<link rel="stylesheet" href="../shared/figure.css" />
+<style>
+  .page { max-width: 660px; padding-top: 28px; }
+  .meta { margin-bottom: 24px; }
+  main > header { margin-bottom: 18px; }
+  .tagline { font-size: 14px; color: var(--ink-soft); letter-spacing: 0; }
+  .fig-card a, .footer-meta a, footer > a { color: var(--terracotta-deep); }
+  footer > a { font-size: 14px; }
+  .calc > .calc-lead + .fig-pick { margin-top: 12px; }
+  .calc-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .calc { margin-top: 24px; }
+  .calc[hidden], [hidden] { display: none !important; }
+  .calc h2 { font-size: 21px; line-height: 1.45; }
+  .calc-lead { margin-top: 2px; font-size: 14px; color: var(--ink-soft); }
+  .fields, .fields.triple { margin-top: 14px; gap: 10px; }
+  .field label { display: flex; flex-wrap: wrap; gap: 0 4px; font: 500 13px/1.5 var(--jp); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .field label span { color: var(--muted); font-weight: 400; }
+  .field input { background: #fff; }
+  .field input::placeholder { color: #75818d; font-weight: 400; }
+  .rows { margin: 0; } .rows div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .rows dt { color: var(--ink-soft); } .rows dd { margin: 0; font-weight: 500; text-align: right; }
+  #cc-selects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 14px; }
+  #cc-selects .field select { padding: 8px 4px; background-image: none; border-top: 12px solid var(--band, #ccc); font: 500 15px/1.3 var(--jp); text-align: center; text-align-last: center; }
+  .affiliate-link { font: 700 13px/1.4 var(--jp); }
+  .fig-fold code { font-family: var(--mono); font-size: .94em; color: var(--terracotta-deep); }
+  table.pt { width: 100%; margin-bottom: 12px; border-collapse: collapse; } .pt th, .pt td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: left; } .pt th { width: 34%; color: var(--ink); }
+  .pt tr.on { background: var(--action-tint); } .pt tr.on th, .pt tr.on td { font-weight: 700; color: var(--ink); }
+  @media (max-width: 560px) { .calc-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fields.triple { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fields:not(.single):not(.triple) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field input { padding: 8px; font-size: 17px; } }
+</style>
 </head>
 <body>
 <!-- BUILD:SITEBAR:START -->
@@ -70,282 +99,100 @@
     <span class="vol">Maker's Bench</span>
     <div class="meta-nav">
       <span><span class="dot">●</span> 電子工作計算ツール</span>
-      <a href="../index.html">← 作品一覧</a>
+      <a href="../index.html">← 道具箱</a>
     </div>
   </div>
 
   <header>
     <div class="header-text">
       <h1 class="brand-jp">工房の電卓</h1>
-      <div class="brand-en">
-        <span class="em"></span>
-        <span>Maker's Bench</span>
-      </div>
-      <p class="tagline">電子工作の作業台に常駐する計算ツール集。オフライン動作・データ送信なし。</p>
+      <p class="tagline">電子工作の計算を、図で確かめながら。オフラインでも動き、入力した値は送信しません。</p>
     </div>
   </header>
 
-  <!-- ── Free Tools ───────────────────────────── -->
-  <div class="section-head">
-    <span class="label-jp">使う計算を選ぶ</span>
-    <span class="label-en">— Calculator index</span>
-  </div>
-  <hr class="section-rule" />
-
-  <nav class="tool-index" aria-label="計算の種類">
-    <a href="#tool-ohm"><span class="index-num">01</span><span>オームの法則</span></a>
-    <a href="#tool-led"><span class="index-num">02</span><span>LED直列抵抗</span></a>
-    <a href="#tool-color"><span class="index-num">03</span><span>抵抗カラーコード</span></a>
-    <a href="#tool-vdiv"><span class="index-num">04</span><span>分圧回路</span></a>
-    <a href="#tool-555"><span class="index-num">05</span><span>555タイマー</span></a>
-    <a href="#tool-bat"><span class="index-num">06</span><span>電池駆動時間</span></a>
-    <a href="#tool-eng"><span class="index-num">07</span><span>エンジニア表記</span></a>
+  <nav class="fig-pick calc-pick" aria-label="計算を選ぶ">
+    <button type="button" class="fig-btn" data-tool="led">LEDの抵抗<small>何Ωを使う？</small></button>
+    <button type="button" class="fig-btn" data-tool="color">抵抗の色<small>帯を読む</small></button>
+    <button type="button" class="fig-btn" data-tool="vdiv">分圧<small>5V → 3.3V</small></button>
+    <button type="button" class="fig-btn" data-tool="ohm">オームの法則<small>V、A、Ω、W</small></button>
+    <button type="button" class="fig-btn" data-tool="bat">電池の時間<small>何時間もつ？</small></button>
+    <button type="button" class="fig-btn" data-tool="555">555タイマー<small>点滅、音</small></button>
+    <button type="button" class="fig-btn" data-tool="eng">4k7の読み方<small>k、M、µ、n、p</small></button>
   </nav>
+  <noscript><p class="fig-out warn">この電卓を使うには、JavaScriptを有効にしてください。</p></noscript>
 
-  <div class="tool-list">
-
-    <!-- 1. Ohm's Law -->
-    <details class="tool" id="tool-ohm">
-      <summary>
-        <span class="tool-num">01</span>
-        <div class="tool-head">
-          <span class="tool-title">オームの法則 <span class="en">Ohm's Law</span></span>
-          <span class="tool-desc">V / I / R / P のうち任意2つを入力 → 残りを算出</span>
-        </div>
-      </summary>
-      <div class="tool-body">
-        <p class="note-small" style="margin-top:14px;">入力したいフィールドに値を入れてください。2つ以上入力すると自動計算します。クリアするには0またはフィールドを空に。</p>
-        <div class="ohm-inputs">
-          <div class="ohm-field">
-            <label for="ohm-V">V <span class="hint">電圧 [V]</span></label>
-            <input type="number" id="ohm-V" placeholder="—" min="0" step="any" />
-          </div>
-          <div class="ohm-field">
-            <label for="ohm-I">I <span class="hint">電流 [A]</span></label>
-            <input type="number" id="ohm-I" placeholder="—" min="0" step="any" />
-          </div>
-          <div class="ohm-field">
-            <label for="ohm-R">R <span class="hint">抵抗 [Ω]</span></label>
-            <input type="number" id="ohm-R" placeholder="—" min="0" step="any" />
-          </div>
-          <div class="ohm-field">
-            <label for="ohm-P">P <span class="hint">電力 [W]</span></label>
-            <input type="number" id="ohm-P" placeholder="—" min="0" step="any" />
-          </div>
-        </div>
-        <div id="ohm-result"></div>
-      </div>
-    </details>
-
-    <!-- 2. LED Resistor -->
-    <details class="tool" id="tool-led">
-      <summary>
-        <span class="tool-num">02</span>
-        <div class="tool-head">
-          <span class="tool-title">LED直列抵抗 <span class="en">LED Series Resistor</span></span>
-          <span class="tool-desc">電源電圧・LEDの順電圧・電流から直列抵抗値を計算</span>
-        </div>
-      </summary>
-      <div class="tool-body">
-        <div class="fields triple">
-          <div class="field">
-            <label for="led-Vs">Vs [V]</label>
-            <input type="number" id="led-Vs" placeholder="5" step="any" />
-          </div>
-          <div class="field">
-            <label for="led-Vf">Vf [V]</label>
-            <input type="number" id="led-Vf" placeholder="2.0" step="any" />
-          </div>
-          <div class="field">
-            <label for="led-If">If [mA]</label>
-            <input type="number" id="led-If" placeholder="20" step="any" />
-          </div>
-        </div>
-        <div id="led-result"></div>
-        <a class="affiliate-link" id="led-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>🛒 部品を探す</a>
-      </div>
-    </details>
-
-    <!-- 3. Resistor Color Code -->
-    <details class="tool" id="tool-color">
-      <summary>
-        <span class="tool-num">03</span>
-        <div class="tool-head">
-          <span class="tool-title">抵抗カラーコード <span class="en">Color Code</span></span>
-          <span class="tool-desc">値→色帯 / 色帯→値の双方向変換（4帯・5帯）</span>
-        </div>
-      </summary>
-      <div class="tool-body">
-        <div class="toggle-row" role="group">
-          <button id="cc-mode-v2c" class="active" onclick="ccSetMode('v2c')">値 → 色帯</button>
-          <button id="cc-mode-c2v" onclick="ccSetMode('c2v')">色帯 → 値</button>
-          <button id="cc-bands-4" class="active" onclick="ccSetBands(4)">4帯</button>
-          <button id="cc-bands-5" onclick="ccSetBands(5)">5帯</button>
-        </div>
-
-        <!-- Value to color -->
-        <div id="cc-v2c-panel">
-          <div class="fields mt16">
-            <div class="field">
-              <label for="cc-val">抵抗値 [Ω]</label>
-              <input type="number" id="cc-val" placeholder="4700" min="0" step="any" />
-            </div>
-            <div class="field">
-              <label for="cc-tol">誤差</label>
-              <select id="cc-tol">
-                <option value="1">茶 ±1%</option>
-                <option value="2">赤 ±2%</option>
-                <option value="0.5">緑 ±0.5%</option>
-                <option value="0.25">青 ±0.25%</option>
-                <option value="0.1">紫 ±0.1%</option>
-                <option value="5" selected>金 ±5%</option>
-                <option value="10">銀 ±10%</option>
-              </select>
-            </div>
-          </div>
-          <div id="cc-v2c-result"></div>
-        </div>
-
-        <!-- Color to value -->
-        <div id="cc-c2v-panel" style="display:none;">
-          <div id="cc-selects" class="mt16" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
-          <div id="cc-c2v-result" class="mt12"></div>
-        </div>
-
-        <a class="affiliate-link" id="color-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;margin-top:14px;"><span class="ad-lab" data-ad-label>広告</span>🛒 部品を探す</a>
-      </div>
-    </details>
-
-    <!-- 4. Voltage Divider -->
-    <details class="tool" id="tool-vdiv">
-      <summary>
-        <span class="tool-num">04</span>
-        <div class="tool-head">
-          <span class="tool-title">分圧回路 <span class="en">Voltage Divider</span></span>
-          <span class="tool-desc">Vin, R1, R2 から出力電圧 Vout を算出</span>
-        </div>
-      </summary>
-      <div class="tool-body">
-        <div class="fields triple">
-          <div class="field">
-            <label for="vd-Vin">Vin [V]</label>
-            <input type="number" id="vd-Vin" placeholder="5" step="any" />
-          </div>
-          <div class="field">
-            <label for="vd-R1">R1 [Ω]</label>
-            <input type="number" id="vd-R1" placeholder="1000" step="any" />
-          </div>
-          <div class="field">
-            <label for="vd-R2">R2 [Ω]</label>
-            <input type="number" id="vd-R2" placeholder="1000" step="any" />
-          </div>
-        </div>
-        <div id="vdiv-result"></div>
-        <a class="affiliate-link" id="vdiv-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>🛒 部品を探す</a>
-      </div>
-    </details>
-
-    <!-- 5. 555 Timer Astable -->
-    <details class="tool" id="tool-555">
-      <summary>
-        <span class="tool-num">05</span>
-        <div class="tool-head">
-          <span class="tool-title">555タイマー（アスタブル） <span class="en">555 Astable</span></span>
-          <span class="tool-desc">R1, R2, C から発振周波数・デューティ比・周期を算出</span>
-        </div>
-      </summary>
-      <div class="tool-body">
-        <div class="fields triple">
-          <div class="field">
-            <label for="t555-R1">R1 [Ω]</label>
-            <input type="number" id="t555-R1" placeholder="1000" step="any" />
-          </div>
-          <div class="field">
-            <label for="t555-R2">R2 [Ω]</label>
-            <input type="number" id="t555-R2" placeholder="1000" step="any" />
-          </div>
-          <div class="field">
-            <label for="t555-C">C [µF]</label>
-            <input type="number" id="t555-C" placeholder="1" step="any" />
-          </div>
-        </div>
-        <div id="t555-result"></div>
-        <a class="affiliate-link" id="t555-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>🛒 部品を探す</a>
-      </div>
-    </details>
-
-    <!-- 6. Battery Life -->
-    <details class="tool" id="tool-bat">
-      <summary>
-        <span class="tool-num">06</span>
-        <div class="tool-head">
-          <span class="tool-title">電池駆動時間 <span class="en">Battery Life</span></span>
-          <span class="tool-desc">電池容量と平均消費電流から理論駆動時間を計算</span>
-        </div>
-      </summary>
-      <div class="tool-body">
-        <div class="fields">
-          <div class="field">
-            <label for="bat-cap">容量 [mAh]</label>
-            <input type="number" id="bat-cap" placeholder="2000" step="any" min="0" />
-          </div>
-          <div class="field">
-            <label for="bat-cur">消費電流 [mA]</label>
-            <input type="number" id="bat-cur" placeholder="50" step="any" min="0" />
-          </div>
-        </div>
-        <div id="bat-result"></div>
-        <a class="affiliate-link" id="bat-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>🛒 部品を探す</a>
-      </div>
-    </details>
-
-    <!-- 7. Engineering Notation Parser -->
-    <details class="tool" id="tool-eng">
-      <summary>
-        <span class="tool-num">07</span>
-        <div class="tool-head">
-          <span class="tool-title">エンジニア表記パーサ <span class="en">Engineering Notation</span></span>
-          <span class="tool-desc">10k / 4k7 / 1M5 / 4u7 / 100n / 2p2 等を数値変換・逆変換</span>
-        </div>
-      </summary>
-      <div class="tool-body">
-        <div class="fields single mt16">
-          <div class="field">
-            <label for="eng-input">入力（例: 4k7, 1M5, 1m, 4u7, 100n, 2p2, 100R）</label>
-            <input type="text" id="eng-input" placeholder="4k7" autocomplete="off" spellcheck="false" />
-          </div>
-        </div>
-        <div id="eng-result"></div>
-      </div>
-    </details>
-
-  </div><!-- /tool-list -->
-
-  <section class="field-guide" aria-labelledby="bench-guide-title">
-    <h2 id="bench-guide-title">計算結果を部品選びに使う</h2>
-    <p>この電卓は、候補値を素早く出すための作業用メモです。計算値をそのまま注文値にせず、標準値、部品のばらつき、実際につなぐ回路まで確認します。</p>
-    <div class="guide-grid">
-      <article class="guide-card">
-        <h3>例：5 Vで赤色LEDを約10 mAで光らせる</h3>
-        <p>LEDの順電圧を2.0 Vとすると、必要な直列抵抗は <code>(5.0−2.0)÷0.010＝300 Ω</code> です。E12系列で300 Ω以上となる最小値は330 Ωなので、目標電流を超えず、計算上の電流は約9.1 mAになります。</p>
-        <p>330 Ωでの抵抗消費電力は約0.027 Wです。電卓は2倍以上の定格から0.125 Wを候補にします。密閉、高温、連続運転などでは、実装時の放熱条件と部品データシートを別途確認してください。</p>
-      </article>
-      <article class="guide-card">
-        <h3>概算だけでは決められないこと</h3>
-        <ul>
-          <li>LEDの順電圧は色、個体、電流、温度で変わります。まず型番のデータシートで最大定格と推奨条件を確認します。</li>
-          <li>分圧回路の式は、出力先がほとんど電流を取らない前提です。負荷をつなぐと出力電圧は変わります。</li>
-          <li>電池の駆動時間は容量表示だけでは決まりません。負荷、温度、劣化、変換回路の効率で短くなります。</li>
-          <li>555の周波数は抵抗・コンデンサの誤差やICの特性でもずれます。完成後は周波数計やオシロスコープなどで実測します。</li>
-        </ul>
-        <p>計算は候補を絞る入口です。最終判断は手元の部品のデータシート、定格、実測結果を優先してください。</p>
-      </article>
-    </div>
+  <section class="calc" id="tool-led" aria-labelledby="h-led" hidden>
+    <h2 id="h-led">LEDにつなぐ抵抗</h2>
+    <p class="calc-lead">電源とLEDの色を選ぶと、使う抵抗が出ます。</p>
+    <div class="fig-label">電源</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="led-Vs=3.3">3.3V<small>ESP32など</small></button><button type="button" class="fig-btn" data-set="led-Vs=5">5V<small>USB、Uno</small></button><button type="button" class="fig-btn" data-set="led-Vs=12">12V<small>ACアダプター</small></button></div>
+    <div class="fig-label">LEDの色</div><div class="fig-pick two"><button type="button" class="fig-btn" data-set="led-Vf=2.0">赤、黄<small>約2.0V</small></button><button type="button" class="fig-btn" data-set="led-Vf=3.2">青、白<small>約3.2V</small></button></div>
+    <div class="fields triple"><div class="field"><label for="led-Vs">電源 <span>[V]</span></label><input type="number" id="led-Vs" value="5" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="led-Vf">LEDの電圧 <span>[V]</span></label><input type="number" id="led-Vf" value="2.0" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="led-If">流す電流 <span>[mA]</span></label><input type="number" id="led-If" value="10" min="0" step="any" inputmode="decimal" /></div></div>
+    <div id="led-result" aria-live="polite"></div>
+    <a class="affiliate-link" id="led-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
+    <details class="fig-fold"><summary><span>計算式と注意</span></summary><div><p><code>抵抗 = (電源 − LEDの電圧) ÷ 電流</code>。5V、2.0V、10mAなら <code>(5.0−2.0)÷0.010＝300Ω</code>。売っている値(E12系列)で300Ω以上の330Ωを選ぶと、電流は約9.1mAになり、目標を超えません。</p><p>LEDの電圧(Vf)は、色、型番、電流、温度で変わります。最大定格と推奨条件は、型番のデータシートで確かめてください。密閉、高温、長時間の点灯では、抵抗の放熱にも余裕が要ります。</p></div></details>
+  </section>
+  <section class="calc" id="tool-color" aria-labelledby="h-color" hidden>
+    <h2 id="h-color">抵抗の色を読む</h2>
+    <p class="calc-lead">色の帯と抵抗値を、どちらからでも調べられます。</p>
+    <div class="fig-pick two" role="group" aria-label="調べ方"><button type="button" class="fig-btn" id="cc-mode-c2v">色から値<small>手元の抵抗を読む</small></button><button type="button" class="fig-btn" id="cc-mode-v2c">値から色<small>欲しい抵抗を探す</small></button></div>
+    <div class="fig-label">帯の本数</div><div class="fig-pick two" role="group" aria-label="帯の本数"><button type="button" class="fig-btn" id="cc-bands-4">4本</button><button type="button" class="fig-btn" id="cc-bands-5">5本</button></div>
+    <div id="cc-c2v-panel"><div id="cc-selects"></div><div id="cc-c2v-result" aria-live="polite"></div></div>
+    <div id="cc-v2c-panel" hidden><div class="fig-label">よく使う値</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="cc-val=220">220Ω<small>LEDなど</small></button><button type="button" class="fig-btn" data-set="cc-val=1000">1kΩ<small>万能</small></button><button type="button" class="fig-btn" data-set="cc-val=10000">10kΩ<small>スイッチなど</small></button></div><div class="fields"><div class="field"><label for="cc-val">抵抗値 <span>[Ω]</span></label><input type="number" id="cc-val" value="4700" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="cc-tol">誤差</label><select id="cc-tol"><option value="5" selected>金 ±5%</option><option value="1">茶 ±1%</option><option value="2">赤 ±2%</option><option value="0.5">緑 ±0.5%</option><option value="0.25">青 ±0.25%</option><option value="0.1">紫 ±0.1%</option><option value="10">銀 ±10%</option></select></div></div><div id="cc-v2c-result" aria-live="polite"></div></div>
+    <a class="affiliate-link" id="color-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
+    <details class="fig-fold"><summary><span>どちらの端から読むか</span></summary><div><p>金か銀の帯がある側が右です。ほかの帯から少し離れている帯も、右(誤差)の目印になります。</p><p>茶と赤、橙は見分けにくいことがあります。回路に入れる前に、テスターで測ると確実です。</p></div></details>
+  </section>
+  <section class="calc" id="tool-vdiv" aria-labelledby="h-vdiv" hidden>
+    <h2 id="h-vdiv">電圧を下げる(分圧)</h2>
+    <p class="calc-lead">抵抗2本で、信号の電圧を下げます。</p>
+    <div class="fig-label">よくある組み合わせ</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="vd-Vin=5,vd-R1=1000,vd-R2=2000">5V → 3.3V<small>UnoからESP32へ</small></button><button type="button" class="fig-btn" data-set="vd-R1=10000,vd-R2=10000">半分にする<small>同じ値を2本</small></button><button type="button" class="fig-btn" data-set="vd-Vin=12,vd-R1=10000,vd-R2=3300">12V → 約3V<small>電圧を測る</small></button></div>
+    <div class="fields triple"><div class="field"><label for="vd-Vin">入力 <span>[V]</span></label><input type="number" id="vd-Vin" value="5" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="vd-R1">R1(上) <span>[Ω]</span></label><input type="number" id="vd-R1" value="1000" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="vd-R2">R2(下) <span>[Ω]</span></label><input type="number" id="vd-R2" value="2000" min="0" step="any" inputmode="decimal" /></div></div>
+    <div id="vdiv-result" aria-live="polite"></div>
+    <a class="affiliate-link" id="vdiv-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
+    <details class="fig-fold"><summary><span>計算式と注意</span></summary><div><p><code>出力 = 入力 × R2 ÷ (R1 + R2)</code></p><p><b>電源としては使えません。</b>この式は、出力先がほとんど電流を取らないときの値です。モーターや基板をつなぐと電圧が下がります。電源を作るときは、レギュレーターやDC-DCを使ってください。</p><p>入力の電圧が上がると、出力も同じ割合で上がります。いちばん高い入力で、受ける側の上限を超えないか確かめてください。</p></div></details>
+  </section>
+  <section class="calc" id="tool-ohm" aria-labelledby="h-ohm" hidden>
+    <h2 id="h-ohm">電圧、電流、抵抗、電力</h2>
+    <p class="calc-lead">分かっている2つを入れると、残りの2つが出ます。</p>
+    <div class="fields"><div class="field"><label for="ohm-V">電圧 <span>[V]</span></label><input type="number" id="ohm-V" value="5" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="ohm-I">電流 <span>[mA]</span></label><input type="number" id="ohm-I" value="" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="ohm-R">抵抗 <span>[Ω]</span></label><input type="number" id="ohm-R" value="330" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="ohm-P">電力 <span>[W]</span></label><input type="number" id="ohm-P" value="" min="0" step="any" inputmode="decimal" /></div></div>
+    <p class="fig-note">3つ目を入れると、古い方が空になります。薄い数字は計算した値です。</p>
+    <div id="ohm-result" aria-live="polite"></div>
+    <details class="fig-fold"><summary><span>計算式</span></summary><div><p><code>電圧 = 電流 × 抵抗</code>、<code>電力 = 電圧 × 電流</code></p><p>抵抗は、計算した電力の2倍以上の定格を目安に選びます。1/4W(0.25W)の抵抗なら、0.125Wまでが目安です。</p></div></details>
+  </section>
+  <section class="calc" id="tool-bat" aria-labelledby="h-bat" hidden>
+    <h2 id="h-bat">電池は何時間もつ？</h2>
+    <p class="calc-lead">電池の容量と、使う電流を入れます。</p>
+    <div class="fig-label">電池</div><div class="fig-pick two"><button type="button" class="fig-btn" data-set="bat-cap=2000">単3 充電池<small>2000mAhの例</small></button><button type="button" class="fig-btn" data-set="bat-cap=750">単4 充電池<small>750mAhの例</small></button></div>
+    <div class="fields"><div class="field"><label for="bat-cap">電池の容量 <span>[mAh]</span></label><input type="number" id="bat-cap" value="2000" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="bat-cur">使う電流 <span>[mA]</span></label><input type="number" id="bat-cur" value="50" min="0" step="any" inputmode="decimal" /></div></div>
+    <div id="bat-result" aria-live="polite"></div>
+    <a class="affiliate-link" id="bat-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
+    <details class="fig-fold"><summary><span>実際との違い</span></summary><div><p><code>時間 = 容量[mAh] ÷ 平均の電流[mA]</code> の理論値です。実際は、電流の大きさ、温度、劣化、変換回路の効率、動かなくなる電圧によって短くなります。固定の係数では補正していません。</p><p>同じ電池を直列にすると電圧が増え、容量(mAh)は1本分のままです。</p></div></details>
+  </section>
+  <section class="calc" id="tool-555" aria-labelledby="h-555" hidden>
+    <h2 id="h-555">555で点滅、発振</h2>
+    <p class="calc-lead">抵抗2本とコンデンサ1個で、くり返しの速さが決まります。</p>
+    <div class="fig-label">作りたい物</div><div class="fig-pick two"><button type="button" class="fig-btn" data-set="t555-R1=10000,t555-R2=68000,t555-C=10">LEDの点滅<small>1秒に約1回</small></button><button type="button" class="fig-btn" data-set="t555-R1=1000,t555-R2=6800,t555-C=0.1">ブザーの音<small>約1kHz</small></button></div>
+    <div class="fields triple"><div class="field"><label for="t555-R1">R1 <span>[Ω]</span></label><input type="number" id="t555-R1" value="10000" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="t555-R2">R2 <span>[Ω]</span></label><input type="number" id="t555-R2" value="68000" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="t555-C">C <span>[µF]</span></label><input type="number" id="t555-C" value="10" min="0" step="any" inputmode="decimal" /></div></div>
+    <div id="t555-result" aria-live="polite"></div>
+    <a class="affiliate-link" id="t555-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
+    <details class="fig-fold"><summary><span>つなぎ方</span></summary><div><table class="pt"><tbody><tr><th>1番</th><td>GND</td></tr><tr><th>8番、4番</th><td>電源のプラス</td></tr><tr><th>7番</th><td>R1とR2の間</td></tr><tr><th>2番、6番</th><td>つないで、R2とCの間</td></tr><tr><th>3番</th><td>出力</td></tr></tbody></table><p>R1は電源と7番の間、Cのもう片方はGNDへ。R1は1kΩ以上を目安にします。</p></div></details><details class="fig-fold"><summary><span>計算式と注意</span></summary><div><p><code>周波数 = 1.44 ÷ ((R1 + 2×R2) × C)</code></p><p>抵抗とコンデンサの誤差で、実際の速さはずれます。正確さが要るときは、完成後に周波数計やオシロスコープで測ります。</p></div></details>
+  </section>
+  <section class="calc" id="tool-eng" aria-labelledby="h-eng" hidden>
+    <h2 id="h-eng">4k7、100nの読み方</h2>
+    <p class="calc-lead">部品表や回路図の書き方を、ふつうの数字に直します。</p>
+    <div class="fig-label">例</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="eng-input=4k7">4k7<small>抵抗</small></button><button type="button" class="fig-btn" data-set="eng-input=100n">100n<small>コンデンサ</small></button><button type="button" class="fig-btn" data-set="eng-input=2p2">2p2<small>コンデンサ</small></button></div>
+    <div class="fields single"><div class="field"><label for="eng-input">書いてある文字</label><input type="text" id="eng-input" value="4k7" autocomplete="off" autocapitalize="off" spellcheck="false" /></div></div>
+    <div id="eng-result" aria-live="polite"></div>
+    <details class="fig-fold"><summary><span>きまり</span></summary><div><p>文字の位置が小数点です。<code>4k7</code> は 4.7k、<code>1M5</code> は 1.5M、<code>100R</code> は 100Ω。</p><p>大文字のM(メガ、100万倍)と、小文字のm(ミリ、1000分の1)は別の物です。</p></div></details>
   </section>
 
-  <section class="about">
-      <p>電子工作では、LEDの直列抵抗、カラーコード、電池駆動時間などの小さな計算を作業ごとに確認します。このツールは、オームの法則、LEDの抵抗値、555タイマー、電池駆動時間を一か所で計算するための早見表です。結果は概算なので、最終判断では部品のデータシート、定格、実際の回路条件を確認してください。</p>
-    <p>工具の揃え方は、noteの電子工作vol.2で読めます： <a href="https://note.com/yzrswork/n/nd08cb43b6ca4" target="_blank" rel="noopener noreferrer">vol.2 工具編</a></p>
+  <section class="fig-card">
+    <h2>部品を買う前に</h2>
+    <ul>
+      <li>結果は目安。部品のデータシートと定格を優先する。</li>
+      <li>計算した値そのものは売っていないことがある。近い標準値を選ぶ。</li>
+      <li>動かしたら、テスターで実際の電圧と電流を測る。</li>
+    </ul>
+    <p class="fig-note">工具のそろえ方は、noteの <a href="https://note.com/yzrswork/n/nd08cb43b6ca4" target="_blank" rel="noopener noreferrer">電子工作 vol.2 工具編</a> にあります。</p>
   </section>
 
   <!-- ── Footer ────────────────────────────────── -->

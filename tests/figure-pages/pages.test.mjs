@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import vm from 'node:vm';
+
+const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const pin = read('pinout/index.html'), handa = read('handa/index.html'), bench = read('bench/index.html'), benchJs = read('bench/main.js');
+const between = (s, a, b) => { const i = s.indexOf(a), j = s.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return s.slice(i, j); };
+const run = (code, names) => JSON.parse(vm.runInNewContext(`${code}\nJSON.stringify({ ${names} })`, {}));
+
+const { BOARDS, USES } = run(between(pin, 'const G = (n)', 'const ESP32_DEFAULTS'), 'BOARDS, USES');
+const pins = (b) => [...BOARDS[b].left, ...BOARDS[b].right].filter((p) => p !== 'gap');
+const lit = (b, use) => pins(b).filter((p) => p[4].split(' ').includes(use)).map((p) => p[1]).sort().join(' ');
+const names = (list) => list.map((p) => (p === 'gap' ? '|' : p[1] || 'NC')).join(' ');
+
+// 並びの正: Raspberry Pi公式の40ピン、Arduino A000066データシート9ページ、Espressif ESP32-DevKitC V4のJ2とJ3
+test('Raspberry Piの40ピンが物理番号の順に並び、GPIO番号が公式と合う', () => {
+  assert.equal(BOARDS.rpi.left.map((p) => p[0]).join(), Array.from({ length: 20 }, (_, i) => i * 2 + 1).join());
+  assert.equal(BOARDS.rpi.right.map((p) => p[0]).join(), Array.from({ length: 20 }, (_, i) => i * 2 + 2).join());
+  assert.equal(names(BOARDS.rpi.left), '3.3V GPIO2 GPIO3 GPIO4 GND GPIO17 GPIO27 GPIO22 3.3V GPIO10 GPIO9 GPIO11 GND GPIO0 GPIO5 GPIO6 GPIO13 GPIO19 GPIO26 GND');
+  assert.equal(names(BOARDS.rpi.right), '5V 5V GND GPIO14 GPIO15 GPIO18 GND GPIO23 GPIO24 GND GPIO25 GPIO8 GPIO7 GPIO1 GND GPIO12 GND GPIO16 GPIO20 GPIO21');
+});
+test('Uno R3の並びがデータシートと合う', () => {
+  assert.equal(names(BOARDS.uno.left), 'NC IOREF RESET 3.3V 5V GND GND VIN | A0 A1 A2 A3 A4 A5');
+  assert.equal(names(BOARDS.uno.right), 'SCL SDA AREF GND D13 D12 D11 D10 D9 D8 | D7 D6 D5 D4 D3 D2 D1 D0');
+});
+test('ESP32-DevKitC V4の並びがJ2、J3と合う', () => {
+  assert.equal(names(BOARDS.esp32.left), '3.3V EN GPIO36 GPIO39 GPIO34 GPIO35 GPIO32 GPIO33 GPIO25 GPIO26 GPIO27 GPIO14 GPIO12 GND GPIO13 GPIO9 GPIO10 GPIO11 5V');
+  assert.equal(names(BOARDS.esp32.right), 'GND GPIO23 GPIO22 GPIO1 GPIO3 GPIO21 GND GPIO19 GPIO18 GPIO5 GPIO17 GPIO16 GPIO4 GPIO0 GPIO2 GPIO15 GPIO8 GPIO7 GPIO6');
+});
+test('用途ごとに光るピンが正しい', () => {
+  assert.equal(lit('rpi', 'i2c'), 'GPIO2 GPIO3'); assert.equal(lit('rpi', 'pwm'), 'GPIO12 GPIO13 GPIO18 GPIO19'); assert.equal(lit('rpi', 'adc'), '');
+  assert.equal(lit('uno', 'pwm'), 'D10 D11 D3 D5 D6 D9'); assert.equal(lit('uno', 'adc'), 'A0 A1 A2 A3 A4 A5'); assert.equal(lit('uno', 'i2c'), 'A4 A5 SCL SDA');
+  assert.equal(lit('esp32', 'adc'), 'GPIO32 GPIO33 GPIO34 GPIO35 GPIO36 GPIO39'); assert.equal(lit('esp32', 'i2c'), 'GPIO21 GPIO22'); assert.equal(lit('esp32', 'uart'), 'GPIO16 GPIO17');
+  // 入力専用、フラッシュ直結、起動に影響するピンを「普通の入出力」「PWM」で光らせない
+  for (const use of ['gpio', 'pwm']) for (const n of [34, 35, 36, 39, 6, 7, 8, 9, 10, 11, 0, 2, 5, 12, 15, 1, 3]) assert.ok(!lit('esp32', use).split(' ').includes(`GPIO${n}`), `${use} GPIO${n}`);
+  for (const b of Object.keys(BOARDS)) for (const [u] of USES) if (u && BOARDS[b].uses[u] && !(b === 'rpi' && u === 'adc')) assert.ok(lit(b, u), `${b} ${u} で光るピンがない`);
+});
+test('ピンの説明に、使わないピンや用途名の書き間違いがない', () => {
+  const known = new Set([...USES.map((u) => u[0]), 'input']);
+  for (const b of Object.keys(BOARDS)) for (const p of pins(b)) { assert.ok('vgiowx'.includes(p[3][0])); for (const u of p[4].split(' ')) assert.ok(known.has(u), `${b} ${p[1]} ${u}`); }
+});
+
+test('はんだ付けナビ: 症状の数だけ断面図があり、溶ける温度が説明と合う', () => {
+  const T = run(between(handa, 'const TROUBLES', '\n];') + '\n];', 'TROUBLES').TROUBLES.map((t) => t.id);
+  const bad = between(handa, 'const BAD = {', '\n};');
+  assert.equal([...bad.matchAll(/^ {2}(\w+): \(\) =>/gm)].map((m) => m[1]).sort().join(), T.slice().sort().join());
+  const { MELT } = run(between(handa, 'const MELT', '\n'), 'MELT');
+  for (const [id, [lo, hi]] of Object.entries(MELT)) {
+    const line = handa.match(new RegExp(`\\{ id: '${id}',[^\\n]*`))?.[0] ?? '';
+    assert.ok(line.includes(`${lo}〜${hi}℃`), `${id}: ${lo}〜${hi}℃ が選択肢の説明にない`);
+  }
+});
+
+test('工房の電卓: 画面のidとJSが参照するidがそろい、よく使う値は実在する欄だけを変える', () => {
+  const ids = new Set([...bench.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, id] of benchJs.matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(ids.has(id), `#${id}`);
+  for (const [, set] of bench.matchAll(/data-set="([^"]+)"/g)) for (const pair of set.split(',')) assert.ok(ids.has(pair.split('=')[0]), pair);
+  for (const [, tool] of bench.matchAll(/data-tool="([^"]+)"/g)) assert.ok(ids.has(`tool-${tool}`), tool);
+  assert.equal([...bench.matchAll(/data-tool=/g)].length, 7);
+});
+test('工房の電卓: 大きい整数の末尾の0を落とさない', () => {
+  const src = between(benchJs, 'function sig(', 'function escHtml');
+  const out = run(src, 'a: fmtVolt(12000), b: fmtOhm(999.96), c: fmtOhm(4700), d: fmtOhm(1000000), e: fmtAmp(0.0152), f: fmtVolt(3.3)');
+  assert.deepEqual(out, { a: '12000 V', b: '1000 Ω', c: '4.7 kΩ', d: '1 MΩ', e: '15.2 mA', f: '3.3 V' });
+});
+test('触る前に広告の行き先と集計を出さない', () => {
+  assert.match(benchJs, /if \(!el \|\| !touched\) return;/);
+  assert.match(benchJs, /if \(touched && window\.yzrsTrackResult\)/);
+});
+test('図のページ3つが共通CSSを読み、オフライン用の一覧にも入っている', () => {
+  assert.ok(existsSync(new URL('../../shared/figure.css', import.meta.url)));
+  for (const s of ['pinout', 'handa', 'bench']) {
+    assert.ok(read(`${s}/index.html`).includes('href="../shared/figure.css"'), s);
+    assert.ok(read(`${s}/app.json`).includes('../shared/figure.css'), s);
+    assert.ok(read(`${s}/sw.js`).includes('../shared/figure.css'), s);
+  }
+});
