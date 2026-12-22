@@ -1,0 +1,38 @@
+/* 図で答えるページの共通部品(ピンアサインナビ、工房の電卓、はんだ付けナビ)。
+   上から、一言の答え、選ぶ、図、足りない分だけ説明、折りたたみの順で使う。接頭辞は fig-。 */
+.fig-answer { margin: 0 0 14px; font-size: clamp(18px, 4.8vw, 22px); font-weight: 700; line-height: 1.55; color: var(--ink); }
+.fig-answer small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.7; color: var(--ink-soft); }
+.fig-label { margin: 20px 0 8px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.fig-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 8px; }
+.fig-pick.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig-pick.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fig-btn {
+  min-width: 0; min-height: 46px; padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--card); color: var(--ink); font: 500 14px/1.35 var(--jp); cursor: pointer; overflow-wrap: anywhere;
+}
+.fig-btn small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.fig-btn[aria-pressed="true"] { border-color: var(--action); background: var(--action-tint); box-shadow: inset 0 0 0 1px var(--action); font-weight: 700; }
+.fig-btn:hover { border-color: var(--action); }
+.fig-btn:focus-visible, .fig-fold > summary:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+.fig-out { margin: 12px 0; padding: 14px 16px; border-radius: 10px; background: var(--action-tint); color: var(--ink); }
+.fig-out b.big { display: block; font-size: clamp(21px, 6vw, 28px); line-height: 1.35; }
+.fig-out p { margin: 4px 0 0; font-size: 14px; line-height: 1.7; }
+.fig-out.warn { background: #fbf1ea; }
+.fig-stage { margin: 12px 0; padding: 10px; border: 1px solid var(--rule-soft); border-radius: 12px; background: var(--card); }
+.fig-stage svg { display: block; width: 100%; height: auto; }
+.fig-stage svg text { font-family: var(--jp); }
+.fig-note { margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+.fig-card { margin: 16px 0 0; padding: 16px 18px; border: 1px solid var(--rule-soft); border-radius: 12px; background: var(--card); }
+.fig-card h2, .fig-card h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
+.fig-card ul, .fig-card ol, .fig-fold ul, .fig-fold ol { margin: 0; padding-left: 1.3em; }
+.fig-card li, .fig-fold li { margin: 0 0 6px; font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
+.fig-fold { margin: 8px 0 0; border: 1px solid var(--rule-soft); border-radius: 12px; background: var(--card); }
+.fig-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 16px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--ink); cursor: pointer; list-style: none; }
+.fig-fold > summary::-webkit-details-marker { display: none; }
+.fig-fold > summary::after { content: '+'; color: var(--muted); font: 400 18px/1 var(--mono); }
+.fig-fold[open] > summary::after { content: '−'; }
+.fig-fold > div { padding: 0 16px 16px; font-size: 14px; line-height: 1.8; color: var(--ink-soft); }
+.fig-fold p { margin: 0 0 12px; }
+.fig-fold p:last-child { margin-bottom: 0; }
+.fig-fold a { color: var(--terracotta-deep); }
+@media (max-width: 480px) { .fig-stage { padding: 6px; } }

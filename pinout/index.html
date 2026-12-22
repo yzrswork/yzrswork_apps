@@ -57,6 +57,7 @@
 <link rel="stylesheet" href="../shared/tokens.css" />
 <link rel="stylesheet" href="../shared/sitebar.css" />
 <!-- BUILD:HEAD:END -->
+<link rel="stylesheet" href="../shared/figure.css" />
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -136,126 +137,44 @@
   }
   .section-label:first-child { margin-top: 0; }
 
-  /* ── Legend ───────────────── */
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 4px; }
-  .legend .li { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-soft); }
-  .legend .sw { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; border: 1px solid var(--rule-soft); }
-  .sw.power { background: var(--terracotta); border-color: var(--terracotta); }
-  .sw.gnd { background: var(--muted); border-color: var(--muted); }
-  .sw.gpio { background: var(--card); }
-  .sw.i2c { background: var(--ok); border-color: var(--ok); }
-  .sw.spi { background: var(--terracotta-deep); border-color: var(--terracotta-deep); }
-  .sw.uart { background: var(--warn); border-color: var(--warn); }
-  .sw.pwm { background: var(--paper); border: 1px solid var(--ink); }
-  .sw.adc { background: var(--paper); border: 1px solid var(--ok); }
-
-  /* ── Pin badges ───────────────── */
-  .badge {
-    display: inline-flex; align-items: center;
-    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em;
-    padding: 2px 6px; border-radius: 8px; line-height: 1.6; white-space: nowrap;
-    margin-left: 5px;
-  }
-  .badge.b-i2c { background: var(--ok); color: #fff; }
-  .badge.b-spi { background: var(--terracotta-deep); color: #fff; }
-  .badge.b-uart { background: var(--warn); color: #2a2114; }
-  .badge.b-pwm { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
-  .badge.b-adc { background: transparent; border: 1px solid var(--ok); color: var(--ok); }
-  .badge.b-dac { background: transparent; border: 1px solid var(--ok); color: var(--ok); }
-  .badge.b-touch { background: transparent; border: 1px solid var(--muted); color: var(--muted); }
-
-  /* 基板図(SVG) */
-  .board-diagram {
-    background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 10px;
-    padding: 10px; margin: 0 0 4px;
-  }
-  .board-svg { width: 100%; height: auto; display: block; }
-
-  /* Raspberry Pi grid */
-  .pi-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px;
-    border: 1px solid var(--rule-soft); border-radius: 10px; padding: 8px;
-    background: var(--paper);
-  }
-  .pincell {
-    display: flex; align-items: center; gap: 6px;
-    padding: 6px 8px; border-radius: 6px; font-size: 12px; min-width: 0;
-    background: var(--card);
-  }
-  .pincell.power { background: var(--terracotta); color: #fff; }
-  .pincell.gnd { background: var(--muted); color: var(--paper); }
-  .pincell .pnum {
-    font-family: var(--mono); font-size: 10px; color: var(--muted);
-    width: 18px; text-align: right; flex-shrink: 0;
-  }
-  .pincell.power .pnum, .pincell.gnd .pnum { color: rgba(255,255,255,0.65); }
-  .pincell .plabel-text { flex: 1; min-width: 0; overflow-wrap: break-word; line-height: 1.3; }
-
-  /* ── Uno / list style pin rows ───────── */
-  .pinlist { display: flex; flex-direction: column; gap: 4px; }
-  .pinrow {
-    display: flex; align-items: center; gap: 8px;
-    padding: 9px 12px; border-radius: 8px; font-size: 13px;
-    background: var(--card); border: 1px solid var(--rule-soft);
-  }
-  .pinrow.power { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
-  .pinrow.gnd { background: var(--muted); border-color: var(--muted); color: var(--paper); }
-  .pinrow .rn { font-family: var(--mono); font-size: 11.5px; font-weight: 500; min-width: 34px; flex-shrink: 0; }
-  .pinrow .rl { flex: 1; }
-
-  /* ── ESP32 category cards ───────────── */
-  .cat-card {
-    background: var(--card); border: 1px solid var(--rule-soft); border-radius: 10px;
-    padding: 14px 15px; margin-bottom: 10px;
-  }
-  .cat-card.tone-warn { border-color: var(--warn); }
-  .cat-card.tone-ng { border-color: var(--ng); }
-  .cat-card.tone-ok { border-color: var(--ok); }
-  .cat-title { font-size: 13.5px; font-weight: 700; margin: 0 0 6px; }
-  .cat-title .tag {
-    display: inline-block; font-family: var(--mono); font-size: 9.5px;
-    padding: 1px 6px; border-radius: 8px; margin-right: 7px; vertical-align: middle;
-  }
-  .tone-warn .tag { background: var(--warn); color: #2a2114; }
-  .tone-ng .tag { background: var(--ng); color: #fff; }
-  .tone-ok .tag { background: var(--ok); color: #fff; }
-  .cat-desc { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 8px; line-height: 1.65; }
-  .pinchips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pinchip {
-    font-family: var(--mono); font-size: 11px; background: var(--paper);
-    border: 1px solid var(--rule-soft); border-radius: 6px; padding: 3px 8px;
-  }
-
-  .deflist { display: flex; flex-direction: column; gap: 6px; margin: 0 0 4px; }
-  .defrow {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
-    padding: 8px 10px; background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 8px;
-    font-size: 12.5px;
-  }
-  .defrow .dl { font-weight: 700; color: var(--ink); }
-  .defrow .dv { color: var(--ink-soft); font-family: var(--mono); font-size: 11.5px; }
-
-  /* ── Notice card ───────────────── */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--rule-soft);
-    border-radius: 12px;
-    padding: 20px 18px 22px;
-    margin-top: 16px;
-  }
-  .card.notice { border-color: var(--terracotta); }
-  .kicker {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin-bottom: 10px;
-  }
-  .qtext { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0 0 10px; }
-  ul.cautions { margin: 0; padding: 0 0 0 1.1em; }
-  ul.cautions li { font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 4px; }
-
+  /* ── 実物の並びの図 ───── */
+  .b3 { margin-top: 10px; }
+  .b3-stage { position: relative; height: 370px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .b3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .b3-stage canvas:focus-visible { outline: 3px solid var(--terracotta); outline-offset: -3px; border-radius: 12px; }
+  .b3-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .b3-stage path { fill: none; stroke-width: 1.5; }
+  .b3-stage text { font: 700 11.5px var(--jp); fill: var(--ink); stroke: #fff; stroke-width: 3.5px; paint-order: stroke; stroke-linejoin: round; }
+  .b3-tags button { position: absolute; left: 0; top: 0; min-height: 24px; padding: 0 6px; border: 1.5px solid var(--pc); border-radius: 6px; background: #fff; color: var(--pc); font: 700 12px/1 var(--jp); white-space: nowrap; cursor: pointer; }
+  .b3-tags b { margin-right: 4px; font-family: var(--mono); font-weight: 500; color: var(--ink); } .b3-tags button[aria-pressed="true"], .b3-tags button[aria-pressed="true"] b { background: var(--pc); color: #fff; }
+  .b3-tags button.hid { border-style: dashed; }
+  .b3-tags button:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 1; }
+  .b3-hint { position: absolute; left: 10px; bottom: 6px; font-size: 11px; color: var(--muted); pointer-events: none; }
+  @media (min-width: 600px) { .b3-stage { height: 480px; } }
+  .b3-cams { grid-template-columns: 1fr 1fr; margin-top: 8px; }
+  .pin.k-io.on i { background: #1f73b7; border-color: #1f73b7; color: #fff; }
+  .pin-out { position: sticky; top: 0; z-index: 3; box-shadow: 0 6px 12px -8px rgba(27, 37, 48, .35); }
+  .pb-top { margin: 0 0 6px; text-align: center; font-size: 12px; color: var(--muted); }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr) var(--mid, 0px) minmax(0, 1fr); align-items: end; }
+  .pb-col { display: grid; gap: 2px; margin: 0; padding: 6px 0; list-style: none; }
+  .pb-mid { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 2px; border-radius: 6px; background: var(--ink-soft); color: #fff; font-size: 11px; line-height: 1.3; text-align: center; }
+  .pb-mid i { width: 70%; padding: 6px 0; border-radius: 3px; background: #c4cad0; color: var(--ink); font-style: normal; font-size: 10.5px; }
+  .pin { display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 13px/1.15 var(--jp); text-align: right; cursor: pointer; }
+  .pb-l .pin { justify-content: flex-end; }
+  .pb-r .pin { flex-direction: row-reverse; justify-content: flex-end; text-align: left; }
+  .pin > span { min-width: 0; }
+  .pin small { display: block; font-size: 10.5px; font-weight: 400; color: var(--muted); }
+  .pin i { flex: 0 0 34px; height: 28px; display: grid; place-items: center; border: 2px solid var(--pc); border-radius: 5px; background: var(--pc); color: #fff; font: 500 12px/1 var(--mono); }
+  .pin.k-io i { background: var(--card); color: var(--ink); }
+  .pin.k-io { --pc: #8b98a5; } .pin.k-v { --pc: #b5451b; } .pin.k-g { --pc: #3a4652; } .pin.k-x { --pc: #8b98a5; }
+  .pin.k-w { --pc: #a83f22; } .pin.k-w i { border-style: dashed; background: var(--card); color: var(--ink); } .pin.k-x i { background: #dfe3e8; color: var(--muted); }
+  .pb.has-pick .pin:not(.on) { opacity: .3; }
+  .pb.has-pick .pin.on i { box-shadow: 0 0 0 3px #f0b48f; }
+  .pin.on { font-weight: 700; } .pin.on small { color: var(--ink-soft); }
+  .pin:hover, .pin:focus-visible { opacity: 1 !important; } .pin:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 1px; }
+  .pin[aria-pressed="true"] { opacity: 1 !important; background: var(--action-tint); border-radius: 6px; }
+  .pb-gap { height: 32px; } .pb-gap.s { height: 18px; }
+  .pb-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 12px; color: var(--ink-soft); }
+  .pb-key span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 5px; border: 2px solid var(--pc); border-radius: 3px; background: var(--bg, var(--pc)); vertical-align: -1px; }
+  table.pt { width: 100%; border-collapse: collapse; font-size: 13.5px; } .pt th, .pt td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.6; } .pt th { width: 38%; color: var(--ink); }
   /* ── Product list (配線でそろえる物) ───── */
   .plabel { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
   .products { display: flex; flex-direction: column; gap: 10px; margin: 0; }
@@ -322,27 +241,30 @@
 
     <header class="hero yapps-nav-hero">
       <h1>ピンアサインナビ<span class="en">— Pinout Reference</span></h1>
-      <p>Raspberry Pi 3 Model B、Arduino Uno R3互換、classic ESP32 / ESP32-WROOM-32系のピン情報を色分けで表示。</p>
+      <p>基板を選んで、つなぎたい物を押すと、使うピンが光ります。</p>
     </header>
 
-    <div class="tabs yapps-nav-options">
-      <button class="tab active" id="tab-rpi">Raspberry Pi 3 Model B</button>
-      <button class="tab" id="tab-uno">Arduino Uno R3互換</button>
-      <button class="tab" id="tab-esp32">classic ESP32 / WROOM-32</button>
+    <div class="fig-pick three" role="group" aria-label="基板を選ぶ">
+      <button type="button" class="fig-btn" data-board="rpi">Raspberry Pi<small>3 Model B</small></button>
+      <button type="button" class="fig-btn" data-board="uno">Arduino Uno<small>R3、互換品</small></button>
+      <button type="button" class="fig-btn" data-board="esp32">ESP32<small>WROOM-32</small></button>
     </div>
 
-    <div id="app" class="yapps-nav-result"></div>
+    <p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  <div id="app" class="yapps-nav-result"></div>
 
-    <details class="fold about yapps-nav-support"><summary><h2>対象ボードを限定した早見表です</h2></summary><div class="fold-body">
+    <details class="fig-fold"><summary><span>このページが対象にする基板</span></summary><div>
       <p>このページは、Raspberry Pi 3 Model Bの40ピンGPIO、Arduino Uno R3互換、classic ESP32を搭載したESP32-WROOM-32系だけを対象にします。GPIOの電圧、物理ピン番号、BCM/GPIO番号、起動時の役割を混同しないための一次資料ベースの早見表です。</p>
-      <p>Raspberry Pi 3 Model BのGPIOは3.3Vロジックで、5V入力に耐えるものではありません。Uno R3互換は5Vロジックで、D0/D1はシリアル、D13は内蔵LEDと関係します。classic ESP32 / WROOM-32は3.0〜3.6V電源で、GPIO34〜39は入力専用、GPIO0/2/5/12/15はストラッピング、GPIO6〜11はモジュール内のSPIフラッシュ用途です。ESP32の周辺機能はGPIO Matrixで割り当てられるため、ここでは物理配置を断定しません。</p>
+      <p>Raspberry Pi 3 Model BのGPIOは3.3Vロジックで、5V入力に耐えるものではありません。Uno R3互換は5Vロジックで、D0/D1はシリアル、D13は内蔵LEDと関係します。classic ESP32 / WROOM-32は3.0〜3.6V電源で、GPIO34〜39は入力専用、GPIO0/2/5/12/15はストラッピング、GPIO6〜11はモジュール内のSPIフラッシュ用途です。ESP32の図は、Espressif純正のESP32-DevKitC V4(38ピン)の並びです。30ピンなどの互換基板は並びが違うので、位置ではなく基板に印刷されたGPIO番号で合わせてください。</p>
       <p>所有するESP32-S3 Super Mini互換（HW-747 V0.0.2）はこのページの対象外です。ESP32-S3はclassic ESP32とは別のSoCであり、当該基板のピン配置・シルク・接続は未検証です。このページのclassic ESP32/WROOM-32情報からS3のピンや機能を推測しないでください。</p>
     </div></details>
 
-    <details class="fold about yapps-nav-support" aria-labelledby="pinout-primary-sources"><summary><h2 id="pinout-primary-sources">一次資料</h2></summary><div class="fold-body">
+    <details class="fig-fold"><summary><span>一次資料</span></summary><div>
       <ul>
         <li><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html" target="_blank" rel="noopener noreferrer">Raspberry Pi Documentation: Raspberry Pi computer hardware</a> — GPIO電圧とGPIO情報。</li>
         <li><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener noreferrer">Arduino: UNO R3</a> — Uno R3の公式ハードウェア仕様。</li>
+        <li><a href="https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf" target="_blank" rel="noopener noreferrer">Arduino: UNO R3 データシート(PDF)</a> — JANALOG、JDIGITALのピンの順番。</li>
+        <li><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html" target="_blank" rel="noopener noreferrer">Espressif: ESP32-DevKitC V4</a> — J2、J3のピンの順番。</li>
         <li><a href="https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html" target="_blank" rel="noopener noreferrer">Espressif: ESP32-WROOM-32 Datasheet</a> — WROOM-32のピン定義、ストラッピング、フラッシュ接続。</li>
         <li><a href="https://documentation.espressif.com/esp32_datasheet_en.html" target="_blank" rel="noopener noreferrer">Espressif: ESP32 Datasheet</a> — classic ESP32 SoCのGPIO・周辺機能。</li>
       </ul>
@@ -373,163 +295,97 @@
 <script>
 /* =========================================================
    ピンアサインナビ — Pinout Reference
-   依存ゼロの単一HTML。データ送信なし。
-   Raspberry Pi 3 Model B / Arduino Uno R3互換 / classic ESP32-WROOM-32系のピン情報を
-   色分け表示する早見リファレンス。
-   ピン番号、機能はSPEC定義の検証済みデータに忠実（推測での追加、並べ替えはしない）。
+   依存ゼロ、データ送信なし。並びは一次資料のとおり(ページ下の「一次資料」)。
+   ピンは [印, 名前, 補足, 種類, 使い道]。種類 v=電源 g=GND io=入出力 w=条件つき x=使わない
    ========================================================= */
-
-/* ---------- ユーティリティ ---------- */
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function amazonUrl(keyword) {
-  return window.yzrsAffiliate.searchUrl(keyword);
-}
-function badgeHtml(list) {
-  if (!list || !list.length) return '';
-  const labels = { i2c: 'I2C', spi: 'SPI', uart: 'UART', pwm: 'PWM', adc: 'ADC', dac: 'DAC', touch: 'TOUCH' };
-  return list.map(b => `<span class="badge b-${esc(b)}">${esc(labels[b] || b.toUpperCase())}</span>`).join('');
-}
+function amazonUrl(keyword) { return window.yzrsAffiliate.searchUrl(keyword); }
 
-/* ---------- SVG基板図(色分け)用ヘルパー ----------
-   凡例(legendHtml)、既存バッジCSSと同じ色対応を使う。新しい色やピン配置は作らず、
-   PI_PINS / UNO_* / ESP32_CATS の既存(検証済み)データをそのまま図に流し込むだけ。 */
-function pinBadgeColor(b) {
-  switch (b) {
-    case 'i2c':  return { fill: 'var(--ok)', textColor: '#fff' };
-    case 'spi':  return { fill: 'var(--terracotta-deep)', textColor: '#fff' };
-    case 'uart': return { fill: 'var(--warn)', textColor: '#2a2114' };
-    case 'pwm':  return { fill: 'var(--card)', stroke: 'var(--ink)', textColor: 'var(--ink)' };
-    case 'adc':  return { fill: 'var(--paper)', stroke: 'var(--ok)', textColor: 'var(--ok)' };
-    case 'dac':  return { fill: 'var(--paper)', stroke: 'var(--ok)', textColor: 'var(--ok)' };
-    default:     return null;
+const G = (n) => [n, 'GND', '', 'g', 'gnd'];
+const BOARDS = {
+  rpi: {
+    name: 'Raspberry Pi 3 Model B', volt: '3.3V', mid: '0px',
+    top: '基板の角側(1番ピン)が上、USB端子が下',
+    left: [
+      [1, '3.3V', '電源', 'v', 'power'], [3, 'GPIO2', 'SDA', 'io', 'i2c'], [5, 'GPIO3', 'SCL', 'io', 'i2c'], [7, 'GPIO4', '', 'io', 'gpio'], G(9),
+      [11, 'GPIO17', '', 'io', 'gpio'], [13, 'GPIO27', '', 'io', 'gpio'], [15, 'GPIO22', '', 'io', 'gpio'], [17, '3.3V', '電源', 'v', 'power'],
+      [19, 'GPIO10', 'MOSI', 'io', 'spi'], [21, 'GPIO9', 'MISO', 'io', 'spi'], [23, 'GPIO11', 'SCLK', 'io', 'spi'], G(25),
+      [27, 'GPIO0', 'ID_SD、予約', 'x', ''], [29, 'GPIO5', '', 'io', 'gpio'], [31, 'GPIO6', '', 'io', 'gpio'], [33, 'GPIO13', 'PWM', 'io', 'pwm'],
+      [35, 'GPIO19', 'PWM、SPI1 MISO', 'io', 'pwm'], [37, 'GPIO26', '', 'io', 'gpio'], G(39)
+    ],
+    right: [
+      [2, '5V', '電源', 'v', 'power'], [4, '5V', '電源', 'v', 'power'], G(6), [8, 'GPIO14', 'TXD', 'io', 'uart'], [10, 'GPIO15', 'RXD', 'io', 'uart'],
+      [12, 'GPIO18', 'PWM', 'io', 'pwm'], G(14), [16, 'GPIO23', '', 'io', 'gpio'], [18, 'GPIO24', '', 'io', 'gpio'], G(20), [22, 'GPIO25', '', 'io', 'gpio'],
+      [24, 'GPIO8', 'CE0', 'io', 'spi'], [26, 'GPIO7', 'CE1', 'io', 'spi'], [28, 'GPIO1', 'ID_SC、予約', 'x', ''], G(30), [32, 'GPIO12', 'PWM', 'io', 'pwm'], G(34),
+      [36, 'GPIO16', '', 'io', 'gpio'], [38, 'GPIO20', 'SPI1 MOSI', 'io', 'gpio'], [40, 'GPIO21', 'SPI1 SCLK', 'io', 'gpio']
+    ],
+    first: ['信号は3.3V。5Vを入れると壊れる。', '図の数字は、基板上の位置を表す物理番号。プログラムで使うのはGPIO番号です。'],
+    uses: {
+      power: ['3.3Vは1番と17番、5Vは2番と4番', '部品の説明書に書かれた電圧の方へ。3.3Vと5Vの間を直接つながない。'],
+      gnd: ['GNDは8本。どれを使っても同じ', '別の電源を使う部品とも、GNDどうしは必ずつなぐ。'],
+      gpio: ['迷ったら11番(GPIO17)', '光ったピンは普通の入出力に使える。LEDは抵抗を直列に入れる。'],
+      i2c: ['SDAは3番、SCLは5番', '小型の画面やセンサーに多いつなぎ方。設定でI2Cを有効にしてから使う。'],
+      pwm: ['12番、32番、33番、35番', 'LEDの明るさやサーボの角度を変える出力。12番と32番、33番と35番は、それぞれ同じ信号になる。'],
+      adc: ['アナログ入力はない', 'つまみやアナログセンサーを読むには、MCP3008などの変換IC(ADC)を足す。'],
+      spi: ['MOSI 19番、MISO 21番、SCLK 23番', '選択線(CE)は24番か26番。速い画面やSDカードに使う。'],
+      uart: ['TXDは8番、RXDは10番', '相手のRXへTXDを、相手のTXへRXDをつなぐ。相手も3.3V信号か確かめる。']
+    }
+  },
+  uno: {
+    name: 'Arduino Uno R3', volt: '5V', mid: '64px', midText: ['USB', 'Uno R3'],
+    top: 'USB端子が上',
+    left: [
+      ['', '', '使わない', 'x', ''], ['IORF', 'IOREF', '5Vの目印', 'io', ''], ['RST', 'RESET', '', 'io', ''], ['3V3', '3.3V', '電源', 'v', 'power'], ['5V', '5V', '電源', 'v', 'power'], G('GND'), G('GND'), ['VIN', 'VIN', '外部電源', 'v', 'power'], 'gap',
+      ['A0', 'A0', '', 'io', 'adc'], ['A1', 'A1', '', 'io', 'adc'], ['A2', 'A2', '', 'io', 'adc'], ['A3', 'A3', '', 'io', 'adc'], ['A4', 'A4', 'SDA', 'io', 'adc i2c'], ['A5', 'A5', 'SCL', 'io', 'adc i2c']
+    ],
+    right: [
+      ['SCL', 'SCL', 'A5と同じ', 'io', 'i2c'], ['SDA', 'SDA', 'A4と同じ', 'io', 'i2c'], ['ARF', 'AREF', '', 'io', ''], G('GND'),
+      ['13', 'D13', 'SCK、基板のLED', 'io', 'spi'], ['12', 'D12', 'MISO', 'io', 'spi'], ['~11', 'D11', 'MOSI、PWM', 'io', 'spi pwm'], ['~10', 'D10', 'SS、PWM', 'io', 'spi pwm'], ['~9', 'D9', 'PWM', 'io', 'gpio pwm'], ['8', 'D8', '', 'io', 'gpio'], 'gap',
+      ['7', 'D7', '', 'io', 'gpio'], ['~6', 'D6', 'PWM', 'io', 'gpio pwm'], ['~5', 'D5', 'PWM', 'io', 'gpio pwm'], ['4', 'D4', '', 'io', 'gpio'], ['~3', 'D3', 'PWM', 'io', 'gpio pwm'], ['2', 'D2', '', 'io', 'gpio'], ['1', 'D1', 'TX、USB兼用', 'w', 'uart'], ['0', 'D0', 'RX、USB兼用', 'w', 'uart']
+    ],
+    first: ['信号は5V。3.3Vの部品へ直結しない。', '図の印は、基板に印刷された番号です。~ が付く番号はPWMに使えます。'],
+    uses: {
+      power: ['5Vと3.3V。使う部品の電圧に合わせる', 'VINは外部電源の入力で、7〜12Vが目安。5Vと3.3Vは部品へ送る側。'],
+      gnd: ['GNDは3本。どれを使っても同じ', '別の電源を使う部品とも、GNDどうしは必ずつなぐ。'],
+      gpio: ['迷ったらD2から', '光ったピンは普通の入出力に使える。LEDは抵抗を直列に入れる。'],
+      i2c: ['SDAはA4、SCLはA5', '右上のSDA、SCLも中でつながった同じ線。3.3V専用の部品には電圧の変換が要る。'],
+      pwm: ['D3、D5、D6、D9、D10、D11', 'LEDの明るさやモーターの速さを変える出力。基板の ~ の印が目印。'],
+      adc: ['A0からA5。0〜5Vを読む', 'つまみやアナログセンサーをつなぐ。I2Cを使うときは、A4とA5は使えない。'],
+      spi: ['MOSI D11、MISO D12、SCK D13', '選択線(SS)はD10。SDカードや速い画面に使う。'],
+      uart: ['RXはD0、TXはD1', 'USBと共用。部品をつないだままだと、書き込みに失敗することがある。']
+    }
+  },
+  esp32: {
+    name: 'ESP32-DevKitC V4(WROOM-32)', volt: '3.3V', mid: '64px', midText: ['ESP32', 'USB'], flip: true,
+    top: 'DevKitC V4(WROOM-32搭載)。USB端子が下',
+    left: [
+      ['3V3', '3.3V', '電源', 'v', 'power'], ['EN', 'EN', 'リセット', 'io', ''], ['VP', 'GPIO36', '入力だけ', 'w', 'adc input'], ['VN', 'GPIO39', '入力だけ', 'w', 'adc input'], ['34', 'GPIO34', '入力だけ', 'w', 'adc input'], ['35', 'GPIO35', '入力だけ', 'w', 'adc input'],
+      ['32', 'GPIO32', 'ADC1', 'io', 'gpio pwm adc'], ['33', 'GPIO33', 'ADC1', 'io', 'gpio pwm adc'], ['25', 'GPIO25', 'DAC', 'io', 'gpio pwm'], ['26', 'GPIO26', 'DAC', 'io', 'gpio pwm'], ['27', 'GPIO27', '', 'io', 'gpio pwm'], ['14', 'GPIO14', '', 'io', 'gpio pwm'], ['12', 'GPIO12', '起動に影響', 'w', 'care'], G('GND'), ['13', 'GPIO13', '', 'io', 'gpio pwm'],
+      ['D2', 'GPIO9', '使わない', 'x', 'care'], ['D3', 'GPIO10', '使わない', 'x', 'care'], ['CMD', 'GPIO11', '使わない', 'x', 'care'], ['5V', '5V', '電源', 'v', 'power']
+    ],
+    right: [
+      G('GND'), ['23', 'GPIO23', 'MOSI', 'io', 'gpio pwm spi'], ['22', 'GPIO22', 'SCL', 'io', 'gpio pwm i2c'], ['TX', 'GPIO1', 'USB兼用', 'w', ''], ['RX', 'GPIO3', 'USB兼用', 'w', ''], ['21', 'GPIO21', 'SDA', 'io', 'gpio pwm i2c'], G('GND'),
+      ['19', 'GPIO19', 'MISO', 'io', 'gpio pwm spi'], ['18', 'GPIO18', 'SCK', 'io', 'gpio pwm spi'], ['5', 'GPIO5', 'CS、起動に影響', 'w', 'spi care'], ['17', 'GPIO17', 'TX2', 'io', 'gpio pwm uart'], ['16', 'GPIO16', 'RX2', 'io', 'gpio pwm uart'], ['4', 'GPIO4', '', 'io', 'gpio pwm'],
+      ['0', 'GPIO0', '起動に影響', 'w', 'care'], ['2', 'GPIO2', '起動に影響', 'w', 'care'], ['15', 'GPIO15', '起動に影響', 'w', 'care'], ['D1', 'GPIO8', '使わない', 'x', 'care'], ['D0', 'GPIO7', '使わない', 'x', 'care'], ['CLK', 'GPIO6', '使わない', 'x', 'care']
+    ],
+    first: ['信号は3.3V。5Vを入れると壊れる。', '点線は条件つき、灰色は使わないピン。互換基板では、位置ではなく印刷された番号で合わせてください。'],
+    uses: {
+      power: ['3.3Vは左上、5Vは左下', '給電はUSB、5V端子、3.3V端子の<b>どれか1つだけ</b>にする。同時につなぐと壊れることがある。'],
+      gnd: ['GNDは3本。どれを使っても同じ', '別の電源を使う部品とも、GNDどうしは必ずつなぐ。'],
+      gpio: ['迷ったらGPIO4か、16〜19、21〜23', '光ったピンは普通の入出力に使える。LEDは抵抗を直列に入れる。'],
+      i2c: ['SDAはGPIO21、SCLはGPIO22', 'よく使われる初期設定。プログラムで別のピンにも変えられる。'],
+      pwm: ['光ったピンなら、どれでも使える', 'LEDの明るさやサーボの角度を変える出力。GPIO34、35、36、39は出力できない。'],
+      adc: ['GPIO32〜36と39(ADC1)', 'ADC2のピンはWi-Fiを使っている間は読めないので、ADC1を選ぶ。入れてよいのは3.3Vまで。正しく測れる範囲は設定(減衰)で決まり、3.3Vより狭い。'],
+      spi: ['MOSI 23、MISO 19、SCK 18、CS 5', 'よく使われる初期設定(VSPI)。CSは別のピンにも変えられる。'],
+      uart: ['TXはGPIO17、RXはGPIO16', '追加の通信に使うUART2。GPIO1と3はUSBと共用なので避ける。WROVER搭載の基板では16と17は使えない。'],
+      care: ['GPIO6〜11は使わない', '中のメモリーにつながっている。GPIO0、2、5、12、15は起動のしかたを決めるので、最初は避ける。']
+    }
   }
-}
-function pinCellStyle(p) {
-  if (p.type === 'power') return { fill: 'var(--terracotta)', stroke: 'var(--terracotta)', textColor: '#fff' };
-  if (p.type === 'gnd')   return { fill: 'var(--muted)', stroke: 'var(--muted)', textColor: 'var(--paper)' };
-  const priority = ['i2c', 'spi', 'uart', 'pwm', 'adc'];
-  const b = (p.badges || []).find(x => priority.includes(x));
-  if (b) {
-    const c = pinBadgeColor(b);
-    return { fill: c.fill, stroke: c.stroke || c.fill, textColor: c.textColor };
-  }
-  return { fill: 'var(--card)', stroke: 'var(--rule-soft)', textColor: 'var(--ink)' };
-}
-/* ---------- Raspberry Pi 40ピン(物理順、baked) ---------- */
-const PI_PINS = [
-  { n: 1,  label: '3V3 電源',                     type: 'power' },
-  { n: 2,  label: '5V 電源',                       type: 'power' },
-  { n: 3,  label: 'GPIO2 (SDA1 · I2C)',            type: 'gpio', badges: ['i2c'] },
-  { n: 4,  label: '5V 電源',                       type: 'power' },
-  { n: 5,  label: 'GPIO3 (SCL1 · I2C)',            type: 'gpio', badges: ['i2c'] },
-  { n: 6,  label: 'GND',                           type: 'gnd' },
-  { n: 7,  label: 'GPIO4 (GPCLK0)',                type: 'gpio' },
-  { n: 8,  label: 'GPIO14 (TXD · UART)',           type: 'gpio', badges: ['uart'] },
-  { n: 9,  label: 'GND',                           type: 'gnd' },
-  { n: 10, label: 'GPIO15 (RXD · UART)',           type: 'gpio', badges: ['uart'] },
-  { n: 11, label: 'GPIO17',                        type: 'gpio' },
-  { n: 12, label: 'GPIO18 (PCM_CLK · PWM)',        type: 'gpio', badges: ['pwm'] },
-  { n: 13, label: 'GPIO27',                        type: 'gpio' },
-  { n: 14, label: 'GND',                           type: 'gnd' },
-  { n: 15, label: 'GPIO22',                        type: 'gpio' },
-  { n: 16, label: 'GPIO23',                        type: 'gpio' },
-  { n: 17, label: '3V3 電源',                      type: 'power' },
-  { n: 18, label: 'GPIO24',                        type: 'gpio' },
-  { n: 19, label: 'GPIO10 (MOSI · SPI0)',          type: 'gpio', badges: ['spi'] },
-  { n: 20, label: 'GND',                           type: 'gnd' },
-  { n: 21, label: 'GPIO9 (MISO · SPI0)',           type: 'gpio', badges: ['spi'] },
-  { n: 22, label: 'GPIO25',                        type: 'gpio' },
-  { n: 23, label: 'GPIO11 (SCLK · SPI0)',          type: 'gpio', badges: ['spi'] },
-  { n: 24, label: 'GPIO8 (CE0 · SPI0)',            type: 'gpio', badges: ['spi'] },
-  { n: 25, label: 'GND',                           type: 'gnd' },
-  { n: 26, label: 'GPIO7 (CE1 · SPI0)',            type: 'gpio', badges: ['spi'] },
-  { n: 27, label: 'GPIO0 (ID_SD)',                 type: 'gpio' },
-  { n: 28, label: 'GPIO1 (ID_SC)',                 type: 'gpio' },
-  { n: 29, label: 'GPIO5',                         type: 'gpio' },
-  { n: 30, label: 'GND',                           type: 'gnd' },
-  { n: 31, label: 'GPIO6',                         type: 'gpio' },
-  { n: 32, label: 'GPIO12 (PWM)',                  type: 'gpio', badges: ['pwm'] },
-  { n: 33, label: 'GPIO13 (PWM)',                  type: 'gpio', badges: ['pwm'] },
-  { n: 34, label: 'GND',                           type: 'gnd' },
-  { n: 35, label: 'GPIO19 (MISO · SPI1)',          type: 'gpio', badges: ['spi'] },
-  { n: 36, label: 'GPIO16',                        type: 'gpio' },
-  { n: 37, label: 'GPIO26',                        type: 'gpio' },
-  { n: 38, label: 'GPIO20 (MOSI · SPI1)',          type: 'gpio', badges: ['spi'] },
-  { n: 39, label: 'GND',                           type: 'gnd' },
-  { n: 40, label: 'GPIO21 (SCLK · SPI1)',          type: 'gpio', badges: ['spi'] }
-];
+};
+const USES = [['', 'ぜんぶ', '全体を見る'], ['power', '電源', '3.3V、5V'], ['gnd', 'GND', 'マイナス側'], ['gpio', 'LED、ボタン', '普通の入出力'], ['i2c', 'センサー', '画面など、I2C'], ['pwm', 'サーボ', '明るさ、PWM'], ['adc', 'つまみ', 'アナログ入力'], ['spi', 'SDカードなど', 'SPI'], ['uart', '機器どうし', 'UART'], ['care', '避けるピン', '起動、メモリー']];
 
-/* ---------- Arduino Uno(baked) ---------- */
-const UNO_DIGITAL = [
-  { n: 'D0',  label: 'D0 (RX0)',                 badges: ['uart'] },
-  { n: 'D1',  label: 'D1 (TX0)',                 badges: ['uart'] },
-  { n: 'D2',  label: 'D2 (INT0)',                badges: [] },
-  { n: 'D3',  label: 'D3 (PWM~, INT1)',          badges: ['pwm'] },
-  { n: 'D4',  label: 'D4',                       badges: [] },
-  { n: 'D5',  label: 'D5 (PWM~)',                badges: ['pwm'] },
-  { n: 'D6',  label: 'D6 (PWM~)',                badges: ['pwm'] },
-  { n: 'D7',  label: 'D7',                       badges: [] },
-  { n: 'D8',  label: 'D8',                       badges: [] },
-  { n: 'D9',  label: 'D9 (PWM~)',                badges: ['pwm'] },
-  { n: 'D10', label: 'D10 (PWM~, SS)',           badges: ['pwm', 'spi'] },
-  { n: 'D11', label: 'D11 (PWM~, MOSI)',         badges: ['pwm', 'spi'] },
-  { n: 'D12', label: 'D12 (MISO)',               badges: ['spi'] },
-  { n: 'D13', label: 'D13 (SCK, 内蔵LED)',       badges: ['spi'] }
-];
-const UNO_ANALOG = [
-  { n: 'A0', label: 'A0', badges: [] },
-  { n: 'A1', label: 'A1', badges: [] },
-  { n: 'A2', label: 'A2', badges: [] },
-  { n: 'A3', label: 'A3', badges: [] },
-  { n: 'A4', label: 'A4 (SDA)', badges: ['i2c'] },
-  { n: 'A5', label: 'A5 (SCL)', badges: ['i2c'] }
-];
-const UNO_POWER = [
-  { n: 'VIN',   label: 'VIN 電源',   type: 'power' },
-  { n: '5V',    label: '5V 電源',    type: 'power' },
-  { n: '3V3',   label: '3V3 電源',   type: 'power' },
-  { n: 'GND',   label: 'GND（複数）', type: 'gnd' },
-  { n: 'IOREF', label: 'IOREF',      type: 'gpio' },
-  { n: 'RESET', label: 'RESET',      type: 'gpio' },
-  { n: 'AREF',  label: 'AREF',       type: 'gpio' }
-];
-
-/* ---------- classic ESP32 / ESP32-WROOM-32系（機能ベース。物理並びは断定しない） ---------- */
-const ESP32_CATS = [
-  {
-    title: '入力専用（出力、内部プルアップ不可）',
-    tone: 'warn', tag: '注意',
-    desc: '出力ピンとしては使えません。センサーの信号読み取りなど入力用途に限定してください。',
-    pins: ['GPIO34', 'GPIO35', 'GPIO36 (VP)', 'GPIO39 (VN)']
-  },
-  {
-    title: 'ストラッピングピン（起動モードに影響）',
-    tone: 'warn', tag: '注意',
-    desc: '起動時の状態で動作モードが決まるピンです。リレーやLEDなど、起動直後にHIGH/LOWが出ると困る出力には使わないでください。',
-    pins: ['GPIO0', 'GPIO2', 'GPIO5', 'GPIO12', 'GPIO15']
-  },
-  {
-    title: '使用不可（内蔵SPIフラッシュ直結）',
-    tone: 'ng', tag: '不可',
-    desc: '内蔵フラッシュメモリの読み書きに使われているため、外部配線には使えません。',
-    pins: ['GPIO6', 'GPIO7', 'GPIO8', 'GPIO9', 'GPIO10', 'GPIO11']
-  },
-  {
-    title: '安心して使える汎用GPIO',
-    tone: 'ok', tag: 'OK',
-    desc: '上の3分類（入力専用、ストラッピング、フラッシュ直結）に該当しないGPIOは、通常の入出力ピンとして使えます。ただしI2C/SPI/UART/ADC/DACのデフォルト割当と重複していないか、下の一覧もあわせて確認してください。',
-    pins: []
-  }
-];
 const ESP32_DEFAULTS = [
-  { label: 'I2C（デフォルト）',                    value: 'SDA = GPIO21 / SCL = GPIO22', badge: 'i2c' },
-  { label: 'SPI（デフォルト、VSPI）',               value: 'MOSI = GPIO23 / MISO = GPIO19 / SCK = GPIO18 / CS = GPIO5', badge: 'spi' },
-  { label: 'UART0',                                value: 'TX = GPIO1 / RX = GPIO3（USBシリアルと共用）', badge: 'uart' },
-  { label: 'UART2',                                value: 'TX = GPIO17 / RX = GPIO16', badge: 'uart' },
-  { label: 'ADC1（WiFi使用中も使用可）',            value: 'GPIO32〜39', badge: 'adc' },
-  { label: 'ADC2（WiFi使用中は不可）',              value: 'GPIO0, 2, 4, 12〜15, 25〜27', badge: 'adc' },
-  { label: 'DAC',                                  value: 'GPIO25, GPIO26', badge: 'dac' },
-  { label: 'タッチセンサ',                          value: 'GPIO0, 2, 4, 12, 13, 14, 15, 27, 32, 33', badge: 'touch' }
+  ['ADC2(Wi-Fi使用中は不可)', 'GPIO0, 2, 4, 12〜15, 25〜27'], ['DAC(アナログ出力)', 'GPIO25, 26'], ['タッチセンサー', 'GPIO0, 2, 4, 12〜15, 27, 32, 33'], ['UART0', 'TX = GPIO1、RX = GPIO3(USBと共用)']
 ];
 
 /* ---------- ボード注意カード ---------- */
@@ -557,7 +413,7 @@ const NOTICES = {
       'ロジックレベルは3.3Vです。5Vトレラントではないため、5Vを直接入力しないでください。',
       'ADC2はWiFi使用中は使えません（WiFiと排他）。WiFiを使うスケッチではADC1側（GPIO32〜39）を優先してください。',
       'ストラッピングピン、入力専用ピン、フラッシュ直結ピンの3種類は起動や動作に直結します。配線前に必ず確認してください。',
-      '物理ピンの並びは開発ボードごとに異なるため、このツールではWROOM-32の機能とGPIO番号だけを示しています。ESP32-S3系には適用しません。'
+      'ピンの並びは開発ボードごとに違います。図はESP32-DevKitC V4の例なので、ほかの基板では印刷されたGPIO番号で合わせてください。WROVER搭載の基板では、GPIO16と17は内部で使われるため使えません。ESP32-S3系には当てはまりません。'
     ]
   }
 };
@@ -569,228 +425,263 @@ const GEAR_PRODUCTS = [
   { key: 'pinout-raspi-gpio-expander', name: 'Raspberry Pi用 T型GPIO拡張ボード', kw: 'Raspberry Pi GPIO 拡張ボード T型' }
 ];
 
-/* ---------- SVG基板図 ----------
-   Raspberry Piは物理配置(PI_PINSの並び=物理順)をそのまま図にする。
-   Arduino Uno / ESP32 は物理位置を断定できないため(既存の注意書きの通り)、
-   機能分類の色分けのみを示す模式図にとどめる。座標やピン数はすべて上のbaked配列から算出し、
-   このセクション内で新しい数値を作らない。 */
-function svgRpi() {
-  // 実物のGPIOヘッダーと同じ「横長、2段x20列」の向きで描く(縦積みの一覧と紛れないように)。
-  // 上段=奇数(1,3,5...)、下段=偶数(2,4,6...)、左端が1番ピン。PI_PINSの並び順そのまま使用。
-  const PAD = 26, COLGAP = 4, ROWGAP = 4;
-  const SHROUD_MARGIN = 6, BOARD_MARGIN = 14, TOP_CAPTION = 20;
 
-  const headerW = PAD * 20 + COLGAP * 19;
-  const headerH = PAD * 2 + ROWGAP;
-  const shroudW = headerW + SHROUD_MARGIN * 2;
-  const shroudH = headerH + SHROUD_MARGIN * 2;
-  const boardW = shroudW + BOARD_MARGIN * 2;
-  const boardH = shroudH + BOARD_MARGIN * 2 + TOP_CAPTION;
+/* =========================================================
+   基板の立体図。外部ライブラリもWebGLも使わず、2D canvasへ自前で描く。単位はmm。
+   座標: Xが画面の右、Yが上、Zが画面の手前。基板の向きは下の一覧と同じ。
+   ピンの位置は図面の寸法。ほかの部品は、向きを見分けるための目印で、大きさと場所はおおよそ。
+   ========================================================= */
+const MIL = 0.0254;
+/* 横長の図面(左下が原点)を右へ90度回して、一覧と同じ縦向きにする */
+const turned = (u, v, L, H) => [v - H / 2, u - L / 2];
+function pinPos(b, side, i) {
+  const left = side === 'left';
+  if (b === 'rpi') return turned(32.5 + (i - 9.5) * 2.54, 52.5 + (left ? -1.27 : 1.27), 85, 56);
+  if (b === 'uno') return turned((left ? (i < 8 ? 1100 + i * 100 : 2000 + (i - 9) * 100) : (i < 10 ? 740 + i * 100 : 1800 + (i - 11) * 100)) * MIL, (left ? 100 : 2000) * MIL, 2700 * MIL, 2100 * MIL);
+  return [left ? -12.7 : 12.7, (i - 9) * 2.54 + 3.1];
+}
+const PIN_COL = { v: [181, 69, 27], g: [58, 70, 82], io: [31, 115, 183], w: [168, 63, 34], x: [139, 152, 165] };
+const GOLD = [222, 184, 96], STEEL = [200, 206, 212], CHIP = [62, 72, 84], PALE = [214, 220, 226];
 
-  const shroudX = BOARD_MARGIN, shroudY = BOARD_MARGIN + TOP_CAPTION;
-  const headerX = shroudX + SHROUD_MARGIN, headerY = shroudY + SHROUD_MARGIN;
+function boardMesh(b, lit, sel, tops) {
+  const tris = []; let g = 0;
+  const quad = (col, A, B, C, D, n) => { g++; tris.push([A, B, C, n, col, g], [A, C, D, n, col, g]); };
+  /* x、zの中心と幅、y0からy1までの箱 */
+  const box = (col, x, z, w, l, y0, y1) => {
+    const a = x - w / 2, b2 = x + w / 2, c = z - l / 2, d = z + l / 2;
+    quad(col, [a, y1, c], [b2, y1, c], [b2, y1, d], [a, y1, d], [0, 1, 0]); quad(col, [a, y0, c], [b2, y0, c], [b2, y0, d], [a, y0, d], [0, -1, 0]);
+    quad(col, [a, y0, d], [b2, y0, d], [b2, y1, d], [a, y1, d], [0, 0, 1]); quad(col, [a, y0, c], [b2, y0, c], [b2, y1, c], [a, y1, c], [0, 0, -1]);
+    quad(col, [b2, y0, c], [b2, y0, d], [b2, y1, d], [b2, y1, c], [1, 0, 0]); quad(col, [a, y0, c], [a, y0, d], [a, y1, d], [a, y1, c], [-1, 0, 0]);
+  };
+  const plate = (col, pts, y0, y1) => {
+    [y0, y1].forEach((y, i) => { g++; pts.forEach((p, k) => { const q = pts[(k + 1) % pts.length]; tris.push([[0, y, 0], [p[0], y, p[1]], [q[0], y, q[1]], [0, i ? 1 : -1, 0], col, g]); }); });
+    pts.forEach((p, k) => { const q = pts[(k + 1) % pts.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); quad(col, [p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]], [(q[1] - p[1]) / l, 0, (p[0] - q[0]) / l]); });
+  };
+  const disc = (col, x, z, r, y) => { g++; for (let k = 0; k < 14; k++) { const p = (a) => [x + r * Math.cos(a), y, z + r * Math.sin(a)]; tris.push([[x, y, z], p(k * Math.PI / 7), p((k + 1) * Math.PI / 7), [0, 1, 0], col, g]); } };
+  if (b === 'rpi') {
+    const at = (u, v) => turned(u, v, 85, 56), put = (col, u, v, du, dv, h) => { const p = at(u, v); box(col, p[0], p[1], dv, du, 0, h); };
+    plate([84, 112, 136], [[-25, -42.5], [25, -42.5], [28, -39.5], [28, 39.5], [25, 42.5], [-25, 42.5], [-28, 39.5], [-28, -39.5]], -1.4, 0);
+    [[3.5, 3.5], [3.5, 52.5], [61.5, 3.5], [61.5, 52.5]].forEach((h) => { const p = at(h[0], h[1]); disc(GOLD, p[0], p[1], 2.9, 0.05); disc([250, 250, 250], p[0], p[1], 1.4, 0.1); });
+    put(CHIP, 26, 31, 14, 14, 1.4); put(CHIP, 57, 31, 9, 9, 1.2);
+    put(STEEL, 78, 47, 17.5, 13.5, 15.6); put(STEEL, 78, 29, 17.5, 13.5, 15.6); put(STEEL, 76.5, 10.25, 21, 16, 13.4);
+    [[47], [29]].forEach((v) => { const p = at(86.8, v[0]); [4.4, 11.2].forEach((y) => box(CHIP, p[0], p[1], 11.4, 0.2, y - 2.2, y + 2.2)); });
+    { const p = at(87.1, 10.25); box(CHIP, p[0], p[1], 11.8, 0.2, 2, 10.5); }
+    put(STEEL, 32, 4.7, 15, 11.5, 6.2); put(STEEL, 10.6, 1.8, 8, 5.6, 2.8); put(CHIP, 53.5, 6, 7, 13.5, 6); put([236, 228, 212], 3.7, 28, 3, 22, 5.2); put([236, 228, 212], 45, 11.5, 3, 22, 5.2);
+    const p = at(32.5, 52.5); box(CHIP, p[0], p[1], 5.08, 50.8, 0, 2.5);
+  } else if (b === 'uno') {
+    const at = (u, v) => turned(u, v, 2700 * MIL, 2100 * MIL), put = (col, u, v, du, dv, h, y) => { const p = at(u, v); box(col, p[0], p[1], dv, du, y || 0, h); };
+    plate([70, 116, 146], [[0, 0], [2540, 0], [2600, 60], [2600, 510], [2700, 610], [2700, 1900], [2600, 2000], [2600, 2040], [2540, 2100], [0, 2100]].map((p) => at(p[0] * MIL, p[1] * MIL)).reverse(), -1.4, 0);
+    put(STEEL, 1.7, 38.1, 16, 12, 10.8); { const p = at(-6.4, 38.1); box(CHIP, p[0], p[1], 8, 0.2, 1.6, 9.2); }
+    put(CHIP, 5, 7.6, 13.4, 9, 10.8); put(CHIP, 47, 17, 35.5, 7.2, 5.2, 1.2);
+    for (let k = 0; k < 14; k++) [-1, 1].forEach((e) => put(STEEL, 47 + (k - 6.5) * 2.54, 17 + e * 4, 0.9, 0.5, 3, 0));
+    put(CHIP, 21, 37, 6, 6, 1.2); put(STEEL, 27, 24, 11, 4.4, 3.4); put(STEEL, 6, 49, 6, 6, 3.4); { const p = at(6, 49); disc([181, 69, 27], p[0], p[1], 1.7, 3.5); }
+    [['left', 0, 7], ['left', 9, 14], ['right', 0, 9], ['right', 11, 18]].forEach((h) => { const p = pinPos(b, h[0], h[1]), q = pinPos(b, h[0], h[2]); box(CHIP, p[0], (p[1] + q[1]) / 2, 2.5, q[1] - p[1] + 2.54, 0, 8.5); });
+  } else {
+    box([78, 88, 100], 0, 3.1, 27.9, 48.2, -1.5, 0); // アンテナは基板の上端からはみ出す
+    box([58, 68, 80], 0, -15.3, 18, 25.5, 0, 0.9); box(STEEL, 0, -11.9, 15.8, 17.6, 0.9, 3.2);
+    [[-6, -27, 1, 5], [-3, -27, 1, 5], [0, -27, 1, 5], [3, -27, 1, 5], [6, -27, 1, 5]].forEach((m) => box(GOLD, m[0], -25, 0.7, 3.6, 0.9, 1)); box(GOLD, 0, -26.8, 12.7, 0.7, 0.9, 1);
+    box(CHIP, 0, 9.5, 5, 5, 0, 1.1); box(CHIP, -6.4, 9, 3.6, 6.5, 0, 1.6);
+    box(STEEL, 0, 25.4, 7.8, 5.8, 0, 2.8); box(CHIP, 0, 28.35, 6, 0.2, 0.7, 2.2);
+    [-7.6, 7.6].forEach((x) => { box(STEEL, x, 23.4, 4, 4, 0, 1.7); disc(CHIP, x, 23.4, 1.1, 1.75); });
+    [-12.7, 12.7].forEach((x) => box(CHIP, x, 3.1, 2.5, 48.2, -4, -1.5));
+  }
+  ['left', 'right'].forEach((side) => BOARDS[b][side].forEach((p, i) => {
+    if (p === 'gap') return;
+    const q = pinPos(b, side, i), id = side + i, on = lit === null || lit.has(id), col = lit === null ? (p[3] === 'v' || p[3] === 'g' ? PIN_COL[p[3]] : GOLD) : on ? PIN_COL[p[3]] : PALE;
+    const w = on && lit !== null ? 1.6 : 1.3, y = b === 'uno' ? 8.5 : 0, h = (b === 'rpi' ? 8.5 : b === 'uno' ? 9.1 : 1.6) + (on && lit !== null ? 1.4 : 0) + (sel === id ? 2.5 : 0);
+    tops[id] = h + 0.3; box(col, q[0], q[1], w, w, y, h);
+    if (on && lit !== null) box([255, 190, 110], q[0], q[1], 2.5, 2.5, y, (b === 'rpi' ? 2.5 : y) + 0.7); // 黒いGNDも埋もれないよう、根元に明るい縁を付ける
+    if (b === 'esp32') box(on ? col : PALE, q[0], q[1], 0.7, 0.7, -9, -4);
+  }));
+  return tris;
+}
+/* 向きを見分ける目印 [文字, 位置, 'all'なら全体を見るときだけ] */
+const LANDMARK = {
+  rpi: [['1番→', [16.5, 9, -34.1], 'all'], ['USB', [10, 15.6, 35.5]], ['LAN', [-17.75, 13.4, 34]], ['HDMI', [-23.3, 6.2, -10.5]], ['電源', [-23, 2.8, -31.9]]],
+  uno: [['USB', [11.4, 10.8, -32.6]], ['DC電源', [-19, 10.8, -29.3]]],
+  esp32: [['アンテナ', [0, 1, -24.6]], ['ESP32', [0, 3.2, -11.9]], ['USB', [0, 2.8, 25.4]]]
+};
+const CAMS = { slant: ['ななめ', Math.PI / 2 + 0.1, 0.9], top: ['真上', Math.PI / 2, 1.5] };
+/* 基板ごとの、図の中心と、収める幅と高さ(mm)、名札のために左右へ空ける幅(px) */
+const FRAME = { rpi: [[0, 3, 1.5], 64, 87, 8, 86], uno: [[0, 3, -2.5], 58, 73, 58, 58], esp32: [[0, 0, 0.5], 32, 56, 68, 68] };
 
-  let pads = '';
-  for (let c = 0; c < 20; c++) {
-    for (let r = 0; r < 2; r++) {
-      const p = PI_PINS[c * 2 + r];
-      const x = headerX + c * (PAD + COLGAP);
-      const y = headerY + r * (PAD + ROWGAP);
-      const style = pinCellStyle(p);
-      const rx = p.n === 1 ? 2 : 5;
-      pads += `<g>
-        <rect x="${x}" y="${y}" width="${PAD}" height="${PAD}" rx="${rx}" fill="${style.fill}" stroke="${style.stroke}" stroke-width="1"><title>${p.n}. ${esc(p.label)}</title></rect>
-        <text x="${x + PAD / 2}" y="${y + PAD / 2 + 4}" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="${style.textColor}">${p.n}</text>
-      </g>`;
+/* 押した所のピン。見えているピンだけから選び、重なって見分けられないときはnull、近くにないときは'' */
+function pickAt(spots, x, y) {
+  const near = spots.filter((q) => !q.hid).map((q) => ({ id: q.id, x: q.x, y: q.y, d: Math.hypot(q.x - x, q.y - y) })).sort((m, n) => m.d - n.d), first = near[0];
+  if (!first || first.d >= 16) return '';
+  return spots.some((q) => q.id !== first.id && Math.hypot(q.x - first.x, q.y - first.y) < 5) ? null : first.id;
+}
+
+function createBoardView(onPick) {
+  const root = document.createElement('div'); root.className = 'b3';
+  root.innerHTML = '<div class="b3-stage"><canvas tabindex="0" role="img"></canvas><svg aria-hidden="true"></svg><div class="b3-tags"></div><span class="b3-hint">なぞると回ります</span></div><div class="fig-pick b3-cams">' + Object.keys(CAMS).map((k) => '<button type="button" class="fig-btn" data-cam="' + k + '">' + CAMS[k][0] + '</button>').join('') + '</div>';
+  const stage = root.firstChild, cv = stage.querySelector('canvas'), over = stage.querySelector('svg'), tagBox = stage.querySelector('.b3-tags'), hint = stage.querySelector('.b3-hint'), ctx = cv.getContext('2d');
+  let a = CAMS.slant[1], p = CAMS.slant[2], S = null, mesh = [], tags = [], raf = 0, timer = 0, fast = false, spots = [], drag = null;
+  const dot3 = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+
+  function draw() {
+    raf = 0;
+    const cw = stage.clientWidth, ch = stage.clientHeight, sc = fast ? 1 : 2;
+    if (!cw || !ch || !ctx || !S) return;
+    const F = FRAME[S.board], W = cw * sc | 0, H = ch * sc | 0, k = Math.min((cw - F[3] - F[4]) / F[1], (ch - 24) / F[2]) * sc, ox = W / 2 + (F[3] - F[4]) / 2 * sc;
+    const ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p), r = [sa, 0, -ca], u = [-sp * ca, cp, -sp * sa], d = [cp * ca, sp, cp * sa], L = [-0.35, 0.62, 0.7];
+    const proj = (q) => { const v = [q[0] - F[0][0], q[1] - F[0][1], q[2] - F[0][2]]; return [ox + k * dot3(r, v), H / 2 - k * dot3(u, v), dot3(d, v)]; };
+    const img = ctx.createImageData(W, H), px = img.data, zb = new Float32Array(W * H).fill(-1e9), gb = new Uint16Array(W * H);
+    for (const t of mesh) {
+      const A = proj(t[0]), B = proj(t[1]), C = proj(t[2]), n = t[3], area = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]);
+      const nz = dot3(d, n);
+      if (nz <= 0 || Math.abs(area) < 1e-6) continue; // 閉じた形だけなので、裏を向いた面は描かない
+      const s = 0.62 + 0.48 * Math.max(0, dot3(r, n) * L[0] + dot3(u, n) * L[1] + nz * L[2]), c = t[4];
+      const x0 = Math.max(0, Math.floor(Math.min(A[0], B[0], C[0]))), x1 = Math.min(W - 1, Math.ceil(Math.max(A[0], B[0], C[0]))), y0 = Math.max(0, Math.floor(Math.min(A[1], B[1], C[1]))), y1 = Math.min(H - 1, Math.ceil(Math.max(A[1], B[1], C[1])));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const fx = x + 0.5 - A[0], fy = y + 0.5 - A[1], w1 = (fx * (C[1] - A[1]) - fy * (C[0] - A[0])) / area, w2 = ((B[0] - A[0]) * fy - (B[1] - A[1]) * fx) / area;
+        if (w1 < 0 || w2 < 0 || w1 + w2 > 1) continue;
+        const z = A[2] + w1 * (B[2] - A[2]) + w2 * (C[2] - A[2]), o = y * W + x;
+        if (z <= zb[o]) continue;
+        zb[o] = z; gb[o] = t[5]; px[o * 4] = c[0] * s; px[o * 4 + 1] = c[1] * s; px[o * 4 + 2] = c[2] * s; px[o * 4 + 3] = 255;
+      }
     }
+    /* 面の境目に線を引いて、形を読みやすくする */
+    for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) { const q = y * W + x; if (gb[q] !== gb[q + 1] || gb[q] !== gb[q + W]) { px[q * 4] = 27; px[q * 4 + 1] = 37; px[q * 4 + 2] = 48; px[q * 4 + 3] = 200; } }
+    cv.width = W; cv.height = H; ctx.putImageData(img, 0, 0);
+    const flat = (q) => { const e = proj(q); return [e[0] / sc, e[1] / sc, e[2]]; };
+    const covered = (q, gap) => { const e = proj(q), x = Math.round(e[0]), y = Math.round(e[1]); return x >= 0 && y >= 0 && x < W && y < H && zb[y * W + x] > e[2] + gap; };
+    label(cw, ch, flat, covered);
   }
 
-  const pin1CenterX = headerX + PAD / 2;
-  const pin1MarkerY = shroudY - SHROUD_MARGIN - 7;
-
-  return `<svg class="board-svg" viewBox="0 0 ${boardW} ${boardH}" role="img" aria-label="Raspberry Pi 40ピンGPIOヘッダーの物理配置図(物理ピン番号順、上段=奇数、下段=偶数)">
-    <rect x="0" y="0" width="${boardW}" height="${boardH}" rx="14" fill="var(--card)" stroke="var(--rule-soft)" stroke-width="1.5"/>
-    <text x="${BOARD_MARGIN}" y="14" font-family="var(--mono)" font-size="11" fill="var(--muted)">左端が1番ピン(物理配置。上段=奇数、下段=偶数)</text>
-    <rect x="${shroudX}" y="${shroudY}" width="${shroudW}" height="${shroudH}" rx="7" fill="var(--rule)"/>
-    <circle cx="${pin1CenterX}" cy="${pin1MarkerY}" r="3.5" fill="var(--terracotta)"/>
-    ${pads}
-  </svg>`;
-}
-
-function tickRow(list, y, startX, tickW, gap) {
-  return list.map((p, i) => {
-    const x = startX + i * (tickW + gap);
-    const style = pinCellStyle(p);
-    return `<rect x="${x}" y="${y}" width="${tickW}" height="14" rx="3" fill="${style.fill}" stroke="${style.stroke}" stroke-width="1"><title>${esc(p.label)}</title></rect>`;
-  }).join('');
-}
-function svgUno() {
-  const rowY = { digital: 55, analog: 88, power: 118 };
-  const startX = 95, tickW = 12, gap = 2;
-  const digital = tickRow(UNO_DIGITAL, rowY.digital, startX, tickW, gap);
-  const analog = tickRow(UNO_ANALOG, rowY.analog, startX, tickW, gap);
-  const power = tickRow(UNO_POWER, rowY.power, startX, tickW, gap);
-  return `<svg class="board-svg" viewBox="0 0 320 190" role="img" aria-label="Arduino Unoの模式図(機能分類の色分け。物理配置は正確な位置を示すものではない)">
-    <text x="20" y="14" font-family="var(--mono)" font-size="8" fill="var(--muted)">模式図(物理配置ではなく機能分類の色分け)</text>
-    <rect x="20" y="24" width="280" height="140" rx="14" fill="var(--card)" stroke="var(--rule-soft)" stroke-width="1.5"/>
-    <rect x="8" y="50" width="18" height="34" rx="3" fill="var(--muted)" opacity="0.35"/>
-    <text x="17" y="98" text-anchor="middle" font-family="var(--mono)" font-size="7" fill="var(--muted)">USB</text>
-    <circle cx="17" cy="132" r="11" fill="var(--muted)" opacity="0.35"/>
-    <text x="17" y="150" text-anchor="middle" font-family="var(--mono)" font-size="7" fill="var(--muted)">DC</text>
-    <text x="30" y="${rowY.digital + 10}" font-family="var(--mono)" font-size="8.5" fill="var(--ink-soft)">D0-13</text>
-    ${digital}
-    <text x="30" y="${rowY.analog + 10}" font-family="var(--mono)" font-size="8.5" fill="var(--ink-soft)">A0-5</text>
-    ${analog}
-    <text x="30" y="${rowY.power + 10}" font-family="var(--mono)" font-size="8.5" fill="var(--ink-soft)">電源</text>
-    ${power}
-  </svg>`;
-}
-
-function svgEsp32() {
-  const toneColor = { warn: 'var(--warn)', ng: 'var(--ng)', ok: 'var(--ok)' };
-  let legend = '';
-  const legendW = 60, legendGap = 8, legendX0 = 20, legendY = 150;
-  const seenTags = new Set();
-  const uniqueCats = ESP32_CATS.filter(c => {
-    if (seenTags.has(c.tag)) return false;
-    seenTags.add(c.tag);
-    return true;
-  });
-  uniqueCats.forEach((c, i) => {
-    const x = legendX0 + i * (legendW + legendGap);
-    legend += `<rect x="${x}" y="${legendY}" width="14" height="14" rx="3" fill="${toneColor[c.tone]}"/><text x="${x + 20}" y="${legendY + 11}" font-family="var(--mono)" font-size="9" fill="var(--ink-soft)">${esc(c.tag)}</text>`;
-  });
-  let leftDots = '', rightDots = '';
-  for (let i = 0; i < 9; i++) {
-    const y = 25 + i * 10;
-    leftDots += `<circle cx="60" cy="${y}" r="3" fill="var(--paper)" stroke="var(--rule-soft)"/>`;
-    rightDots += `<circle cx="240" cy="${y}" r="3" fill="var(--paper)" stroke="var(--rule-soft)"/>`;
+  function label(cw, ch, flat, covered) {
+    const B = BOARDS[S.board]; spots = [];
+    ['left', 'right'].forEach((side) => B[side].forEach((q, i) => { if (q !== 'gap') { const at = pinPos(S.board, side, i), tip = [at[0], S.tops[side + i], at[1]], e = flat(tip); spots.push({ id: side + i, side, x: e[0], y: e[1], hid: covered(tip, 0.8) }); } }));
+    const mean = (side) => { const s = spots.filter((q) => q.side === side); return s.reduce((n, q) => n + q.x, 0) / s.length; }, leftFirst = mean('left') <= mean('right');
+    let svg = LANDMARK[S.board].filter((m) => (!m[2] || !tags.length) && !covered(m[1], 0.6)).map((m) => { const e = flat(m[1]); return '<text x="' + e[0].toFixed(1) + '" y="' + e[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + m[0] + '</text>'; }).join('');
+    ['left', 'right'].forEach((side) => {
+      const toLeft = (side === 'left') === leftFirst, all = spots.filter((q) => q.side === side), edge = toLeft ? Math.min(...all.map((q) => q.x)) - 15 : Math.max(...all.map((q) => q.x)) + 15;
+      const list = tags.filter((t) => t.side === side).map((t) => { const q = spots.find((s) => s.id === t.id); return { t, q, y: q.y, h: t.el.offsetHeight, w: t.el.offsetWidth }; }).sort((m, n) => m.y - n.y);
+      /* 上から順に重ならないよう並べ、下へはみ出した分は押し戻す */
+      list.forEach((m, i) => { m.y = Math.max(m.y, m.h / 2 + 4, i ? list[i - 1].y + m.h + 2 : 0); });
+      for (let i = list.length - 1; i >= 0; i--) list[i].y = Math.min(list[i].y, i === list.length - 1 ? ch - list[i].h / 2 - 4 : list[i + 1].y - list[i].h - 2);
+      list.forEach((m) => {
+        const x = toLeft ? Math.max(4, edge - m.w) : Math.min(cw - m.w - 4, edge), c = m.t.col;
+        m.t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (m.y - m.h / 2).toFixed(1) + 'px)';
+        /* 手前の物に隠れたピンは、別のピンを指して見えるので線を引かず、名札を点線にする */
+        m.t.el.classList.toggle('hid', m.q.hid);
+        if (!m.q.hid) svg += '<path d="M' + m.q.x.toFixed(1) + ' ' + m.q.y.toFixed(1) + ' L' + (toLeft ? x + m.w : x).toFixed(1) + ' ' + m.y.toFixed(1) + '" stroke="' + c + '"/>';
+      });
+    });
+    over.innerHTML = svg;
+    const cam = Object.keys(CAMS).find((n) => Math.abs(Math.sin((a - CAMS[n][1]) / 2)) < 0.01 && Math.abs(p - CAMS[n][2]) < 0.02);
+    root.querySelectorAll('[data-cam]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cam === cam)));
   }
-  return `<svg class="board-svg" viewBox="0 0 300 175" role="img" aria-label="classic ESP32 / ESP32-WROOM-32系の模式図と機能分類の色分け（開発ボードの物理ピン配置は異なる）">
-    <text x="20" y="12" font-family="var(--mono)" font-size="8" fill="var(--muted)">模式図(実物の物理配置は基板により異なる)</text>
-    <rect x="70" y="18" width="160" height="100" rx="10" fill="var(--card)" stroke="var(--rule-soft)" stroke-width="1.5"/>
-    ${leftDots}${rightDots}
-    <rect x="135" y="118" width="30" height="12" rx="3" fill="var(--muted)" opacity="0.35"/>
-    <text x="150" y="140" text-anchor="middle" font-family="var(--mono)" font-size="7" fill="var(--muted)">USB</text>
-    ${legend}
-  </svg>`;
+  const paint = (moving) => { clearTimeout(timer); fast = !!moving; if (!raf) raf = requestAnimationFrame(draw); if (moving) timer = setTimeout(() => paint(false), 140); };
+  const turn = (na, np) => { a = na; p = Math.max(0.2, Math.min(1.5, np)); hint.textContent = 'なぞると回ります'; paint(true); };
+
+  cv.addEventListener('pointerdown', (e) => { if (drag || !e.isPrimary || e.button) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, a, p, far: false }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 6) drag.far = true;
+    if (drag.far) turn(drag.a + dx * 0.011, e.pointerType === 'mouse' ? drag.p + dy * 0.009 : p);
+  });
+  cv.addEventListener('pointerup', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const tap = !drag.far; drag = null;
+    if (!tap) return;
+    const b = cv.getBoundingClientRect(), id = pickAt(spots, e.clientX - b.left, e.clientY - b.top);
+    if (id) onPick(id); else if (id === null) hint.textContent = 'ピンが重なっています。「真上」にすると選べます';
+  });
+  ['pointercancel', 'lostpointercapture'].forEach((n) => cv.addEventListener(n, () => { drag = null; }));
+  cv.addEventListener('keydown', (e) => { const m = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] }[e.key]; if (m) { e.preventDefault(); turn(a + m[0], p + m[1]); } });
+  root.querySelector('.b3-cams').addEventListener('click', (e) => { const b = e.target.closest('[data-cam]'); if (b) { a = CAMS[b.dataset.cam][1]; p = CAMS[b.dataset.cam][2]; hint.textContent = 'なぞると回ります'; paint(false); } });
+  if (window.ResizeObserver) new ResizeObserver(() => paint(false)).observe(stage);
+
+  return {
+    root,
+    show(board, use, pick) {
+      S = { board, tops: {} };
+      const B = BOARDS[board], lit = use || pick ? new Set() : null; tags = []; tagBox.innerHTML = '';
+      ['left', 'right'].forEach((side) => B[side].forEach((q, i) => {
+        const id = side + i;
+        if (q === 'gap' || !((use && q[4].split(' ').includes(use)) || pick === id)) return;
+        lit.add(id);
+        const el = document.createElement('button'), col = 'rgb(' + PIN_COL[q[3]] + ')', name = q[1] || 'NC';
+        el.type = 'button'; el.dataset.tag = id; el.style.setProperty('--pc', col); el.setAttribute('aria-pressed', String(pick === id));
+        el.innerHTML = (board === 'rpi' ? '<b>' + q[0] + '番</b>' : q[0] && String(q[0]).replace('~', '') !== name.replace(/^(GPIO|D)(?=\d)/, '') ? '<b>' + esc(q[0]) + '</b>' : '') + esc(name);
+        tagBox.appendChild(el); tags.push({ id, side, el, col });
+      }));
+      mesh = boardMesh(board, lit, pick, S.tops);
+      cv.setAttribute('aria-label', B.name + 'の立体図。' + (tags.length ? '光っているピンは ' + tags.map((t) => t.el.textContent).join('、') + (pick ? '。選んだピンは ' + tags.find((t) => t.id === pick).el.textContent : '') : use ? 'この用途に使えるピンはありません' : '電源は赤、GNDは黒、ほかは金色') + '。矢印キーで回せます');
+      paint(false);
+    }
+  };
 }
 
-/* ---------- 状態 ---------- */
-let board = 'rpi';
+/* ---------- 状態と描画 ---------- */
+let board = BOARDS[location.hash.slice(1)] ? location.hash.slice(1) : 'rpi';
+let use = '', pick = null;
 const appEl = document.getElementById('app');
-
-document.getElementById('tab-rpi').addEventListener('click', () => setBoard('rpi'));
-document.getElementById('tab-uno').addEventListener('click', () => setBoard('uno'));
-document.getElementById('tab-esp32').addEventListener('click', () => setBoard('esp32'));
+const pinOf = (id) => BOARDS[board][id.replace(/\d+$/, '')][+id.match(/\d+$/)[0]];
+/* 選んだ用途と関係ないピンを押したら、用途の選択は外す。光るピンと答えを食い違わせない */
+const togglePick = (id) => { pick = pick === id ? null : id; if (pick && use && !pinOf(pick)[4].split(' ').includes(use)) use = ''; render(); };
+const view3d = createBoardView(togglePick); // 向きを保つため、描き直しても同じ要素を使い回す
+const tabs = Array.from(document.querySelectorAll('[data-board]'));
 
 function setBoard(b) {
-  board = b;
-  document.getElementById('tab-rpi').classList.toggle('active', b === 'rpi');
-  document.getElementById('tab-uno').classList.toggle('active', b === 'uno');
-  document.getElementById('tab-esp32').classList.toggle('active', b === 'esp32');
+  board = b; pick = null;
+  if (use && !BOARDS[b].uses[use]) use = '';
+  if (history.replaceState) history.replaceState(null, '', '#' + b);
   render();
   if (window.yzrsTrackResult) window.yzrsTrackResult('pinout_board', 'electronics');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ---------- レンダリング ---------- */
+/* 1本だけ押したときの説明。図にある名前と種類から組み立てる */
+function pinText(p) {
+  const B = BOARDS[board], uses = p[4].split(' '), out = [];
+  if (p[3] === 'v') out.push(p[1] === 'VIN' ? '外部電源の入力。7〜12Vが目安。' : p[1] + 'の電源。部品の説明書に書かれた電圧と合うか確かめる。');
+  if (p[3] === 'g') out.push('マイナス側。どのGNDも中でつながっている。');
+  if (p[3] === 'x') out.push('ここには何もつながない。');
+  if (uses.includes('gpio')) out.push('普通の入出力に使える。信号は' + B.volt + '。');
+  USES.forEach((u) => { if (['i2c', 'pwm', 'adc', 'spi', 'uart'].includes(u[0]) && uses.includes(u[0])) out.push(u[2] + '(' + u[1] + ')に使える。'); });
+  if (uses.includes('input')) out.push('入力だけ。LEDなどの出力には使えない。');
+  if (uses.includes('care') && p[3] === 'w') out.push('起動のしかたに影響するので、最初は避ける。');
+  if (/USB兼用/.test(p[2])) out.push('USBと共用。書き込み中は部品を外す。');
+  return out.join('') || '特別な役割のピン。最初は、つながなくてよい。';
+}
+
+function columnHtml(side) {
+  return '<ul class="pb-col pb-' + side.charAt(0) + '">' + BOARDS[board][side].map((p, i) => {
+    if (p === 'gap') return '<li class="pb-gap' + (side === 'right' ? ' s' : '') + '" aria-hidden="true"></li>';
+    const on = use && p[4].split(' ').includes(use), id = side + i, name = p[1] || 'NC';
+    return '<li><button type="button" class="pin k-' + p[3] + (on ? ' on' : '') + '" data-pin="' + id + '" aria-pressed="' + (pick === id) + '" aria-label="' + esc([p[0], name, p[2], on ? '使うピン' : ''].filter(Boolean).join(' ')) + '"><span>' + esc(name) + (p[2] ? '<small>' + esc(p[2]) + '</small>' : '') + '</span><i>' + esc(p[0]) + '</i></button></li>';
+  }).join('') + '</ul>';
+}
+
 function render() {
-  let html = legendHtml(board);
-  if (board === 'rpi') html += renderRpi();
-  else if (board === 'uno') html += renderUno();
-  else html += renderEsp32();
-
-  html += noticeHtml(NOTICES[board]);
-  html += gearHtml();
-
-  appEl.innerHTML = html;
+  const B = BOARDS[board], a = use ? B.uses[use] : B.first, p = pick ? pinOf(pick) : null;
+  const active = document.activeElement, keep = active && appEl.contains(active) ? (active.dataset.pin ? '[data-pin="' + active.dataset.pin + '"]' : active.dataset.use !== undefined ? '[data-use="' + active.dataset.use + '"]' : active.dataset.tag ? '[data-tag="' + active.dataset.tag + '"]' : active.tagName === 'CANVAS' ? '.b3 canvas' : '') : '';
+  tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.board === board)));
+  const N = NOTICES[board], mid = B.midText ? '<div class="pb-mid" aria-hidden="true">' + B.midText.map((t) => t === 'USB' ? '<i>USB</i>' : '<span>' + t + '</span>').join('') + '</div>' : '<div></div>';
+  appEl.innerHTML =
+    '<div class="fig-label">何をつなぐ？</div><div class="fig-pick three">' + USES.filter((u) => !u[0] || B.uses[u[0]]).map((u) => '<button type="button" class="fig-btn" data-use="' + u[0] + '" aria-pressed="' + (use === u[0]) + '">' + u[1] + '<small>' + u[2] + '</small></button>').join('') + '</div>'
+    + '<div><div class="fig-out pin-out" id="pin-out">' + (p ? '<b class="big">' + esc((p[1] || 'NC') + (p[0] && String(p[0]) !== p[1] ? ' (' + (board === 'rpi' ? p[0] + '番' : '印は ' + p[0]) + ')' : '')) + '</b><p>' + pinText(p) + '</p>' : '<b class="big">' + a[0] + '</b><p>' + a[1] + '</p>') + '</div>'
+    + '<div id="b3-slot"></div><p class="fig-note">立体図か一覧のピンを押すと、その1本の説明が上に出ます。</p>'
+    + '<h2 class="fig-label">ピンの一覧<span style="font-weight:400;color:var(--muted)">(四角の中は' + (board === 'rpi' ? '位置の番号' : '基板の印字') + ')</span></h2><div class="fig-stage"><p class="pb-top">' + B.top + '</p><div class="pb' + (use ? ' has-pick' : '') + '" style="--mid:' + B.mid + '">' + columnHtml('left') + mid + columnHtml('right') + '</div>'
+    + '<div class="pb-key"><span style="--pc:#b5451b">電源</span><span style="--pc:#3a4652">GND</span><span style="--pc:#8b98a5;--bg:#fff">入出力</span>' + (board === 'rpi' ? '' : '<span style="--pc:#a83f22;--bg:#fff">条件つき(点線)</span>') + '<span style="--pc:#8b98a5;--bg:#dfe3e8">使わない</span></div></div></div>'
+    + '<section class="fig-card"><h2>' + esc(N.title) + '</h2><ul>' + N.items.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></section>'
+    + (board === 'esp32' ? '<details class="fig-fold"><summary><span>そのほかの機能の割り当て</span></summary><div><table class="pt"><tbody>' + ESP32_DEFAULTS.map((d) => '<tr><th>' + d[0] + '</th><td>' + d[1] + '</td></tr>').join('') + '</tbody></table></div></details>' : '')
+    + '<details class="fig-fold"><summary><span>配線でそろえる物</span></summary><div>' + gearHtml() + '</div></details>';
+  document.getElementById('b3-slot').replaceWith(view3d.root);
+  view3d.show(board, use, pick);
+  document.getElementById('live').textContent = document.getElementById('pin-out').innerText;
+  if (keep) { const el = appEl.querySelector(keep) || appEl.querySelector('.b3 canvas'); if (el) el.focus({ preventScroll: true }); }
 }
 
-function legendHtml(b) {
-  let items = [
-    { sw: 'power', label: '電源(3V3/5V/VIN)' },
-    { sw: 'gnd',   label: 'GND' },
-    { sw: 'gpio',  label: 'GPIO' },
-    { sw: 'i2c',   label: 'I2C' },
-    { sw: 'spi',   label: 'SPI' },
-    { sw: 'uart',  label: 'UART' },
-    { sw: 'pwm',   label: 'PWM' },
-    { sw: 'adc',   label: 'ADC・DAC' }
-  ];
-  const lis = items.map(it => `<span class="li"><span class="sw ${esc(it.sw)}"></span>${esc(it.label)}</span>`).join('');
-  return `<div class="section-label">— 凡例</div><div class="legend">${lis}</div>`;
-}
-
-function renderRpi() {
-  const cells = PI_PINS.map(p => {
-    const cls = p.type === 'power' ? ' power' : (p.type === 'gnd' ? ' gnd' : '');
-    const badges = badgeHtml(p.badges);
-    return `<div class="pincell${cls}"><span class="pnum">${p.n}</span><span class="plabel-text">${esc(p.label)}${badges}</span></div>`;
-  }).join('');
-  return `
-    <div class="section-label">— 基板図</div>
-    <div class="board-diagram">${svgRpi()}</div>
-    <div class="section-label">— Raspberry Pi 40ピン（物理配置。左=奇数、右=偶数）</div>
-    <div class="pi-grid">${cells}</div>`;
-}
-
-function pinlistHtml(list) {
-  return list.map(p => {
-    const type = p.type;
-    const cls = type === 'power' ? ' power' : (type === 'gnd' ? ' gnd' : '');
-    const badges = badgeHtml(p.badges);
-    return `<div class="pinrow${cls}"><span class="rn">${esc(p.n)}</span><span class="rl">${esc(p.label)}${badges}</span></div>`;
-  }).join('');
-}
-
-function renderUno() {
-  return `
-    <div class="section-label">— 基板図</div>
-    <div class="board-diagram">${svgUno()}</div>
-    <div class="section-label">— デジタルピン (D0〜D13)</div>
-    <div class="pinlist">${pinlistHtml(UNO_DIGITAL)}</div>
-    <div class="section-label">— アナログピン (A0〜A5、10bit ADC)</div>
-    <div class="pinlist">${pinlistHtml(UNO_ANALOG)}</div>
-    <div class="section-label">— 電源、その他</div>
-    <div class="pinlist">${pinlistHtml(UNO_POWER)}</div>`;
-}
-
-function renderEsp32() {
-  const cats = ESP32_CATS.map(c => {
-    const chips = c.pins.length
-      ? `<div class="pinchips">${c.pins.map(p => `<span class="pinchip">${esc(p)}</span>`).join('')}</div>`
-      : '';
-    return `
-      <div class="cat-card tone-${esc(c.tone)}">
-        <div class="cat-title"><span class="tag">${esc(c.tag)}</span>${esc(c.title)}</div>
-        <p class="cat-desc">${esc(c.desc)}</p>
-        ${chips}
-      </div>`;
-  }).join('');
-
-  const defs = ESP32_DEFAULTS.map(d =>
-    `<div class="defrow"><span class="dl">${esc(d.label)}</span>${badgeHtml([d.badge])}<span class="dv">${esc(d.value)}</span></div>`
-  ).join('');
-
-  return `
-    <div class="section-label">— 基板図</div>
-    <div class="board-diagram">${svgEsp32()}</div>
-    <div class="section-label">— classic ESP32 / ESP32-WROOM-32系（機能ベース。開発ボードの物理並びは断定しません）</div>
-    ${cats}
-    <div class="section-label">— 代表的なI2C / SPI / UART / ADC / DAC（実装・フレームワークで変更可）</div>
-    <div class="deflist">${defs}</div>`;
-}
-
-function noticeHtml(n) {
-  const items = n.items.map(t => `<li>${esc(t)}</li>`).join('');
-  return `
-    <div class="card notice">
-      <div class="kicker">使用上の注意</div>
-      <p class="qtext">${esc(n.title)}</p>
-      <ul class="cautions">${items}</ul>
-    </div>`;
-}
+tabs.forEach((t) => t.addEventListener('click', () => setBoard(t.dataset.board)));
+appEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.use !== undefined) { use = b.dataset.use; pick = null; render(); if (use && window.yzrsTrackResult) window.yzrsTrackResult('pinout_use', 'electronics'); }
+  else if (b.dataset.pin || b.dataset.tag) togglePick(b.dataset.pin || b.dataset.tag);
+});
 
 function gearHtml() {
   const products = GEAR_PRODUCTS.map(p => `
@@ -799,7 +690,6 @@ function gearHtml() {
       <a class="p-buy" href="${esc(amazonUrl(p.kw))}" data-item-key="${esc(p.key)}" data-track-label="${esc(p.name)}" target="_blank" rel="noopener sponsored nofollow"><span class="ad-lab" data-ad-label>広告</span>Amazonで探す</a>
     </div>`).join('');
   return `
-    <div class="plabel">配線でそろえる物</div>
     <div class="products">${products}</div>`;
 }
 
