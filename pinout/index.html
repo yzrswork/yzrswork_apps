@@ -234,10 +234,11 @@
     <div class="fig-pick three" role="group" aria-label="基板を選ぶ">
       <button type="button" class="fig-btn" data-board="rpi">Raspberry Pi<small>3 Model B</small></button>
       <button type="button" class="fig-btn" data-board="uno">Arduino Uno<small>R3、互換品</small></button>
-      <button type="button" class="fig-btn" data-board="esp32">ESP32<small>DevKitC V4</small></button>
+      <button type="button" class="fig-btn" data-board="esp32">ESP32<small>WROOM-32</small></button>
     </div>
 
-    <div id="app" class="yapps-nav-result"></div>
+    <p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  <div id="app" class="yapps-nav-result"></div>
 
     <details class="fig-fold"><summary><span>このページが対象にする基板</span></summary><div>
       <p>このページは、Raspberry Pi 3 Model Bの40ピンGPIO、Arduino Uno R3互換、classic ESP32を搭載したESP32-WROOM-32系だけを対象にします。GPIOの電圧、物理ピン番号、BCM/GPIO番号、起動時の役割を混同しないための一次資料ベースの早見表です。</p>
@@ -342,8 +343,8 @@ const BOARDS = {
     }
   },
   esp32: {
-    name: 'ESP32-DevKitC V4', volt: '3.3V', mid: '64px', midText: ['ESP32', 'USB'], flip: true,
-    top: 'USB端子が下。ほかの基板は並びが違う',
+    name: 'ESP32-DevKitC V4(WROOM-32)', volt: '3.3V', mid: '64px', midText: ['ESP32', 'USB'], flip: true,
+    top: 'DevKitC V4(WROOM-32搭載)。USB端子が下',
     left: [
       ['3V3', '3.3V', '電源', 'v', 'power'], ['EN', 'EN', 'リセット', 'io', ''], ['VP', 'GPIO36', '入力だけ', 'w', 'adc input'], ['VN', 'GPIO39', '入力だけ', 'w', 'adc input'], ['34', 'GPIO34', '入力だけ', 'w', 'adc input'], ['35', 'GPIO35', '入力だけ', 'w', 'adc input'],
       ['32', 'GPIO32', 'ADC1', 'io', 'gpio pwm adc'], ['33', 'GPIO33', 'ADC1', 'io', 'gpio pwm adc'], ['25', 'GPIO25', 'DAC', 'io', 'gpio pwm'], ['26', 'GPIO26', 'DAC', 'io', 'gpio pwm'], ['27', 'GPIO27', '', 'io', 'gpio pwm'], ['14', 'GPIO14', '', 'io', 'gpio pwm'], ['12', 'GPIO12', '起動に影響', 'w', 'care'], G('GND'), ['13', 'GPIO13', '', 'io', 'gpio pwm'],
@@ -361,9 +362,9 @@ const BOARDS = {
       gpio: ['迷ったらGPIO4か、16〜19、21〜23', '光ったピンは普通の入出力に使える。LEDは抵抗を直列に入れる。'],
       i2c: ['SDAはGPIO21、SCLはGPIO22', 'よく使われる初期設定。プログラムで別のピンにも変えられる。'],
       pwm: ['光ったピンなら、どれでも使える', 'LEDの明るさやサーボの角度を変える出力。GPIO34、35、36、39は出力できない。'],
-      adc: ['GPIO32〜36と39(ADC1)', 'ADC2のピンはWi-Fiを使っている間は読めないので、ADC1を選ぶ。入力は3.3Vまで。'],
+      adc: ['GPIO32〜36と39(ADC1)', 'ADC2のピンはWi-Fiを使っている間は読めないので、ADC1を選ぶ。入れてよいのは3.3Vまで。正しく測れる範囲は設定(減衰)で決まり、3.3Vより狭い。'],
       spi: ['MOSI 23、MISO 19、SCK 18、CS 5', 'よく使われる初期設定(VSPI)。CSは別のピンにも変えられる。'],
-      uart: ['TXはGPIO17、RXはGPIO16', '追加の通信に使うUART2。GPIO1と3はUSBと共用なので避ける。'],
+      uart: ['TXはGPIO17、RXはGPIO16', '追加の通信に使うUART2。GPIO1と3はUSBと共用なので避ける。WROVER搭載の基板では16と17は使えない。'],
       care: ['GPIO6〜11は使わない', '中のメモリーにつながっている。GPIO0、2、5、12、15は起動のしかたを決めるので、最初は避ける。']
     }
   }
@@ -399,7 +400,7 @@ const NOTICES = {
       'ロジックレベルは3.3Vです。5Vトレラントではないため、5Vを直接入力しないでください。',
       'ADC2はWiFi使用中は使えません（WiFiと排他）。WiFiを使うスケッチではADC1側（GPIO32〜39）を優先してください。',
       'ストラッピングピン、入力専用ピン、フラッシュ直結ピンの3種類は起動や動作に直結します。配線前に必ず確認してください。',
-      'ピンの並びは開発ボードごとに違います。図はESP32-DevKitC V4の例なので、ほかの基板では印刷されたGPIO番号で合わせてください。ESP32-S3系には当てはまりません。'
+      'ピンの並びは開発ボードごとに違います。図はESP32-DevKitC V4の例なので、ほかの基板では印刷されたGPIO番号で合わせてください。WROVER搭載の基板では、GPIO16と17は内部で使われるため使えません。ESP32-S3系には当てはまりません。'
     ]
   }
 };
@@ -455,13 +456,14 @@ function render() {
   const N = NOTICES[board], mid = B.midText ? '<div class="pb-mid" aria-hidden="true">' + B.midText.map((t) => t === 'USB' ? '<i>USB</i>' : '<span>' + t + '</span>').join('') + '</div>' : '<div></div>';
   appEl.innerHTML =
     '<div class="fig-label">何をつなぐ？</div><div class="fig-pick three">' + USES.filter((u) => !u[0] || B.uses[u[0]]).map((u) => '<button type="button" class="fig-btn" data-use="' + u[0] + '" aria-pressed="' + (use === u[0]) + '">' + u[1] + '<small>' + u[2] + '</small></button>').join('') + '</div>'
-    + '<div><div class="fig-out pin-out" aria-live="polite">' + (p ? '<b class="big">' + esc((p[1] || 'NC') + (p[0] && String(p[0]) !== p[1] ? ' (' + (board === 'rpi' ? p[0] + '番' : '印は ' + p[0]) + ')' : '')) + '</b><p>' + pinText(p) + '</p>' : '<b class="big">' + a[0] + '</b><p>' + a[1] + '</p>') + '</div>'
+    + '<div><div class="fig-out pin-out" id="pin-out">' + (p ? '<b class="big">' + esc((p[1] || 'NC') + (p[0] && String(p[0]) !== p[1] ? ' (' + (board === 'rpi' ? p[0] + '番' : '印は ' + p[0]) + ')' : '')) + '</b><p>' + pinText(p) + '</p>' : '<b class="big">' + a[0] + '</b><p>' + a[1] + '</p>') + '</div>'
     + '<div class="fig-stage"><p class="pb-top">' + B.top + '</p><div class="pb' + (use ? ' has-pick' : '') + '" style="--mid:' + B.mid + '">' + columnHtml('left') + mid + columnHtml('right') + '</div>'
     + '<div class="pb-key"><span style="--pc:#b5451b">電源</span><span style="--pc:#3a4652">GND</span><span style="--pc:#8b98a5;--bg:#fff">入出力</span>' + (board === 'rpi' ? '' : '<span style="--pc:#a83f22;--bg:#fff">条件つき(点線)</span>') + '<span style="--pc:#8b98a5;--bg:#dfe3e8">使わない</span></div></div></div>'
     + '<p class="fig-note">ピンを押すと、その1本の説明が上に出ます。</p>'
     + '<section class="fig-card"><h2>' + esc(N.title) + '</h2><ul>' + N.items.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></section>'
     + (board === 'esp32' ? '<details class="fig-fold"><summary><span>そのほかの機能の割り当て</span></summary><div><table class="pt"><tbody>' + ESP32_DEFAULTS.map((d) => '<tr><th>' + d[0] + '</th><td>' + d[1] + '</td></tr>').join('') + '</tbody></table></div></details>' : '')
     + '<details class="fig-fold"><summary><span>配線でそろえる物</span></summary><div>' + gearHtml() + '</div></details>';
+  document.getElementById('live').textContent = document.getElementById('pin-out').innerText;
   if (keep) { const el = appEl.querySelector(keep); if (el) el.focus({ preventScroll: true }); }
 }
 

@@ -332,7 +332,8 @@
       <button type="button" class="fig-btn" id="tab-gear" aria-pressed="false">道具を選ぶ</button>
     </div>
 
-    <div class="yapps-nav-result" id="app"></div>
+    <p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  <div class="yapps-nav-result" id="app"></div>
 
     <details class="fig-fold"><summary><span>くわしい説明(熱の伝わり方、はんだの成分、手入れ)</span></summary><div>
       <p>はんだ付け不良では、接合部への熱の伝わり方、こて先や母材の酸化・汚れ、フラックスの状態、部品の固定などを順に切り分けます。症状が似ているため、うまく付かない時に温度だけを上げると、ランドや部品へ余分な熱を加えることがあります。まず、こて先と接合面が清潔か、こて先にはんだが薄く濡れているか、ランドとリードの両方へ熱が伝わっているかを確認し、それから製品の推奨範囲内で温度を調整します。</p>
@@ -568,15 +569,15 @@ function boardSvg(x, dirty) {
 }
 const leadSvg = (x) => '<rect x="' + (x - 6) + '" y="42" width="12" height="96" fill="' + C.lead + '" stroke="' + C.edge + '" stroke-width="1"/>';
 const goodSvg = (x) => shape('M' + (x - 34) + ' 95 Q' + (x - 9) + ' 90 ' + (x - 6) + ' 56 L' + (x + 6) + ' 56 Q' + (x + 9) + ' 90 ' + (x + 34) + ' 95 Z', C.solder);
-/* こて先。(x, y)が当たる点。ランドと足の角へ差し込む */
-const ironSvg = (x, y, black) => shape('M' + x + ' ' + y + ' L' + (x - 13) + ' ' + (y - 5) + ' L' + (x - 74) + ' ' + (y - 62) + ' L' + (x - 58) + ' ' + (y - 78) + ' L' + (x - 3) + ' ' + (y - 14) + ' Z', black ? '#2a2d31' : C.tip);
+/* こて先。右の面が足(x)に、下の面がランドの上(y)に触れる */
+const ironSvg = (x, y, black) => shape('M' + x + ' ' + (y - 14) + ' L' + x + ' ' + (y - 2) + ' L' + (x - 4) + ' ' + y + ' L' + (x - 14) + ' ' + y + ' L' + (x - 76) + ' ' + (y - 60) + ' L' + (x - 60) + ' ' + (y - 78) + ' Z', black ? '#2a2d31' : C.tip);
 const wireSvg = (x, y) => '<path d="M' + x + ' ' + y + ' L' + (x + 78) + ' ' + (y - 62) + '" stroke="' + C.edge + '" stroke-width="8" stroke-linecap="round"/><path d="M' + x + ' ' + y + ' L' + (x + 78) + ' ' + (y - 62) + '" stroke="' + C.wire + '" stroke-width="5.5" stroke-linecap="round"/>';
 const note = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" font-size="11" font-weight="700" fill="#1b2530" text-anchor="' + (a || 'start') + '">' + t + '</text>';
 const svg = (body, label) => '<svg viewBox="0 0 260 142" role="img" aria-label="' + label + '"><rect width="260" height="142" fill="#fff"/>' + body + '</svg>';
 
 const STEPS = [
-  { id: 'heat', label: '1 温める', txt: '<b>ランドと足の両方</b>に、こて先を当てる。', fig: () => svg(boardSvg([130]) + leadSvg(130) + '<rect x="96" y="95" width="25" height="5" fill="' + C.hot + '"/><rect x="124" y="74" width="4" height="22" fill="' + C.hot + '"/>' + ironSvg(123, 95) + note(172, 90, 'ランド') + note(142, 52, '足') + note(14, 20, 'こて先'), 'こて先をランドと足の両方に当てた断面図') },
-  { id: 'feed', label: '2 流す', txt: '<b>こての反対側から</b>、温まった所へはんだを送る。', fig: () => svg(boardSvg([130]) + leadSvg(130) + shape('M100 95 Q121 92 124 78 L136 74 Q140 90 160 95 Z', C.solder) + ironSvg(123, 95) + wireSvg(146, 88) + note(222, 20, 'はんだ', 'end'), 'こての反対側からはんだを送る断面図') },
+  { id: 'heat', label: '1 温める', txt: 'こて先を拭き、薄くはんだを載せてから、<b>ランドと足の両方</b>に当てる。', fig: () => svg(boardSvg([130]) + leadSvg(130) + '<rect x="96" y="95" width="25" height="5" fill="' + C.hot + '"/><rect x="124" y="74" width="4" height="22" fill="' + C.hot + '"/>' + ironSvg(124, 95) + note(172, 90, 'ランド') + note(142, 52, '足') + note(14, 20, 'こて先'), 'こて先をランドと足の両方に当てた断面図') },
+  { id: 'feed', label: '2 流す', txt: '<b>こての反対側から</b>、温まった所へはんだを送る。', fig: () => svg(boardSvg([130]) + leadSvg(130) + shape('M100 95 Q121 92 124 78 L136 74 Q140 90 160 95 Z', C.solder) + ironSvg(124, 95) + wireSvg(146, 88) + note(222, 20, 'はんだ', 'end'), 'こての反対側からはんだを送る断面図') },
   { id: 'off', label: '3 離す', txt: '<b>はんだ、こての順</b>に離す。固まるまで動かさない。', fig: () => svg(boardSvg([130]) + leadSvg(130) + goodSvg(130) + ironSvg(84, 62) + '<path d="M176 60 L206 36 M206 36 l-10 2 M206 36 l-3 9" stroke="' + C.hot + '" stroke-width="2.5" fill="none"/>' + note(170, 88, 'すそが広がる'), 'なだらかなすそが広がった、よい仕上がりの断面図') }
 ];
 const BAD = {
@@ -585,11 +586,11 @@ const BAD = {
   no_wet: () => svg(boardSvg([130], true) + leadSvg(130) + '<circle cx="106" cy="85" r="10" fill="' + C.solder + '" stroke="' + C.edge + '" stroke-width="1.5"/><circle cx="158" cy="87" r="8" fill="' + C.solder + '" stroke="' + C.edge + '" stroke-width="1.5"/>', '汚れたランドの上で、はんだが玉になっている断面図'),
   tomb: () => svg('<rect x="0" y="100" width="260" height="22" fill="' + C.board + '"/><rect x="62" y="95" width="46" height="5" fill="' + C.land + '"/><rect x="152" y="95" width="46" height="5" fill="' + C.land + '"/>' + shape('M62 95 Q74 90 80 74 L104 86 L108 95 Z', C.solder) + '<g transform="rotate(-62 94 92)"><rect x="94" y="70" width="84" height="22" fill="#30363d" stroke="' + C.edge + '"/><rect x="94" y="70" width="15" height="22" fill="' + C.lead + '"/><rect x="163" y="70" width="15" height="22" fill="' + C.lead + '"/></g>' + shape('M154 95 Q175 86 196 95 Z', C.solder), 'チップ部品が片側だけで立ち上がった図'),
   cone: () => svg(boardSvg([130]) + leadSvg(130) + shape('M96 95 Q119 90 123 62 Q112 46 88 24 Q126 36 139 60 Q142 90 164 95 Z', C.solder), 'はんだが角のようにとがった断面図'),
-  black: () => svg(boardSvg([130]) + leadSvg(130) + ironSvg(118, 88, true) + '<circle cx="104" cy="58" r="8" fill="' + C.solder + '" stroke="' + C.edge + '" stroke-width="1.5"/>' + note(16, 20, '黒いこて先'), '黒くなったこて先が、はんだをはじいている図')
+  black: () => svg(boardSvg([130]) + leadSvg(130) + ironSvg(118, 88, true) + '<circle cx="104" cy="58" r="8" fill="' + C.solder + '" stroke="' + C.edge + '" stroke-width="1.5"/>', '黒くなったこて先が、はんだをはじいている図')
 };
 const GOOD = { tomb: () => svg('<rect x="0" y="100" width="260" height="22" fill="' + C.board + '"/><rect x="62" y="95" width="46" height="5" fill="' + C.land + '"/><rect x="152" y="95" width="46" height="5" fill="' + C.land + '"/><rect x="88" y="72" width="84" height="22" fill="#30363d" stroke="' + C.edge + '"/><rect x="88" y="72" width="15" height="22" fill="' + C.lead + '"/><rect x="157" y="72" width="15" height="22" fill="' + C.lead + '"/>' + shape('M62 95 Q82 92 88 76 L88 95 Z', C.solder) + shape('M198 95 Q178 92 172 76 L172 95 Z', C.solder), 'チップ部品が平らに付いた図'),
   bridge: () => svg(boardSvg([86, 174]) + leadSvg(86) + leadSvg(174) + goodSvg(86) + goodSvg(174), '隣と分かれている断面図'),
-  black: () => svg(boardSvg([130]) + leadSvg(130) + ironSvg(118, 88) + shape('M118 88 L105 83 L84 63 L92 56 L115 74 Z', '#dfe4e9') + note(16, 20, '銀色に濡れたこて先'), '先が銀色に濡れたこて先の図') };
+  black: () => svg(boardSvg([130]) + leadSvg(130) + ironSvg(118, 88) + shape('M118 74 L118 86 L114 88 L104 88 L80 64 L92 52 Z', '#eef2f5'), '先が銀色に濡れたこて先の図') };
 const goodFig = () => svg(boardSvg([130]) + leadSvg(130) + goodSvg(130), 'なだらかなすそが広がった、よい仕上がりの断面図');
 
 /* 溶ける温度と、こて先の温度の関係。数字は上の表(SOLDERS、SOLDER_BASE)と同じ */
@@ -603,6 +604,9 @@ function thermoSvg(range) {
 function paint(html, after) {
   const a = document.activeElement, key = a && appEl.contains(a) && a.dataset.key;
   appEl.innerHTML = html;
+  // 読み上げ用。押した物に合う答えだけを伝える
+  const out = document.getElementById(key && key.startsWith('step:') ? 'step-out' : tab === 'trouble' ? 'trouble-out' : 'answer');
+  document.getElementById('live').textContent = out ? out.innerText : '';
   if (key) { const el = appEl.querySelector('[data-key="' + key + '"]'); if (el) el.focus({ preventScroll: true }); }
 }
 const btn = (kind, id, on, label, sub) => '<button type="button" class="fig-btn" data-key="' + kind + ':' + id + '" aria-pressed="' + on + '">' + label + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
@@ -614,12 +618,12 @@ function renderTemp() {
   const base = SOLDER_BASE[solderSel], adj = WORK_ADJUST[workSel], range = tempRange(solderSel, workSel), step = STEPS.find((s) => s.id === stepSel);
   paint('<div class="fig-label">はんだの種類<span style="font-weight:400;color:var(--muted)">(巻きのラベルを見る)</span></div><div class="fig-pick three">' + SOLDERS.map((s) => btn('solder', s.id, solderSel === s.id, SOLDER_SHORT[s.id][0], SOLDER_SHORT[s.id][1])).join('') + '</div>'
     + '<div class="fig-label">付ける所</div><div class="fig-pick three">' + WORKS.map((w) => btn('work', w.id, workSel === w.id, WORK_SHORT[w.id][0], WORK_SHORT[w.id][1])).join('') + '</div>'
-    + '<div class="ht" aria-live="polite"><div><span>こて先の温度</span><b>' + range.lo + '〜' + range.hi + '℃</b></div><div><span>当てる時間</span><b>' + adj.contact.replace(/\(.*\)/, '') + '</b></div></div>'
+    + '<div class="ht" id="answer"><div><span>こて先の温度</span><b>' + range.lo + '〜' + range.hi + '℃</b></div><div><span>当てる時間</span><b>' + adj.contact.replace(/\(.*\)/, '') + '</b></div></div>'
     + '<div class="fig-stage">' + thermoSvg(range) + '</div>'
     + '<div class="fig-label">当て方</div><div class="fig-pick three">' + STEPS.map((s) => btn('step', s.id, stepSel === s.id, s.label)).join('') + '</div>'
-    + '<div class="fig-stage">' + step.fig() + '</div><p class="fig-out" aria-live="polite" style="margin-top:0">' + step.txt + '</p>'
+    + '<div class="fig-stage">' + step.fig() + '</div><p class="fig-out" id="step-out" style="margin-top:0">' + step.txt + '</p>' + (workSel === 'smd' ? '<p class="fig-note">図は、足を穴に通す部品の例です。チップ部品では、先に片方のランドへ薄くはんだを載せ、部品を置いて溶かし、反対側を付けます。</p>' : '')
     + '<section class="fig-card"><h2>' + WORK_SHORT[workSel][0] + 'のコツ</h2><ul>' + adj.tips.map((t) => '<li>' + esc(t) + '</li>').join('') + (workSel === 'fine' ? '' : '<li>' + esc(adj.tempNote) + '</li>') + '<li>温度を上げる前に、こて先を清掃して、銀色に濡れた面で当てる。</li></ul></section>'
-    + '<section class="fig-card"><h2>安全</h2><ul><li>煙を吸わないように換気する。</li><li>作業中は飲食せず、終わったら石けんで手を洗う' + (solderSel === 'leaded' ? '。<b>鉛は有害</b>' : '') + '。</li><li>こて先は数百℃。使わないときはこて台へ戻す。</li></ul></section>'
+    + '<section class="fig-card"><h2>安全</h2><ul><li><b>電源と電池を外してから</b>作業する。</li><li>煙を吸わないように換気する。</li><li>作業中は飲食せず、終わったら石けんで手を洗う' + (solderSel === 'leaded' ? '。<b>鉛は有害</b>' : '') + '。</li><li>こて先は数百℃。使わないときはこて台へ戻す。</li></ul></section>'
     + '<details class="fig-fold"><summary><span>このはんだの性質</span></summary><div><p>' + esc(base.trait) + '</p><p>温度は代表的な目安です。はんだとこての説明書の範囲を優先してください。長時間の高温は、ランドのはがれや部品の故障につながります。</p></div></details>');
 }
 
@@ -627,10 +631,10 @@ function renderTemp() {
 function renderTrouble() {
   const t = TROUBLES.find((x) => x.id === troubleSel);
   paint('<div class="fig-label">見た目が近いものを選ぶ</div><div class="sym">' + TROUBLES.map((x) => '<button type="button" class="fig-btn" data-key="trouble:' + x.id + '" aria-pressed="' + (x.id === troubleSel) + '">' + BAD[x.id]().replace('role="img"', 'aria-hidden="true"').replace(/<text[\s\S]*?<\/text>/g, '') + esc(x.label) + '</button>').join('') + '</div>'
-    + '<div class="fig-out" id="trouble-out" aria-live="polite"><b class="big">' + esc(t.fix[0]) + '</b><p>' + esc(t.label) + 'のとき、最初に試すこと。' + (t.sub ? '<br>見分け方: ' + esc(t.sub) : '') + '</p></div>'
+    + '<div class="fig-out" id="trouble-out"><b class="big">' + esc(t.fix[0]) + '</b><p>' + esc(t.label) + 'のとき、最初に試すこと。' + (t.sub ? '<br>見分け方: ' + esc(t.sub) : '') + '</p></div>'
     + '<div class="fig-stage cmp"><figure>' + BAD[t.id]() + '<figcaption>いまの状態</figcaption></figure><figure>' + (GOOD[t.id] || goodFig)() + '<figcaption>目指す形</figcaption></figure></div>'
     + '<section class="fig-card"><h2>原因</h2><p style="margin:0;font-size:14px">' + esc(t.cause) + '</p></section>'
-    + '<section class="fig-card"><h2>直し方</h2><ol>' + t.fix.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ol>' + (t.warn ? '<p class="fig-out warn" style="margin-bottom:0"><b>' + esc(t.warn) + '</b></p>' : '') + '</section>');
+    + '<section class="fig-card"><h2>直し方</h2>' + (t.id === 'black' ? '' : '<p class="fig-out warn" style="margin-top:0"><b>先に電源と電池を外す。</b>大きいコンデンサがある基板は、電圧が残っていないかテスターで確かめる。</p>') + '<ol>' + t.fix.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ol>' + (t.warn ? '<p class="fig-out warn" style="margin-bottom:0"><b>' + esc(t.warn) + '</b></p>' : '') + '</section>');
 }
 appEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-key]');

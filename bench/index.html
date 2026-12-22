@@ -113,7 +113,7 @@
   <nav class="fig-pick calc-pick" aria-label="計算を選ぶ">
     <button type="button" class="fig-btn" data-tool="led">LEDの抵抗<small>何Ωを使う？</small></button>
     <button type="button" class="fig-btn" data-tool="color">抵抗の色<small>帯を読む</small></button>
-    <button type="button" class="fig-btn" data-tool="vdiv">分圧<small>5V → 3.3V</small></button>
+    <button type="button" class="fig-btn" data-tool="vdiv">分圧<small>5Vを3Vに</small></button>
     <button type="button" class="fig-btn" data-tool="ohm">オームの法則<small>V、A、Ω、W</small></button>
     <button type="button" class="fig-btn" data-tool="bat">電池の時間<small>何時間もつ？</small></button>
     <button type="button" class="fig-btn" data-tool="555">555タイマー<small>点滅、音</small></button>
@@ -124,12 +124,12 @@
   <section class="calc" id="tool-led" aria-labelledby="h-led" hidden>
     <h2 id="h-led">LEDにつなぐ抵抗</h2>
     <p class="calc-lead">電源とLEDの色を選ぶと、使う抵抗が出ます。</p>
-    <div class="fig-label">電源</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="led-Vs=3.3">3.3V<small>ESP32など</small></button><button type="button" class="fig-btn" data-set="led-Vs=5">5V<small>USB、Uno</small></button><button type="button" class="fig-btn" data-set="led-Vs=12">12V<small>ACアダプター</small></button></div>
+    <div class="fig-label">電源</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="led-Vs=3.3">3.3V<small>3.3V電源</small></button><button type="button" class="fig-btn" data-set="led-Vs=5">5V<small>USB電源</small></button><button type="button" class="fig-btn" data-set="led-Vs=12">12V<small>ACアダプター</small></button></div>
     <div class="fig-label">LEDの色</div><div class="fig-pick two"><button type="button" class="fig-btn" data-set="led-Vf=2.0">赤、黄<small>約2.0V</small></button><button type="button" class="fig-btn" data-set="led-Vf=3.2">青、白<small>約3.2V</small></button></div>
     <div class="fields triple"><div class="field"><label for="led-Vs">電源 <span>[V]</span></label><input type="number" id="led-Vs" value="5" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="led-Vf">LEDの電圧 <span>[V]</span></label><input type="number" id="led-Vf" value="2.0" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="led-If">流す電流 <span>[mA]</span></label><input type="number" id="led-If" value="10" min="0" step="any" inputmode="decimal" /></div></div>
     <div id="led-result" aria-live="polite"></div>
     <a class="affiliate-link" id="led-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
-    <details class="fig-fold"><summary><span>計算式と注意</span></summary><div><p><code>抵抗 = (電源 − LEDの電圧) ÷ 電流</code>。5V、2.0V、10mAなら <code>(5.0−2.0)÷0.010＝300Ω</code>。売っている値(E12系列)で300Ω以上の330Ωを選ぶと、電流は約9.1mAになり、目標を超えません。</p><p>LEDの電圧(Vf)は、色、型番、電流、温度で変わります。最大定格と推奨条件は、型番のデータシートで確かめてください。密閉、高温、長時間の点灯では、抵抗の放熱にも余裕が要ります。</p></div></details>
+    <details class="fig-fold"><summary><span>計算式と注意</span></summary><div><p><code>抵抗 = (電源 − LEDの電圧) ÷ 電流</code>。5V、2.0V、10mAなら <code>(5.0−2.0)÷0.010＝300Ω</code>。売っている値(E12系列)で300Ω以上の330Ωを選ぶと、電流は約9.1mAになり、目標を超えません。</p><p>LEDの電圧(Vf)は、色、型番、電流、温度で変わります。最大定格と推奨条件は、型番のデータシートで確かめてください。上限ぎりぎりで使うときは、電源がいちばん高く、Vfと抵抗がいちばん小さい場合で計算します。</p><p>マイコンのピンから直接光らせるときは、ピンに流してよい電流も確かめます。上限はマイコンごとに違います。</p><p>密閉、高温、長時間の点灯では、抵抗の放熱にも余裕が要ります。</p></div></details>
   </section>
   <section class="calc" id="tool-color" aria-labelledby="h-color" hidden>
     <h2 id="h-color">抵抗の色を読む</h2>
@@ -139,16 +139,16 @@
     <div id="cc-c2v-panel"><div id="cc-selects"></div><div id="cc-c2v-result" aria-live="polite"></div></div>
     <div id="cc-v2c-panel" hidden><div class="fig-label">よく使う値</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="cc-val=220">220Ω<small>LEDなど</small></button><button type="button" class="fig-btn" data-set="cc-val=1000">1kΩ<small>万能</small></button><button type="button" class="fig-btn" data-set="cc-val=10000">10kΩ<small>スイッチなど</small></button></div><div class="fields"><div class="field"><label for="cc-val">抵抗値 <span>[Ω]</span></label><input type="number" id="cc-val" value="4700" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="cc-tol">誤差</label><select id="cc-tol"><option value="5" selected>金 ±5%</option><option value="1">茶 ±1%</option><option value="2">赤 ±2%</option><option value="0.5">緑 ±0.5%</option><option value="0.25">青 ±0.25%</option><option value="0.1">紫 ±0.1%</option><option value="10">銀 ±10%</option></select></div></div><div id="cc-v2c-result" aria-live="polite"></div></div>
     <a class="affiliate-link" id="color-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
-    <details class="fig-fold"><summary><span>どちらの端から読むか</span></summary><div><p>金か銀の帯がある側が右です。ほかの帯から少し離れている帯も、右(誤差)の目印になります。</p><p>茶と赤、橙は見分けにくいことがあります。回路に入れる前に、テスターで測ると確実です。</p></div></details>
+    <details class="fig-fold"><summary><span>どちらの端から読むか</span></summary><div><p>ほかの帯から少し離れた帯が、右(誤差)です。金と銀は1本目には使わないので、端が金か銀なら、そちらが右です。</p><p>茶と赤、橙は見分けにくいことがあります。回路に入れる前に、テスターで測ると確実です。</p></div></details>
   </section>
   <section class="calc" id="tool-vdiv" aria-labelledby="h-vdiv" hidden>
     <h2 id="h-vdiv">電圧を下げる(分圧)</h2>
     <p class="calc-lead">抵抗2本で、信号の電圧を下げます。</p>
-    <div class="fig-label">よくある組み合わせ</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="vd-Vin=5,vd-R1=1000,vd-R2=2000">5V → 3.3V<small>UnoからESP32へ</small></button><button type="button" class="fig-btn" data-set="vd-R1=10000,vd-R2=10000">半分にする<small>同じ値を2本</small></button><button type="button" class="fig-btn" data-set="vd-Vin=12,vd-R1=10000,vd-R2=3300">12V → 約3V<small>電圧を測る</small></button></div>
-    <div class="fields triple"><div class="field"><label for="vd-Vin">入力 <span>[V]</span></label><input type="number" id="vd-Vin" value="5" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="vd-R1">R1(上) <span>[Ω]</span></label><input type="number" id="vd-R1" value="1000" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="vd-R2">R2(下) <span>[Ω]</span></label><input type="number" id="vd-R2" value="2000" min="0" step="any" inputmode="decimal" /></div></div>
+    <div class="fig-label">よくある組み合わせ</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="vd-Vin=5,vd-R1=2200,vd-R2=3300">5V → 3V<small>UnoからESP32へ</small></button><button type="button" class="fig-btn" data-set="vd-R1=10000,vd-R2=10000">半分にする<small>同じ値を2本</small></button><button type="button" class="fig-btn" data-set="vd-Vin=12,vd-R1=10000,vd-R2=2700">12V → 約2.6V<small>電圧を測る</small></button></div>
+    <div class="fields triple"><div class="field"><label for="vd-Vin">入力 <span>[V]</span></label><input type="number" id="vd-Vin" value="5" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="vd-R1">R1(上) <span>[Ω]</span></label><input type="number" id="vd-R1" value="2200" min="0" step="any" inputmode="decimal" /></div><div class="field"><label for="vd-R2">R2(下) <span>[Ω]</span></label><input type="number" id="vd-R2" value="3300" min="0" step="any" inputmode="decimal" /></div></div>
     <div id="vdiv-result" aria-live="polite"></div>
     <a class="affiliate-link" id="vdiv-amz" href="#" target="_blank" rel="noopener sponsored nofollow" style="display:none;"><span class="ad-lab" data-ad-label>広告</span>部品を探す</a>
-    <details class="fig-fold"><summary><span>計算式と注意</span></summary><div><p><code>出力 = 入力 × R2 ÷ (R1 + R2)</code></p><p><b>電源としては使えません。</b>この式は、出力先がほとんど電流を取らないときの値です。モーターや基板をつなぐと電圧が下がります。電源を作るときは、レギュレーターやDC-DCを使ってください。</p><p>入力の電圧が上がると、出力も同じ割合で上がります。いちばん高い入力で、受ける側の上限を超えないか確かめてください。</p></div></details>
+    <details class="fig-fold"><summary><span>計算式と注意</span></summary><div><p><code>出力 = 入力 × R2 ÷ (R1 + R2)</code></p><p><b>電源としては使えません。</b>この式は、出力先がほとんど電流を取らないときの値です。何かをつないで電流が流れると、出力の電圧は下がります。電源を作るときは、レギュレーターやDC-DCを使ってください。</p><p>入力の電圧が上がると、出力も同じ割合で上がります。いちばん高い入力で、受ける側の上限を超えないか確かめてください。5V → 3Vの例は、電源と抵抗がそれぞれ5%ずれても3.3Vを超えない組み合わせです。</p><p>信号は一方通行です。UnoからESP32への線には使えますが、I2Cのように双方向の線には、専用のレベル変換を使います。両方のGNDは必ずつなぎます。</p></div></details>
   </section>
   <section class="calc" id="tool-ohm" aria-labelledby="h-ohm" hidden>
     <h2 id="h-ohm">電圧、電流、抵抗、電力</h2>

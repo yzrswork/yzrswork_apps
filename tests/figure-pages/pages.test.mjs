@@ -76,3 +76,19 @@ test('図のページ3つが共通CSSを読み、オフライン用の一覧に�
     assert.ok(read(`${s}/sw.js`).includes('../shared/figure.css'), s);
   }
 });
+test('よく使う値は安全な範囲にある', () => {
+  const sets = [...bench.matchAll(/data-set="([^"]+)"/g)].map((m) => Object.fromEntries(m[1].split(',').map((s) => s.split('='))));
+  const div = sets.filter((s) => s['vd-Vin']);
+  assert.equal(div.length, 2);
+  // 電源+5%、R1が-5%、R2が+5%でも3.3Vを超えない
+  for (const s of div) { const r1 = s['vd-R1'] * 0.95, r2 = s['vd-R2'] * 1.05; assert.ok(s['vd-Vin'] * 1.05 * r2 / (r1 + r2) <= 3.3, JSON.stringify(s)); }
+  for (const s of sets.filter((x) => x['t555-R1'])) assert.ok(+s['t555-R1'] >= 1000);
+  assert.match(benchJs, /R1 < 1000\)[^\n]*problem\(/);
+});
+test('はんだ付けナビ: こて先の面がランドと足の両方に接する', () => {
+  const tip = run('const C = { tip: 1 }; const shape = (d) => d;' + between(handa, 'const ironSvg', '\n'), 'd: ironSvg(124, 95)').d;
+  const xy = [...tip.matchAll(/(-?\d+) (-?\d+)/g)].map((m) => [+m[1], +m[2]]);
+  assert.equal(xy.filter(([x]) => x === 124).length, 2, '足(x=124)に面で触れる');
+  assert.ok(xy.filter(([, y]) => y === 95).length === 2 && xy.some(([x, y]) => y === 95 && x < 121), 'ランド(x<=121, y=95)に面で触れる');
+});
+test('手直しの前に電源を外す案内がある', () => { assert.match(handa, /直し方<\/h2>'[^\n]*'black'[^\n]*先に電源と電池を外す/); });
