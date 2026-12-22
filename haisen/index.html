@@ -212,6 +212,59 @@
   .warn-card .block-label { color: var(--ng); margin-bottom: 6px; }
   .warn-card p { font-size: 13.5px; color: var(--ink); margin: 0; }
 
+  /* ---------- 部品の立体図 ---------- */
+  .j3-answer { margin: 10px 0 10px; font-size: 16px; font-weight: 700; line-height: 1.55; color: var(--ink); }
+  .j3-answer small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-soft); }
+  .j3-stage {
+    position: relative; overflow: hidden; border: 1px solid var(--rule-soft); border-radius: 12px;
+    background: var(--card); aspect-ratio: 100 / 68;
+  }
+  @media (max-width: 480px) { .j3-stage { aspect-ratio: 100 / 84; } .j3-tag { min-width: 50px; padding: 3px 7px; font-size: 13px; } .j3-views.n4 { grid-template-columns: repeat(2, 1fr); } }
+  .j3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+  .j3-stage canvas:active { cursor: grabbing; }
+  .j3-stage canvas:focus-visible { outline: 3px solid var(--terracotta); outline-offset: -3px; }
+  .j3-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .j3-lines line { stroke-width: 1.5; }
+  .j3-tag {
+    position: absolute; left: 0; top: 0; min-width: 48px; min-height: 44px; padding: 4px 10px;
+    border: 2px solid currentColor; border-radius: 10px; background: #fff; cursor: pointer;
+    font-family: var(--jp); font-size: 14px; font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap;
+  }
+  .j3-tag small { display: block; font-size: 11px; font-weight: 500; }
+  .j3-tag[aria-pressed="true"] { color: #fff !important; }
+  .j3-hint { position: absolute; left: 10px; top: 8px; font-size: 11.5px; color: var(--muted); pointer-events: none; }
+  .j3-views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; }
+  .j3-views.n4 { grid-template-columns: repeat(4, 1fr); }
+  .j3-state { min-height: 46px; margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--paper-2); font-size: 14px; line-height: 1.6; color: var(--ink); }
+  .j3-note { margin-top: 10px !important; }
+  .j3-btn {
+    min-height: 46px; padding: 6px 8px; border: 1px solid var(--rule-soft); border-radius: 8px;
+    background: var(--card); color: var(--ink); cursor: pointer;
+    font-family: var(--jp); font-size: 13.5px; font-weight: 600; line-height: 1.35;
+  }
+  .j3-btn[aria-pressed="true"] { background: var(--action-tint); border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+  .j3-pins { display: grid; gap: 8px; }
+  .j3-pin {
+    display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 12px; width: 100%; min-height: 58px;
+    padding: 9px 12px; border: 1px solid var(--rule-soft); border-left: 6px solid var(--pc); border-radius: 8px;
+    background: var(--card); color: var(--ink-soft); cursor: pointer; text-align: left;
+    font-family: var(--jp); font-size: 13.5px; line-height: 1.5;
+  }
+  .j3-pin b { color: var(--ink); }
+  .j3-pin .pn { font-size: 16px; font-weight: 700; color: var(--pc); line-height: 1.25; }
+  .j3-pin .pn small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+  .j3-pin[aria-pressed="true"] { border-color: var(--pc); box-shadow: inset 0 0 0 1px var(--pc); }
+  .j3-test { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+  .j3-beep { min-height: 46px; margin: 0 0 8px; padding: 10px 12px; border-radius: 8px; background: var(--paper-2); font-size: 14px; color: var(--ink); }
+  .j3 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .j3 th, .j3 td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.55; }
+  .j3 th { font-weight: 700; color: var(--ink); }
+  .j3 td { color: var(--ink-soft); }
+  .j3 .fold p, .j3 .fold li { font-size: 13.5px; line-height: 1.75; color: var(--ink-soft); }
+  .j3 .fold .diagram { margin-top: 0; }
+  .j3 .fold:first-of-type { margin-top: 18px; }
+  .j3-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--pc); }
+
   /* About */
   .about { margin-top: 30px; font-size: 13.5px; line-height: 1.85; color: var(--ink-soft); }
   .about h2 { font-size: 15px; color: var(--ink); margin: 0 0 10px; }
@@ -381,405 +434,748 @@
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-/* 端子ロールの色(凡例と共通) */
-var C = {
-  sig:  'var(--terracotta)',       // 信号 / L / Tip / プラス
-  r:    'var(--terracotta-deep)',  // R / Ring
-  gnd:  'var(--muted)',              // GND / マイナス / Sleeve
-  sw:   'var(--warn)',             // スイッチ / コモン / 特殊
-  mid:  'var(--ok)',               // ワイパー / 中間
-  plain:'var(--card)'
-};
-function textOn(bg) { return (bg === C.gnd) ? 'var(--paper)' : (bg === C.sw ? '#2a2114' : '#fff'); }
+/* =========================================================
+   部品の立体図 -- 外部ライブラリもWebGLも使わず、2D canvasへ自前で描く。単位はmm。
+   座標: Yが上。カメラの角度a=0は+X側から見た向きで、そのとき画面の左が+Z、右が-Z。
+   形と端子の並びは、部品ごとの src に書いた図面に基づく。中のしくみは模式。
+   ========================================================= */
+var K = { red: '#b5451b', blue: '#1f73b7', dark: '#3a4652', amber: '#8f5f00' };
+var RGB = { body: [92, 104, 117], black: [70, 80, 92], metal: [196, 202, 208], cut: [226, 214, 196], plug: [120, 130, 140], cream: [236, 228, 212] };
+function rgb(hex) { return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]; }
+function vsub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+function vdot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function vcross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function vunit(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
 
-/* ---------- 端子行(共通の見た目) ---------- */
-function termRow(color, tag, txt) {
-  return '<div class="row"><span class="tag" style="background:' + color + ';color:' + textOn(color) + '">' + esc(tag) + '</span><span class="rtxt">' + txt + '</span></div>';
+/* 立体を組む道具。oは { col, pin, part, mv, show, clip } */
+function meshKit() {
+  var tris = [], grp = 0;
+  function tri(o, a, b, c, na, nb, nc) { tris.push({ p: [a, b, c], n: [na, nb || na, nc || na], col: o.col, pin: o.pin || '', part: o.part || '', mv: o.mv || '', show: o.show || '', clip: !!o.clip, g: grp }); }
+  function quad(o, a, b, c, d, n) { tri(o, a, b, c, n); tri(o, a, c, d, n); }
+  /* 回転体。profは[軸方向, 半径]の列。Tで軸の向きと位置を決める(省略時はX軸) */
+  function lathe(o, prof, seg, T, from, to) {
+    T = T || function (x, u, v) { return [x, u, v]; };
+    var z = T(0, 0, 0), dir = function (x, u, v) { return vsub(T(x, u, v), z); }, a0 = from || 0, a1 = to === undefined ? 2 * Math.PI : to;
+    for (var i = 0; i < prof.length - 1; i++) {
+      grp++;
+      var x0 = prof[i][0], r0 = prof[i][1], x1 = prof[i + 1][0], r1 = prof[i + 1][1];
+      var l = Math.hypot(x1 - x0, r1 - r0) || 1, nx = -(r1 - r0) / l, nr = (x1 - x0) / l;
+      for (var k = 0; k < seg; k++) {
+        var a = a0 + (a1 - a0) * k / seg, b = a0 + (a1 - a0) * (k + 1) / seg, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+        var A = T(x0, r0 * ca, r0 * sa), B = T(x1, r1 * ca, r1 * sa), C = T(x1, r1 * cb, r1 * sb), D = T(x0, r0 * cb, r0 * sb);
+        var n0 = dir(nx, nr * ca, nr * sa), n1 = dir(nx, nr * cb, nr * sb);
+        if (r1 > 0) tri(o, A, B, C, n0, n0, n1);
+        if (r0 > 0) tri(o, A, C, D, n0, n1, n1);
+      }
+    }
+  }
+  /* AからBへの角棒。wdirは幅の向き */
+  function bar(o, A, B, wdir, w, t) {
+    var d = vunit(vsub(B, A)), s = vunit(wdir), n = vunit(vcross(d, s));
+    var q = function (P, i, j) { return [0, 1, 2].map(function (k) { return P[k] + s[k] * i * w / 2 + n[k] * j * t / 2; }); };
+    var m = function (v) { return [-v[0], -v[1], -v[2]]; };
+    grp++; quad(o, q(A, -1, 1), q(B, -1, 1), q(B, 1, 1), q(A, 1, 1), n);
+    grp++; quad(o, q(A, -1, -1), q(B, -1, -1), q(B, 1, -1), q(A, 1, -1), m(n));
+    grp++; quad(o, q(A, 1, -1), q(B, 1, -1), q(B, 1, 1), q(A, 1, 1), s);
+    grp++; quad(o, q(A, -1, -1), q(B, -1, -1), q(B, -1, 1), q(A, -1, 1), m(s));
+    grp++; quad(o, q(A, -1, -1), q(A, 1, -1), q(A, 1, 1), q(A, -1, 1), m(d));
+    grp++; quad(o, q(B, -1, -1), q(B, 1, -1), q(B, 1, 1), q(B, -1, 1), d);
+  }
+  function box(o, x0, x1, y0, y1, z0, z1) { bar(o, [(x0 + x1) / 2, y0, (z0 + z1) / 2], [(x0 + x1) / 2, y1, (z0 + z1) / 2], [0, 0, 1], z1 - z0, x1 - x0); }
+  /* 底面が[x, z]の多角形の柱。roundなら側面の境目に線を引かない */
+  function prism(o, pts, y0, y1, round) {
+    var cx = 0, cz = 0; pts.forEach(function (p) { cx += p[0] / pts.length; cz += p[1] / pts.length; });
+    [y0, y1].forEach(function (y, i) { grp++; pts.forEach(function (p, k) { var q = pts[(k + 1) % pts.length]; tri(o, [cx, y, cz], [p[0], y, p[1]], [q[0], y, q[1]], [0, i ? 1 : -1, 0]); }); });
+    grp++;
+    pts.forEach(function (p, k) {
+      var q = pts[(k + 1) % pts.length], n = vunit([q[1] - p[1], 0, p[0] - q[0]]);
+      if (n[0] * (p[0] - cx) + n[2] * (p[1] - cz) < 0) n = [-n[0], 0, -n[2]];
+      var flat = Math.hypot(q[0] - p[0], q[1] - p[1]) > 1.4; if (!round || flat) grp++;
+      quad(o, [p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]], n); if (!round || flat) grp++;
+    });
+  }
+  /* 面に貼る丸(穴の見た目) */
+  function dot(o, c, n, r) {
+    n = vunit(n); var u = vunit(vcross(n, Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), v = vcross(n, u); grp++;
+    for (var k = 0; k < 16; k++) { var f = function (a) { return [0, 1, 2].map(function (i) { return c[i] + n[i] * 0.03 + r * (u[i] * Math.cos(a) + v[i] * Math.sin(a)); }); }; tri(o, c.map(function (x, i) { return x + n[i] * 0.03; }), f(Math.PI * k / 8), f(Math.PI * (k + 1) / 8), n); }
+  }
+  /* 穴のあいた平たい足 */
+  function lug(o, A, B, wdir, w, t) {
+    bar(o, A, B, wdir, w, t);
+    var d = vunit(vsub(B, A)), n = vunit(vcross(d, wdir)), c = [0, 1, 2].map(function (i) { return B[i] - d[i] * 1.1; }), h = { col: [250, 250, 250], part: o.part, mv: o.mv, show: o.show };
+    [1, -1].forEach(function (e) { dot(h, c.map(function (x, i) { return x + n[i] * e * t / 2; }), n.map(function (x) { return x * e; }), Math.min(0.55, w * 0.27)); });
+  }
+  function alongY(x, z) { return function (a, u, v) { return [x + u, a, z + v]; }; }
+  function hexNut(o, x0, x1, flat, r, T) {
+    T = T || function (x, u, v) { return [x, u, v]; };
+    var R = flat / 2 / Math.cos(Math.PI / 6), z = T(0, 0, 0), p = function (x, q, k) { return T(x, q * Math.cos(Math.PI / 3 * k), q * Math.sin(Math.PI / 3 * k)); };
+    for (var k = 0; k < 6; k++) { var m = Math.PI / 3 * (k + 0.5); grp++; quad(o, p(x0, R, k), p(x1, R, k), p(x1, R, k + 1), p(x0, R, k + 1), vsub(T(0, Math.cos(m), Math.sin(m)), z)); }
+    [x0, x1].forEach(function (x, i) { grp++; for (var k = 0; k < 6; k++) quad(o, p(x, r, k), p(x, R, k), p(x, R, k + 1), p(x, r, k + 1), vsub(T(i ? 1 : -1, 0, 0), z)); });
+  }
+  function thread(x0, x1, r, pitch) { var a = [[x0, r - 0.3]]; for (var x = x0 + pitch / 2; x < x1 - pitch / 2; x += pitch) a.push([x, r], [x + pitch / 2, r - 0.3]); a.push([x1, r - 0.3]); return a; }
+  return { tris: tris, tri: tri, quad: quad, lathe: lathe, bar: bar, box: box, prism: prism, dot: dot, lug: lug, alongY: alongY, hexNut: hexNut, thread: thread, next: function () { grp++; } };
 }
 
-/* =========================================================
-   図(SVG) -- 各部品ごとに描く。文字はASCIIとかな漢字のみ。
-   ========================================================= */
+/* 画面の右、上、手前の向き */
+function viewAxes(a, p) {
+  var ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p);
+  return { r: [sa, 0, -ca], u: [-sp * ca, cp, -sp * sa], d: [cp * ca, sp, cp * sa] };
+}
+/* 選んだ足と、いまつながっている足 */
+function sameNet(part, a, b, view) { return a === b || (part.net && part.net(a, view) === part.net(b, view)); }
+
+function createPartView(root, part, onPick) {
+  var stage = root.querySelector('.j3-stage'), cv = stage.querySelector('canvas'), over = stage.querySelector('svg'), hint = stage.querySelector('.j3-hint');
+  var ctx = cv.getContext('2d'), mesh = null, timer = 0, raf = 0, anim = null, fast = false, dead = false, KEYS = ['a', 'p', 'cx', 'cy', 'cz', 'w', 'on'];
+  var ids = Object.keys(part.pins), tags = {}; ids.forEach(function (id) { tags[id] = stage.querySelector('[data-pin="' + id + '"]'); });
+  var views = {}; part.views.forEach(function (v) { views[v.id] = v; });
+  function goal(v) { return { a: v.a, p: v.p, cx: v.c[0], cy: v.c[1], cz: v.c[2], w: v.w, on: v.on || 0 }; }
+  var st = goal(part.views[0]); st.view = part.views[0].id; st.sel = '';
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function draw(scale) {
+    var cw = stage.clientWidth, ch = stage.clientHeight;
+    if (!cw || !ch || !ctx) return;
+    if (!mesh) mesh = part.mesh();
+    var W = Math.round(cw * scale), H = Math.round(ch * scale), V = views[st.view], k = W / st.w, ax = viewAxes(st.a, st.p), d = ax.d, r = ax.r, u = ax.u, c = [st.cx, st.cy, st.cz];
+    var proj = function (q) { var v = vsub(q, c); return [W / 2 + k * vdot(r, v), H / 2 - k * vdot(u, v), vdot(d, v)]; };
+    var img = ctx.createImageData(W, H), px = img.data, zb = new Float32Array(W * H).fill(-1e9), gb = new Uint16Array(W * H), L = [-0.35, 0.62, 0.7];
+    var hide = V.hide || [], show = V.show || [];
+    for (var i = 0; i < mesh.length; i++) {
+      var t = mesh[i];
+      if ((t.show && show.indexOf(t.show) < 0) || hide.indexOf(t.part) >= 0) continue;
+      var pts = t.p, ns = t.n;
+      if (t.mv) {
+        pts = t.p.map(function (q) { return part.move(t.mv, q, st.on); });
+        ns = t.n.map(function (n, j) { return vsub(part.move(t.mv, [t.p[j][0] + n[0] * 0.01, t.p[j][1] + n[1] * 0.01, t.p[j][2] + n[2] * 0.01], st.on), pts[j]).map(function (x) { return x * 100; }); });
+      }
+      var clip = t.clip && V.cut, A = proj(pts[0]), B = proj(pts[1]), C = proj(pts[2]);
+      var area = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]);
+      if (Math.abs(area) < 1e-6) continue;
+      var s = ns.map(function (n) {
+        var nx = vdot(r, n), ny = vdot(u, n), nz = vdot(d, n);
+        if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+        return 0.66 + 0.44 * Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]);
+      });
+      var col = t.col, fade = st.sel && t.pin && !sameNet(part, t.pin, st.sel, st.view) ? 0.68 : 0;
+      var c0 = col[0] + (226 - col[0]) * fade, c1 = col[1] + (230 - col[1]) * fade, c2 = col[2] + (235 - col[2]) * fade;
+      var x0 = Math.max(0, Math.floor(Math.min(A[0], B[0], C[0]))), x1 = Math.min(W - 1, Math.ceil(Math.max(A[0], B[0], C[0])));
+      var y0 = Math.max(0, Math.floor(Math.min(A[1], B[1], C[1]))), y1 = Math.min(H - 1, Math.ceil(Math.max(A[1], B[1], C[1])));
+      for (var y = y0; y <= y1; y++) {
+        for (var x = x0; x <= x1; x++) {
+          var fx = x + 0.5, fy = y + 0.5;
+          var w1 = ((fx - A[0]) * (C[1] - A[1]) - (fy - A[1]) * (C[0] - A[0])) / area;
+          var w2 = ((B[0] - A[0]) * (fy - A[1]) - (B[1] - A[1]) * (fx - A[0])) / area, w0 = 1 - w1 - w2;
+          if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+          if (clip && w0 * pts[0][1] + w1 * pts[1][1] + w2 * pts[2][1] > 0) continue;
+          var z = w0 * A[2] + w1 * B[2] + w2 * C[2], o = y * W + x;
+          if (z <= zb[o]) continue;
+          var sh = w0 * s[0] + w1 * s[1] + w2 * s[2];
+          zb[o] = z; gb[o] = t.g;
+          px[o * 4] = c0 * sh; px[o * 4 + 1] = c1 * sh; px[o * 4 + 2] = c2 * sh; px[o * 4 + 3] = 255;
+        }
+      }
+    }
+    /* 面の境目に線を引いて、図面のように形を読みやすくする */
+    for (var yy = 0; yy < H - 1; yy++) {
+      for (var xx = 0; xx < W - 1; xx++) {
+        var q = yy * W + xx;
+        if (gb[q] !== gb[q + 1] || gb[q] !== gb[q + W]) { px[q * 4] = 27; px[q * 4 + 1] = 37; px[q * 4 + 2] = 48; px[q * 4 + 3] = 215; }
+      }
+    }
+    cv.width = W; cv.height = H; ctx.putImageData(img, 0, 0);
+    var covered = function (e, gap) { var ix = Math.round(e[0]), iy = Math.round(e[1]); return ix >= 0 && iy >= 0 && ix < W && iy < H && zb[iy * W + ix] > e[2] + gap; };
+    label(proj, cw, ch, scale, covered, d, k / scale);
+  }
+
+  function label(proj, cw, ch, scale, covered, d, unit) {
+    var V = views[st.view], o = proj(part.ctr), boxes = [], svg = '';
+    ids.forEach(function (id) {
+      var P = part.pins[id], at = part.pinAt ? part.pinAt(id, P.at, st.on) : P.at, e = proj(at), x = e[0] / scale, y = e[1] / scale;
+      var dx = x - o[0] / scale, dy = y - o[1] / scale, l = Math.hypot(dx, dy) || 1, el = tags[id], w = el.offsetWidth, h = el.offsetHeight, reach = Math.max(46, cw * 0.11);
+      boxes.push({ id: id, hid: covered(e, 1.6), ax: x, ay: y, w: w, h: h, x: x + dx / l * (reach + w / 2), y: y + dy / l * (reach * 0.75 + h / 2) });
+    });
+    for (var n = 0; n < 24; n++) {
+      boxes.forEach(function (a) {
+        boxes.forEach(function (b) {
+          if (a === b) return;
+          var ox = (a.w + b.w) / 2 + 6 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 6 - Math.abs(a.y - b.y);
+          if (ox > 0 && oy > 0) { if (oy < ox) a.y += (a.y <= b.y ? -1 : 1) * oy / 2; else a.x += (a.x <= b.x ? -1 : 1) * ox / 2; }
+        });
+        a.x = Math.min(cw - a.w / 2 - 6, Math.max(a.w / 2 + 6, a.x)); a.y = Math.min(ch - a.h / 2 - 6, Math.max(a.h / 2 + 6, a.y));
+      });
+    }
+    (part.marks || []).forEach(function (m) {
+      var e = proj(m.at);
+      if (vdot(vunit(m.n), d) < 0.35 || covered(e, 0.3)) return;
+      svg += '<text x="' + (e[0] / scale).toFixed(1) + '" y="' + (e[1] / scale).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-family="DM Mono, monospace" font-weight="700" font-size="' + (m.size * unit).toFixed(1) + '" fill="' + (m.col || '#fff') + '">' + m.t + '</text>';
+    });
+    boxes.forEach(function (b) {
+      var c = part.pins[b.id].col, el = tags[b.id], on = st.sel === b.id, near = st.sel && sameNet(part, b.id, st.sel, st.view);
+      el.style.transform = 'translate(' + (b.x - b.w / 2).toFixed(1) + 'px,' + (b.y - b.h / 2).toFixed(1) + 'px)';
+      el.style.color = c; el.style.borderColor = c; el.style.background = on ? c : '#fff'; el.style.opacity = st.sel && !near ? 0.72 : 1; el.style.borderStyle = b.hid ? 'dashed' : 'solid';
+      el.setAttribute('aria-pressed', String(on));
+      if (!b.hid) svg += '<line x1="' + b.ax.toFixed(1) + '" y1="' + b.ay.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="' + c + '"/><circle cx="' + b.ax.toFixed(1) + '" cy="' + b.ay.toFixed(1) + '" r="3.5" fill="' + c + '" stroke="#fff"/>';
+    });
+    over.innerHTML = svg;
+    var g = goal(V), moved = !anim && (Math.abs(Math.sin((st.a - g.a) / 2)) > 0.02 || Math.abs(st.p - g.p) > 0.04);
+    hint.textContent = moved ? '「' + V.label + '」を押すと元の向き' : '横になぞると回ります';
+    if (fast || anim) return;
+    /* 読み上げにも、いまの見え方を伝える */
+    var seen = boxes.filter(function (b) { return !b.hid; }).sort(function (a, b) { return a.ax - b.ax; }).map(function (b) { return part.pins[b.id].name; });
+    cv.setAttribute('aria-label', part.model + 'の立体図、' + V.label + (moved ? '(向きを変えた状態。ボタンを押し直すと戻ります)' : '') + '。見えている足は画面の左から ' + (seen.join('、') || 'なし') + (st.sel ? '。' + part.pins[st.sel].name + 'を強調中' : '') + '。矢印キーで回せます');
+  }
+
+  /* 描画の予約は1か所だけ。切り替え中に選択やリサイズが入っても、動きは最後まで進む */
+  function request() { if (!raf && !dead) raf = requestAnimationFrame(tick); }
+  function tick(now) {
+    raf = 0;
+    if (dead) return;
+    if (anim) {
+      var f = Math.min(1, Math.max(0, (now - anim.t0) / 480)), e = 1 - Math.pow(1 - f, 3);
+      KEYS.forEach(function (k) { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; });
+      if (f >= 1) anim = null;
+    }
+    draw(anim || fast ? 1 : 2);
+    if (anim) request();
+  }
+  /* 動かしている間は軽く、止まったら細かく描く */
+  function paint(moving) {
+    clearTimeout(timer); fast = !!moving; request();
+    if (moving) timer = setTimeout(function () { fast = false; request(); }, 140);
+  }
+  /* 切り替え中に回し始めたら、行き先の姿勢を確定してから回す */
+  function settle() { if (anim) { KEYS.forEach(function (k) { st[k] = anim.to[k]; }); anim = null; } }
+  function view(name) {
+    var v = views[name], to = goal(v), from = {};
+    if (v.from !== undefined && st.view !== name) st.on = v.from;
+    KEYS.forEach(function (k) { from[k] = st[k]; });
+    /* 近い側へ回る */
+    from.a = to.a + Math.atan2(Math.sin(st.a - to.a), Math.cos(st.a - to.a));
+    clearTimeout(timer); fast = false; st.view = name; anim = { t0: performance.now(), from: from, to: to };
+    if (calm) settle();
+    request();
+  }
+  function turn(a, p) { st.a = a; st.p = Math.max(-1.3, Math.min(1.3, p)); paint(true); }
+
+  var drag = null;
+  cv.addEventListener('pointerdown', function (e) {
+    if (drag || !e.isPrimary || e.button) return;
+    settle(); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, a: st.a, p: st.p }; cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    turn(drag.a + (e.clientX - drag.x) * 0.011, e.pointerType === 'mouse' ? drag.p + (e.clientY - drag.y) * 0.009 : st.p);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { cv.addEventListener(n, function (e) { if (drag && e.pointerId === drag.id) drag = null; }); });
+  cv.addEventListener('keydown', function (e) {
+    var m = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] }[e.key];
+    if (!m) return;
+    e.preventDefault(); settle(); turn(st.a + m[0], st.p + m[1]);
+  });
+  ids.forEach(function (id) { tags[id].addEventListener('click', function () { onPick(id); }); });
+  var ro = window.ResizeObserver ? new ResizeObserver(function () { paint(false); }) : null;
+  if (ro) ro.observe(stage);
+  paint(false);
+  return {
+    view: view, select: function (id) { st.sel = id; paint(false); }, current: function () { return st.view; }, focus: function () { cv.focus({ preventScroll: true }); },
+    destroy: function () { dead = true; clearTimeout(timer); cancelAnimationFrame(raf); if (ro) ro.disconnect(); }
+  };
+}
+
+/* 上から、答え -> 立体図 -> 足 -> 確かめ方 -> 折りたたみの詳細 */
+function partHtml(c, part) {
+  var ids = Object.keys(part.pins), fold = function (t, b) { return b ? '<details class="fold"><summary>' + t + '</summary><div class="fold-body">' + b + '</div></details>' : ''; };
+  return '<div class="j3">'
+    + '<div class="detail-head"><h2>' + esc(c.name) + '</h2><span class="dh-en">' + esc(c.en) + '</span></div>'
+    + '<p class="j3-answer">' + part.answer + '<small>' + part.sub + '</small></p>'
+    + '<div class="j3-stage"><canvas tabindex="0" role="img" aria-label="' + esc(part.model) + 'の立体図"></canvas><svg class="j3-lines" aria-hidden="true"></svg>'
+    + ids.map(function (id) { var P = part.pins[id]; return '<button type="button" class="j3-tag" data-pin="' + id + '" aria-pressed="false">' + P.name + (P.use ? '<small>' + P.use + '</small>' : '') + '</button>'; }).join('')
+    + '<span class="j3-hint">横になぞると回ります</span></div>'
+    + '<div class="j3-views n' + part.views.length + '">' + part.views.map(function (v, i) { return '<button type="button" class="j3-btn" data-view="' + v.id + '" aria-pressed="' + (i === 0) + '">' + v.label + '</button>'; }).join('') + '</div>'
+    + '<p class="j3-state" aria-live="polite">' + part.views[0].txt + '</p>'
+    + '<div class="block"><div class="block-label">足と配線(' + part.model + 'の例)</div><div class="j3-pins">'
+    + part.rows.map(function (r) { var P = part.pins[r[0]]; return '<button type="button" class="j3-pin" style="--pc:' + P.col + '" data-sel="' + r[0] + '" aria-pressed="false"><span class="pn">' + r[1] + '<small>' + r[2] + '</small></span><span>' + r[3] + '</span></button>'; }).join('')
+    + '</div>' + (part.note ? '<p class="j3-note">' + part.note + '</p>' : '') + '</div>'
+    + '<div class="check"><div class="block-label">' + (part.checkTitle || 'テスターで確かめる') + '</div>' + part.check + '</div>'
+    + fold('やらかしポイント', '<ul class="list">' + c.gotcha.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>')
+    + (part.more || []).map(function (m) { return fold(m[0], typeof m[1] === 'function' ? m[1]() : m[1]); }).join('')
+    + fold('この図の根拠', '<p>' + part.src + '</p>')
+    + '</div>';
+}
+
+function mountPart(root, part) {
+  var api, sel = '', btns = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }, beep = root.querySelector('.j3-beep'), up = root.querySelector('[data-up]');
+  function press(list, key, val) { list.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(key) === val)); }); }
+  function setView(v) { press(btns('[data-view]'), 'data-view', v); root.querySelector('.j3-state').innerHTML = part.views.filter(function (x) { return x.id === v; })[0].txt; api.view(v); }
+  function setSel(id) {
+    sel = id; press(btns('[data-sel]'), 'data-sel', id); press(btns('[data-probe]'), 'data-probe', id); api.select(id);
+    if (beep) beep.innerHTML = id ? '<b>' + part.pins[id].ja + '</b>に当てると鳴るのは <b>' + part.pins[id].leg + '(' + part.pins[id].name + ')</b>' : 'まだ選んでいません';
+  }
+  function toggle(id) { setSel(sel === id ? '' : id); }
+  api = createPartView(root, part, toggle);
+  btns('[data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
+  btns('[data-sel]').forEach(function (b) { b.addEventListener('click', function () { toggle(b.getAttribute('data-sel')); }); });
+  btns('[data-probe]').forEach(function (b) { b.addEventListener('click', function () { setSel(b.getAttribute('data-probe')); if (api.current() !== 'cut') setView('cut'); }); });
+  if (up) up.addEventListener('click', function () {
+    if (api.current() !== 'cut') setView('cut');
+    root.querySelector('.j3-stage').scrollIntoView({ block: 'center', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); api.focus();
+  });
+  return api.destroy;
+}
 
 /* ステレオ / モノラル 3.5mmプラグの断面マップ */
 function svgJack() {
   return '<svg viewBox="0 0 320 190" role="img" aria-label="3.5mmプラグの断面。Tip Ring Sleeveの位置と役割">'
     + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">ステレオ(3極 TRS)</text>'
     // sleeve handle
-    + '<rect x="188" y="30" width="120" height="26" rx="5" fill="' + C.gnd + '"/>'
+    + '<rect x="188" y="30" width="120" height="26" rx="5" fill="' + K.dark + '"/>'
     // sleeve band
-    + '<rect x="150" y="30" width="34" height="26" fill="' + C.gnd + '"/>'
+    + '<rect x="150" y="30" width="34" height="26" fill="' + K.dark + '"/>'
     // ring band
-    + '<rect x="112" y="30" width="30" height="26" fill="' + C.r + '"/>'
+    + '<rect x="112" y="30" width="30" height="26" fill="' + K.blue + '"/>'
     // tip
-    + '<path d="M112 30 L70 30 L52 43 L70 56 L112 56 Z" fill="' + C.sig + '"/>'
+    + '<path d="M112 30 L70 30 L52 43 L70 56 L112 56 Z" fill="' + K.red + '"/>'
     // gaps
     + '<rect x="142" y="30" width="8" height="26" fill="var(--paper)"/>'
     + '<rect x="104" y="30" width="8" height="26" fill="var(--paper)"/>'
-    + '<text x="70" y="78" font-family="var(--mono)" font-size="12" font-weight="600" fill="' + C.sig + '">Tip</text>'
-    + '<text x="112" y="78" font-family="var(--mono)" font-size="12" font-weight="600" fill="' + C.r + '">Ring</text>'
+    + '<text x="70" y="78" font-family="var(--mono)" font-size="12" font-weight="600" fill="' + K.red + '">Tip</text>'
+    + '<text x="112" y="78" font-family="var(--mono)" font-size="12" font-weight="600" fill="' + K.blue + '">Ring</text>'
     + '<text x="188" y="78" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">Sleeve</text>'
     + '<text x="70" y="93" font-family="var(--jp)" font-size="11" fill="var(--ink-soft)">L(左)</text>'
     + '<text x="112" y="93" font-family="var(--jp)" font-size="11" fill="var(--ink-soft)">R(右)</text>'
     + '<text x="188" y="93" font-family="var(--jp)" font-size="11" fill="var(--ink-soft)">GND</text>'
     // mono row
     + '<text x="10" y="126" font-family="var(--mono)" font-size="10" fill="var(--muted)">モノラル(2極 TS)</text>'
-    + '<rect x="150" y="138" width="158" height="24" rx="5" fill="' + C.gnd + '"/>'
-    + '<path d="M112 138 L70 138 L52 150 L70 162 L112 162 Z" fill="' + C.sig + '"/>'
+    + '<rect x="150" y="138" width="158" height="24" rx="5" fill="' + K.dark + '"/>'
+    + '<path d="M112 138 L70 138 L52 150 L70 162 L112 162 Z" fill="' + K.red + '"/>'
     + '<rect x="142" y="138" width="8" height="24" fill="var(--paper)"/>'
-    + '<text x="70" y="182" font-family="var(--mono)" font-size="12" font-weight="600" fill="' + C.sig + '">Tip = 信号</text>'
+    + '<text x="70" y="182" font-family="var(--mono)" font-size="12" font-weight="600" fill="' + K.red + '">Tip = 信号</text>'
     + '<text x="200" y="182" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">Sleeve = GND</text>'
     + '</svg>';
 }
 
-/* DCジャック(3端子) */
-function svgDcjack() {
-  return '<svg viewBox="0 0 320 108" role="img" aria-label="3端子DCジャックの3つの端子">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">3端子 DCジャック(パネル用)</text>'
-    // body
-    + '<rect x="40" y="34" width="150" height="60" rx="8" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    + '<circle cx="66" cy="64" r="12" fill="none" stroke="var(--muted)" stroke-width="2"/>'
-    + '<circle cx="66" cy="64" r="4" fill="' + C.sig + '"/>'
-    // terminals
-    + '<rect x="196" y="38" width="14" height="14" rx="3" fill="' + C.sig + '"/>'
-    + '<text x="216" y="49" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">センターピン</text>'
-    + '<rect x="196" y="60" width="14" height="14" rx="3" fill="' + C.gnd + '"/>'
-    + '<text x="216" y="71" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">スリーブ</text>'
-    + '<rect x="196" y="82" width="14" height="14" rx="3" fill="' + C.sw + '"/>'
-    + '<text x="216" y="93" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">スイッチ端子</text>'
-    + '</svg>';
-}
+/* =========================================================
+   立体図のデータ。viewsの order は、その向きで画面の左から並ぶ順(テストで検算する)
+   ========================================================= */
+function polyBars(m, o, pts, wdir, w, t, asLug) { for (var i = 0; i < pts.length - 1; i++) (asLug && i === pts.length - 2 ? m.lug : m.bar)(o, pts[i], pts[i + 1], wdir, w, t); }
+function pdf(url, name) { return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + '</a>'; }
+var OTHER = 'ほかの型番は並びが違うことがあります。';
 
-/* タクトスイッチ(4本足) */
-function svgTact() {
-  return '<svg viewBox="0 0 300 132" role="img" aria-label="タクトスイッチの4本足と内部の2ペア">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">タクトスイッチ(上から見た図)</text>'
-    // body
-    + '<rect x="95" y="35" width="110" height="80" rx="10" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    + '<circle cx="150" cy="75" r="20" fill="var(--paper-2)" stroke="var(--rule-soft)"/>'
-    // legs left pair
-    + '<rect x="70" y="45" width="26" height="10" rx="3" fill="' + C.sig + '"/>'
-    + '<rect x="70" y="95" width="26" height="10" rx="3" fill="' + C.sig + '"/>'
-    + '<line x1="72" y1="50" x2="72" y2="100" stroke="' + C.sig + '" stroke-width="2.5"/>'
-    // legs right pair
-    + '<rect x="204" y="45" width="26" height="10" rx="3" fill="' + C.r + '"/>'
-    + '<rect x="204" y="95" width="26" height="10" rx="3" fill="' + C.r + '"/>'
-    + '<line x1="228" y1="50" x2="228" y2="100" stroke="' + C.r + '" stroke-width="2.5"/>'
-    // press bridge
-    + '<line x1="130" y1="75" x2="170" y2="75" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/>'
-    + '<text x="150" y="128" text-anchor="middle" font-family="var(--jp)" font-size="10.5" fill="var(--muted)">同じ色=内部で連結</text>'
-    + '</svg>';
-}
+var PARTS = {
+  jack: {
+    model: 'MJ-073H', ctr: [18, 0, 0],
+    answer: 'MJ-073Hは、いちばん長い足がGND。それを下にして裏から見ると、左がL、右がR。', sub: OTHER + '下の「テスターで確かめる」で調べてください。',
+    pins: {
+      tip: { name: 'Tip', use: 'L(左の音)', ja: '先端', leg: '左の足', col: K.red, at: [18.5, 0, 2.27] },
+      ring: { name: 'Ring', use: 'R(右の音)', ja: '中間の輪', leg: '右の足', col: K.blue, at: [18.5, 0, -2.27] },
+      sleeve: { name: 'Sleeve', use: 'GND', ja: '根元', leg: 'いちばん長い足', col: K.dark, at: [20, -2.27, 0] }
+    },
+    views: [
+      { id: 'back', label: '裏(足の側)', a: 0.36, p: 0.46, c: [10.5, 0, 0], w: 31, order: ['tip', 'sleeve', 'ring'], txt: '長い足を下にすると、左がTip、右がRing。' },
+      { id: 'side', label: '横', a: 1.05, p: 0.32, c: [11.5, 0, 0], w: 37, txt: '長い足(Sleeve)だけが、ほかの2本より後ろへ出ている。' },
+      { id: 'cut', label: '挿した中身', a: 1.35, p: 0.8, c: [7, 0, 0], w: 40, cut: true, show: ['plug', 'cut'], from: 0, on: 1, txt: '同じ色どうしが触れる。Ringの接点は手前、Tipの接点は奥。' }
+    ],
+    move: function (m, p, on) { return [p[0] - (1 - on) * 17, p[1], p[2]]; },
+    mesh: function () {
+      var m = meshKit(), body = { col: RGB.body, clip: true }, red = rgb(K.red), blue = rgb(K.blue), dark = rgb(K.dark);
+      m.lathe(body, [[0, 2.9], [0, 4.4], [0.5, 4.9], [2, 4.9], [2, 3.8]], 40);
+      m.lathe(body, m.thread(2, 6, 4, 0.75).concat([[6, 3.55], [16, 3.55], [16, 0]]), 40);
+      m.lathe({ col: [58, 66, 76], clip: true }, [[4.5, 3.05], [14.6, 3.05], [14.6, 0]], 40);
+      m.hexNut({ col: RGB.metal, clip: true }, 2, 4, 10, 3.7);
+      [1, -1].forEach(function (s) {
+        var cap = function (col, x0, x1, z0, z1, pin) { m.next(); m.quad({ col: col, show: 'cut', pin: pin }, [x0, 0, s * z0], [x1, 0, s * z0], [x1, 0, s * z1], [x0, 0, s * z1], [0, 1, 0]); };
+        cap(RGB.cut, 0.25, 2, 2.9, 4.8); cap(RGB.cut, 2, 6, 3.05, 3.8); cap(RGB.cut, 6, 16, 3.05, 3.55); cap(RGB.cut, 14.6, 16, 0, 3.05); cap(RGB.metal, 2, 4, 3.8, 5); cap(dark, 0, 4.5, 1.8, 2.9, 'sleeve');
+      });
+      polyBars(m, { col: blue, pin: 'ring', part: 'leg' }, [[6.4, 0, -2.5], [7.6, 0, -1.85], [8.8, 0, -2.6], [14, 0, -2.4], [16, 0, -2.27], [20, 0, -2.27]], [0, 1, 0], 1.9, 0.25, true);
+      polyBars(m, { col: red, pin: 'tip', part: 'leg' }, [[9.2, 0, 2.5], [10.4, 0, 1.4], [11.8, 0, 2.6], [14, 0, 2.4], [16, 0, 2.27], [20, 0, 2.27]], [0, 1, 0], 1.9, 0.25, true);
+      polyBars(m, { col: dark, pin: 'sleeve', part: 'leg' }, [[3, -2.75, 0], [14, -2.75, 0], [16, -2.27, 0], [22.5, -2.27, 0]], [0, 0, 1], 2.3, 0.3, true);
+      m.lathe({ col: dark, pin: 'sleeve', clip: true }, [[4.5, 1.8], [0, 1.8], [0, 2.9]], 40);
+      m.lathe({ col: dark, pin: 'sleeve', clip: true }, [[4.5, 2.9], [4.5, 1.8]], 40);
+      var pl = function (col, pin) { return { col: col, pin: pin, show: 'plug', mv: 'plug' }; }, ins = [28, 32, 38];
+      m.lathe(pl(RGB.plug), [[-11, 0], [-11, 3], [-10.5, 3.5], [-0.6, 3.5], [0, 3], [0, 1.75]], 32);
+      m.lathe(pl(dark, 'sleeve'), [[0, 1.75], [5.4, 1.75]], 32); m.lathe(pl(ins), [[5.4, 1.75], [6.1, 1.75]], 32);
+      m.lathe(pl(blue, 'ring'), [[6.1, 1.75], [8.6, 1.75]], 32); m.lathe(pl(ins), [[8.6, 1.75], [9.3, 1.75]], 32);
+      m.lathe(pl(red, 'tip'), [[9.3, 1.75], [9.7, 1.75], [10.5, 1.25], [11.3, 1.75], [12.2, 1.75], [14, 0.4], [14, 0]], 32);
+      return m.tris;
+    },
+    rows: [['tip', 'Tip', '左の足', '<b>左の信号</b><br>モノラル信号1本だけなら、その信号'], ['ring', 'Ring', '右の足', '<b>右の信号</b><br>モノラル信号1本だけなら、つながない'], ['sleeve', 'Sleeve', 'いちばん長い足', '<b>GND</b><br>左右で共通']],
+    note: 'ステレオ出力をモノラルにしたいとき、<b>LとRを直接つながない</b>でください。出力どうしがぶつかり、機器を傷めることがあります。',
+    check: '<p>1. 回路から外したジャックに、<b>絶縁の線が2本あるステレオプラグ(3極)</b>の付いたケーブルを奥まで挿す。<br>2. テスターを導通モードにして、片方をケーブルの反対側のプラグに、もう片方を足に当てる。<br>3. 鳴った足が、その場所の足。<b>2本以上鳴ったら、そこで止めて</b>データシートを確認する。</p>'
+      + '<p><b>プラグのどこに当てる？</b> 押すと、鳴る足が分かります。</p><div class="j3-test"><button type="button" class="j3-btn" data-probe="tip" aria-pressed="false">先端</button><button type="button" class="j3-btn" data-probe="ring" aria-pressed="false">中間の輪</button><button type="button" class="j3-btn" data-probe="sleeve" aria-pressed="false">根元</button></div><p class="j3-beep" aria-live="polite">まだ選んでいません</p><button type="button" class="j3-btn" data-up style="width:100%">図で見る ↑</button>',
+    more: [
+      ['プラグ側の見分け方(ステレオ / モノラル)', function () { return '<div class="diagram">' + svgJack() + '</div><p>モノラルのプラグには独立した輪(Ring)がなく、根元の金属が長くなっています。このタイプのステレオジャックに挿すと、RingとSleeveがつながることがあります。ステレオ出力なら右の出力がGNDへ短絡するので、対応が分からない機器には挿さないでください。足を調べるときも、モノラルのプラグは使いません。</p>'; }],
+      ['寸法', '<table><tbody><tr><th>取付穴</th><td>直径8.2mm(参考寸法)</td></tr><tr><th>パネルの厚み</th><td>2.0mmまで</td></tr><tr><th>ねじ</th><td>M8、ピッチ0.75mm</td></tr><tr><th>ナット</th><td>対辺10mm</td></tr><tr><th>長さ</th><td>本体16mm + 長い足6.5mm</td></tr></tbody></table>']
+    ],
+    src: '形と足の並びは、マル信無線電機の' + pdf('https://akizukidenshi.com/goodsaffix/MJ073H.pdf', 'MJ-073Hの図面(PDF)') + 'に合わせました。長い足がGNDであることは、手元の1個をテスターで測って確かめています。中のバネの曲がり方とプラグの細かい形は模式です。'
+  },
 
-/* 3PDTフットスイッチ(9ピン) */
-function svgFootsw() {
-  var s = '<svg viewBox="0 0 300 162" role="img" aria-label="3PDTフットスイッチの9ラグと中央コモン">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">3PDT(裏から見た9ラグ)</text>';
-  var cols = ['1','2','3'];
-  var rows = [{y:40,label:'上段',fill:C.plain},{y:88,label:'中段',fill:C.sw},{y:136,label:'下段',fill:C.plain}];
-  for (var ri=0; ri<3; ri++) {
-    for (var ci=0; ci<3; ci++) {
-      var x = 90 + ci*60, y = rows[ri].y;
-      s += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + rows[ri].fill + '" stroke="var(--rule-soft)"/>';
-    }
-    s += '<text x="40" y="' + (rows[ri].y + 4) + '" font-family="var(--jp)" font-size="11" fill="var(--ink-soft)">' + rows[ri].label + '</text>';
+  dcjack: {
+    model: 'PJ-005A', ctr: [18, 0, 0],
+    answer: 'PJ-005Aは、スイッチ端子がスリーブとつながっていて、プラグを挿すと離れる。', sub: '足の位置は型番ごとに違います。必ず下の「テスターで確かめる」で調べてください。',
+    pins: {
+      center: { name: 'センター', use: 'プラグの中心', col: K.red, at: [18.6, 0, 3.8] },
+      sleeve: { name: 'スリーブ', use: 'プラグの外側', col: K.dark, at: [18.6, -4, 0] },
+      sw: { name: 'スイッチ', use: '挿すと離れる', col: K.amber, at: [18.6, 0, -4.4] }
+    },
+    net: function (id, v) { return id === 'sw' && v !== 'in' ? 'sleeve' : id; },
+    views: [
+      { id: 'back', label: '裏(足の側)', a: 0.36, p: 0.46, c: [10, 0, -1.5], w: 37, order: ['center', 'sleeve', 'sw'], txt: 'この型番は、スリーブを下にすると左がセンター、右がスイッチ。' },
+      { id: 'out', label: '挿していない', a: 1.35, p: 0.85, c: [11, 0, 0], w: 36, cut: true, show: ['cut'], from: 1, on: 0, txt: '<b>鳴る組み合わせ:</b> スリーブとスイッチ。電池切り替えの配線例では、電池を使う状態。' },
+      { id: 'in', label: '挿した', a: 1.35, p: 0.85, c: [6, 0, 0], w: 44, cut: true, show: ['cut', 'plug'], from: 0, on: 1, txt: '<b>スイッチが離れた。</b> プラグの外側はスリーブ、中心はセンターへ。' }
+    ],
+    move: function (m, p, on) { return m === 'plug' ? [p[0] - (1 - on) * 14, p[1], p[2]] : [p[0], p[1] - 0.7 * on * Math.max(0, Math.min(1, (15 - p[0]) / 4.2)), p[2]]; },
+    mesh: function () {
+      var m = meshKit(), metal = { col: RGB.metal, clip: true }, body = { col: RGB.body, clip: true }, red = rgb(K.red), dark = rgb(K.dark), amber = rgb(K.amber);
+      m.lathe(metal, [[5.7, 2.85], [0, 2.85]].concat(m.thread(0, 5.7, 4, 0.8), [[5.7, 5.4], [8.2, 5.4], [8.2, 4]]), 40);
+      m.lathe(body, [[8.2, 4.9], [15.7, 4.9], [15.7, 0]], 40); m.lathe({ col: [176, 184, 192], clip: true }, [[5.7, 4.3], [15, 4.3], [15, 0]], 40);
+      [1, -1].forEach(function (s) {
+        var cap = function (col, x0, x1, z0, z1) { m.next(); m.quad({ col: col, show: 'cut' }, [x0, 0, s * z0], [x1, 0, s * z0], [x1, 0, s * z1], [x0, 0, s * z1], [0, 1, 0]); };
+        cap(RGB.metal, 0, 5.7, 2.85, 3.8); cap(RGB.metal, 5.7, 8.2, 4.3, 5.4); cap(RGB.cut, 8.2, 15.7, 4.3, 4.9); cap(RGB.cut, 15, 15.7, 0, 4.3);
+      });
+      m.lathe({ col: red, pin: 'center' }, [[2.6, 0], [2.6, 0.7], [3, 1], [15, 1]], 24);
+      polyBars(m, { col: red, pin: 'center', part: 'leg' }, [[14.8, 0, 0.5], [14.8, 0, 3.8]], [0, 1, 0], 2, 0.5); polyBars(m, { col: red, pin: 'center', part: 'leg' }, [[14.8, 0, 3.8], [21.2, 0, 3.8]], [0, 1, 0], 2.8, 0.4, true);
+      polyBars(m, { col: dark, pin: 'sleeve', part: 'leg' }, [[15, -4, 0], [21.2, -4, 0]], [0, 0, 1], 2.8, 0.4, true);
+      polyBars(m, { col: dark, pin: 'sleeve', mv: 'spring' }, [[15, -4, 0], [10, -2.2, 0], [8.8, -2.5, 0]], [0, 0, 1], 2.4, 0.3); m.bar({ col: dark, pin: 'sleeve', mv: 'spring' }, [10, -2.2, -1.2], [10, -2.2, -3.7], [1, 0, 0], 1.6, 0.3);
+      polyBars(m, { col: amber, pin: 'sw', part: 'leg' }, [[14.8, 0, -4.4], [21.2, 0, -4.4]], [0, 1, 0], 2.8, 0.4, true); polyBars(m, { col: amber, pin: 'sw' }, [[15, -1.4, -4], [12, -1.4, -3.6], [10, -1.9, -3.2], [9.2, -1.7, -3.2]], [0, 0, 1], 1.1, 0.3);
+      var pl = function (col, pin) { return { col: col, pin: pin, show: 'plug', mv: 'plug', clip: true }; };
+      m.lathe(pl(RGB.plug), [[-11, 0], [-11, 3.8], [-10.4, 4.5], [-0.6, 4.5], [0, 4], [0, 2.75]], 32);
+      m.lathe(pl(dark, 'sleeve'), [[0, 2.75], [10.1, 2.75], [10.1, 2.2], [0, 2.2]], 32); m.lathe(pl(red, 'center'), [[10.1, 2.2], [10.1, 1.08], [0, 1.08]], 32);
+      [1, -1].forEach(function (s) { m.next(); m.quad(pl(dark, 'sleeve'), [0, 0, s * 2.2], [10.1, 0, s * 2.2], [10.1, 0, s * 2.75], [0, 0, s * 2.75], [0, 1, 0]); m.next(); m.quad(pl(red, 'center'), [0, 0, s * 1.08], [10.1, 0, s * 1.08], [10.1, 0, s * 1.5], [0, 0, s * 1.5], [0, 1, 0]); m.next(); m.quad(pl([28, 32, 38]), [0, 0, s * 1.5], [10.1, 0, s * 1.5], [10.1, 0, s * 2.2], [0, 0, s * 2.2], [0, 1, 0]); });
+      m.next(); m.quad(pl(RGB.plug), [-11, 0, -4.4], [0, 0, -4.4], [0, 0, 4.4], [-11, 0, 4.4], [0, 1, 0]);
+      return m.tris;
+    },
+    rows: [['center', 'センター', 'プラグの中心', '<b>プラスかマイナスかは、機器とアダプターで決まる</b>'], ['sleeve', 'スリーブ', 'プラグの外側', '<b>センターと反対の極</b>'], ['sw', 'スイッチ', '挿すと離れる', '電池との切り替えに使う。<b>使わないなら、つながない</b>']],
+    note: '<b>機器とアダプター、両方の極性表示を先に見てください。</b>逆につなぐと機器を壊すことがあります。ギター用エフェクターはセンターマイナスが多めですが、思い込みで決めないでください。',
+    check: '<p>1. アダプターを抜き、回路からも外したジャックで、何も挿さずに導通モードで調べる。<br>2. <b>鳴る2本</b>がスリーブとスイッチ。残りの1本がセンター。<br>3. <b>電源につながっていないプラグ</b>を挿す。プラグの外側と鳴る方がスリーブ、鳴らなくなった方がスイッチ。</p><p><b>アダプターの電圧と極性:</b> テスターを直流電圧(DC V)、表示電圧より大きいレンジにして、赤をプラグの中心、黒を外側に当てる。プラスの値ならセンタープラス、マイナスの値ならセンターマイナス。<b>棒の先で中心と外側を同時に触らない</b>でください。短絡します。</p>',
+    more: [['電池とアダプターの切り替え', '<p><b>センタープラスの場合:</b> スリーブを回路のマイナスへ、電池のマイナスをスイッチへつなぐ。電池のプラスとセンターは、どちらも回路のプラスへ。プラグを挿すとスイッチが離れ、電池のマイナスが切れます。</p><p><b>センターマイナスの場合:</b> プラスとマイナスが入れ替わります。スリーブを回路のプラスへ、電池のプラスをスイッチへ。電池のマイナスとセンターは、どちらも回路のマイナスへつなぎます。</p><p>電池とアダプターの電圧が違うときや、充電できる電池を使うときは、この切り替えだけで済ませず回路図を確認してください。</p>']],
+    src: '形と足の位置は、Same Skyの' + pdf('https://www.sameskydevices.com/product/resource/pj-005a.pdf', 'PJ-005Aの図面(PDF)') + 'に合わせました。中心のピンは図面で2.0mm、相手のプラグの外径は5.5mmです。中のバネの形は、つながりと離れ方を見せるための模式です。'
+  },
+
+  tact: {
+    model: 'B3F-1000', ctr: [0, -2, 0],
+    answer: '図で同じ色の2本は、最初からつながっている。', sub: '本体をはさんで向かい合う2本が同じ色です。使うのは<b>色の違う足を1本ずつ</b>。迷ったら、対角の2本を選びます。',
+    pins: {
+      a1: { name: 'A', use: '', col: K.red, at: [2.25, -1.8, 3.3] }, a2: { name: 'A', use: '', col: K.red, at: [2.25, -1.8, -3.3] },
+      b1: { name: 'B', use: '', col: K.blue, at: [-2.25, -1.8, 3.3] }, b2: { name: 'B', use: '', col: K.blue, at: [-2.25, -1.8, -3.3] }
+    },
+    net: function (id, v) { return v === 'on' ? 'all' : id.charAt(0); },
+    views: [
+      { id: 'top', label: '外から', a: 0.42, p: 0.78, c: [0, 0, 0], w: 17, order: ['a1', 'a2'], txt: '足は左右に2本ずつ。<b>左右で向かい合う2本</b>が同じ色。' },
+      { id: 'off', label: '押していない', a: 0.42, p: 0.78, c: [0, 0, 0], w: 17, hide: ['shell'], on: 0, txt: '<b>AとBは離れている。</b> 鳴るのはAどうし、Bどうしだけ。' },
+      { id: 'on', label: '押した', a: 0.42, p: 0.78, c: [0, 0, 0], w: 17, hide: ['shell'], from: 0, on: 1, txt: '<b>AとBがつながった。</b> 4本すべてが鳴る。' }
+    ],
+    move: function (m, p, on) { return [p[0], p[1] - on * 0.8, p[2]]; },
+    mesh: function () {
+      var m = meshKit();
+      m.box({ col: RGB.black }, -3, 3, 0, 0.7, -3, 3); m.box({ col: RGB.black, part: 'shell' }, -3, 3, 0.7, 2.9, -3, 3); m.box({ col: RGB.metal, part: 'shell' }, -3, 3, 2.9, 3.4, -3, 3);
+      m.lathe({ col: [70, 80, 92], mv: 'press' }, [[2.3, 0], [2.3, 1.75], [4.6, 1.75], [4.6, 0]], 32, m.alongY(0, 0));
+      m.bar({ col: [214, 160, 40], mv: 'press' }, [-2.9, 1.95, 0], [2.9, 1.95, 0], [0, 0, 1], 1.1, 0.25);
+      [['a', 2.25, K.red], ['b', -2.25, K.blue]].forEach(function (q) {
+        m.bar({ col: rgb(q[2]), pin: q[0] + '1' }, [q[1], 0.9, -3], [q[1], 0.9, 3], [1, 0, 0], 1, 0.4);
+        [1, -1].forEach(function (s) { polyBars(m, { col: rgb(q[2]), pin: q[0] + (s > 0 ? 1 : 2), part: 'leg' }, [[q[1], 0.9, s * 2.9], [q[1], 0.6, s * 3.7], [q[1], -1.2, s * 3.25], [q[1], -3.5, s * 3.25]], [1, 0, 0], 0.7, 0.3); });
+      });
+      return m.tris;
+    },
+    rows: [['a1', 'A', '赤の2本', '本体の中で<b>最初からつながっている</b>'], ['b1', 'B', '青の2本', '本体の中で<b>最初からつながっている</b>']],
+    note: '配線は、<b>Aから1本、Bから1本</b>。押したときだけ、その2本がつながります。',
+    check: '<p>1. 回路から外し、導通モードで2本を選んで当てる。<br>2. <b>押していないのに鳴る2本</b>は同じ色。この組み合わせは使わない。<br>3. <b>押したときだけ鳴る2本</b>を配線に使う。</p>',
+    src: '形とつながり方は、オムロンの' + pdf('https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf', 'B3Fの資料(PDF)') + 'の6×6mm標準形に合わせました。足の間隔は6.5mmと4.5mmで、<b>6.5mm離れて向かい合う2本</b>がつながっています。中の接点の形は模式です。'
+  },
+
+  footsw: {
+    model: 'SF17020F(アルファ)', ctr: [2, 0, 1.5],
+    answer: '9本は「3本で1組」が3つ。どの組も、まん中の足が共通(COM)。', sub: '<b>縦に1組か、横に1組かは品物で確かめてください。</b>図は1組を縦に並べた例です。',
+    pins: {
+      up: { name: '上段', use: '切り替え先', col: K.blue, at: [3, 4.8, -5.3] }, com: { name: '中段', use: '共通(COM)', col: K.amber, at: [3, 0, -5.3] }, dn: { name: '下段', use: '切り替え先', col: K.red, at: [3, -4.8, -5.3] }
+    },
+    net: function (id, v) { return id === 'com' ? (v === 'b' ? 'up' : v === 'a' ? 'dn' : 'com') : id; },
+    views: [
+      { id: 'back', label: '裏(足の側)', a: 0.62, p: 0.35, c: [-12, 0, -7], w: 60, txt: '<b>この図では</b>、縦の3本を1組として描いています。中段は、いつも上下のどちらかとつながっています。' },
+      { id: 'a', label: '踏む前', a: 0.3, p: 0.2, c: [0, 0, -4], w: 42, show: ['link'], on: 0, txt: '<b>つながりの例:</b> 中段と下段。' },
+      { id: 'b', label: '踏んだ後', a: 0.3, p: 0.2, c: [0, 0, -4], w: 42, show: ['link'], from: 0, on: 1, txt: '<b>つながりの例:</b> 中段と上段。もう一度踏むと戻る。' }
+    ],
+    move: function (m, p, on) { return m === 'link' ? [p[0], p[1] + on * 4.8, p[2]] : p; },
+    mesh: function () {
+      var m = meshKit();
+      m.box({ col: RGB.black }, -15.5, 0, -8.5, 8.5, -9.8, 9.8); m.lathe({ col: RGB.metal }, m.thread(-27, -15.5, 6, 0.9), 40);
+      m.lathe({ col: RGB.metal }, [[-37, 0], [-37, 4.6], [-36.5, 5], [-32, 5], [-32, 4], [-27, 4], [-27, 5.7]], 40);
+      [5.3, 0, -5.3].forEach(function (z) {
+        [['up', 4.8, K.blue], ['com', 0, K.amber], ['dn', -4.8, K.red]].forEach(function (q) { m.lug({ col: rgb(q[2]), pin: q[0], part: 'leg' }, [-0.2, q[1], z], [3.4, q[1], z], [0, 1, 1], 1.7, 0.8); });
+        m.bar({ col: [214, 160, 40], show: 'link', mv: 'link' }, [0.35, -4.8, z], [0.35, 0, z], [0, 0, 1], 2.6, 0.5);
+      });
+      return m.tris;
+    },
+    rows: [['com', '中段', '3組とも共通', '<b>COM</b><br>踏むたびに、上段か下段へつながる'], ['up', '上段', '切り替え先', '中段とつながるか、離れる'], ['dn', '下段', '切り替え先', '上段がつながっているとき、離れる']],
+    note: 'エフェクターのトゥルーバイパスでは、2組を音の切り替え、残り1組をLEDに使うのが定番です。配線図は<b>裏から見た図か、表から見た図か</b>を先に合わせてください。',
+    check: '<p>1. 回路から外し、導通モードの片方を<b>9本のまん中の1本</b>に当てる。この足は、縦でも横でも必ず共通。<br>2. もう片方を上下左右の4本に当て、鳴った足に印を付ける。<br>3. 踏んで切り替え、もう一度。<b>鳴った2本を結ぶ向き</b>が、1組の向き。<br>4. 残りの2組も、同じように確かめてから配線する。</p>',
+    src: '外形、足の間隔、まん中が共通(C)であることは、アルファの' + pdf('https://media.tubetown.net/info/datenblaetter/schalter/xsw05.pdf', 'SF17020F-0302-21R-Lの図面(PDF)') + 'に合わせました。図面だけでは1組が縦か横かを断定できないため、足の平らな面を斜めに描き、向きの目印にならないようにしています。踏む前と後にどちらへつながるかも、品物で変わります。'
+  },
+
+  pot: {
+    model: 'RV16YN', ctr: [-1, 0, 0],
+    answer: '軸を手前、足を下にすると、左から1、2、3。まん中の2が動く。', sub: '<b>はんだ付けで裏から見ると、左右が逆</b>になります。',
+    pins: {
+      p1: { name: '1', use: '端', col: K.dark, at: [-1, -11, 5.9] }, p2: { name: '2', use: 'ワイパー', col: K.blue, at: [-1, -11.6, 0] }, p3: { name: '3', use: '端', col: K.red, at: [-1, -11, -5.9] }
+    },
+    views: [
+      { id: 'front', label: '軸の側', a: 0.3, p: 0.22, c: [0, -4, 0], w: 46, on: 0.5, order: ['p1', 'p2', 'p3'], txt: '左から <b>1、2、3</b>。' },
+      { id: 'rear', label: '裏の側', a: 3.44, p: 0.22, c: [0, -4, 0], w: 46, on: 0.5, order: ['p3', 'p2', 'p1'], txt: '裏からは <b>3、2、1</b>。番号ごと逆になる。' },
+      { id: 'ccw', label: '左いっぱい', a: 0.2, p: 0.15, c: [0, -4, 0], w: 44, hide: ['shell'], on: 0, txt: '左へ回し切ると、<b>2は1のとなり</b>。1と2の間の抵抗がほぼ0になる。' },
+      { id: 'cw', label: '右いっぱい', a: 0.2, p: 0.15, c: [0, -4, 0], w: 44, hide: ['shell'], on: 1, txt: '右へ回し切ると、<b>2は3のとなり</b>。2と3の間の抵抗がほぼ0になる。' }
+    ],
+    move: function (m, p, on) { var t = -(on - 0.5) * 220 * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; },
+    mesh: function () {
+      var m = meshKit(), T = function (x, u, v) { return [x, u, v]; }, sh = { col: RGB.metal, part: 'shell' };
+      m.lathe({ col: RGB.metal }, [[-8.9, 0], [-8.9, 8], [-8.5, 8.4], [-2.4, 8.4]], 48); m.lathe({ col: RGB.cream }, [[-2.4, 8.4], [-2.4, 0]], 48);
+      m.lathe(sh, [[-2.4, 8.4], [0, 8.4], [0, 3]], 48); m.lathe(sh, m.thread(0, 6, 3, 0.75), 32); m.hexNut(sh, 1.2, 3.2, 10, 2.9);
+      m.lathe({ col: RGB.metal, mv: 'turn' }, [[-2.4, 1.6], [15, 1.6], [15, 0]], 28); m.bar({ col: [40, 46, 54], mv: 'turn' }, [15.02, -1.5, 0], [15.02, 1.5, 0], [0, 0, 1], 0.8, 0.1);
+      var a = 110 * Math.PI / 180; m.next();
+      for (var i = 0; i < 40; i++) { var t0 = -a + 2 * a * i / 40, t1 = -a + 2 * a * (i + 1) / 40, P = function (r, t) { return [-2.1, r * Math.cos(t), -r * Math.sin(t)]; }; m.quad({ col: [52, 58, 66] }, P(4.8, t0), P(6.8, t0), P(6.8, t1), P(4.8, t1), [1, 0, 0]); }
+      m.bar({ col: rgb(K.blue), pin: 'p2', mv: 'turn' }, [-1.7, 1.5, 0], [-1.7, 6.6, 0], [0, 0, 1], 1.1, 0.3); m.lathe({ col: rgb(K.blue), pin: 'p2' }, [[-2, 1.7], [-2, 2.4], [-1.6, 2.4], [-1.6, 1.7]], 28);
+      var e = [5.8 * Math.cos(a), 5.8 * Math.sin(a)];
+      polyBars(m, { col: rgb(K.dark), pin: 'p1', part: 'leg' }, [[-1.9, e[0], e[1]], [-1.4, -6, 4.2], [-1.2, -8.4, 4.5], [-1, -11.6, 6.3]], [0, 0.45, 0.9], 1.6, 0.4, true);
+      polyBars(m, { col: rgb(K.red), pin: 'p3', part: 'leg' }, [[-1.9, e[0], -e[1]], [-1.4, -6, -4.2], [-1.2, -8.4, -4.5], [-1, -11.6, -6.3]], [0, 0.45, -0.9], 1.6, 0.4, true);
+      polyBars(m, { col: rgb(K.blue), pin: 'p2', part: 'leg' }, [[-1.2, -2, 0], [-1.2, -8.4, 0], [-1, -12.7, 0]], [0, 0, 1], 1.6, 0.4, true);
+      return m.tris;
+    },
+    rows: [['p1', '1', '端', '音量なら<b>GND</b>'], ['p2', '2', 'まん中', '音量なら<b>出力</b>。ここだけ動く'], ['p3', '3', '端', '音量なら<b>入力</b>']],
+    note: 'この音量のつなぎ方だと、<b>右へ回すほど大きく</b>なります。1と3を入れ替えると、回す向きが逆になります。',
+    check: '<p>1. 回路から外し、抵抗を測るモードにする。<br>2. <b>回しても値が変わらない2本</b>が、両端の1と3。残りが2。<br>3. 左へ回し切ったとき、<b>2との間がほぼ0になる方</b>が1。</p>',
+    more: [['抵抗の値を変えるだけのとき', '<p>2と、どちらかの端の2本を使います。余った端は2とつないでおくと、接触が一瞬切れても抵抗が無限大になりません。電源とGNDの間に直接入れると、回し切ったときに短絡するので、固定抵抗を直列に入れてください。</p>'], ['AカーブとBカーブ', '<p>Bは回した角度に比例して変わり、Aは音量向けの曲線で変わります。このメーカーではA、B、Cの文字が型番に入ります。<b>海外製品では文字の意味が違うことがある</b>ので、データシートで確認してください。</p>']],
+    src: '形、足の番号、回す向きとの関係は、東京コスモス電機の' + pdf('https://docs.rs-online.com/65cd/A700000009326798.pdf', 'RV16シリーズの資料(PDF)') + 'に合わせました。中の抵抗体とワイパーの形は模式です。'
+  },
+
+  toggle: {
+    model: 'M2012(NKK)', ctr: [0, -8, 0],
+    answer: 'まん中が共通。レバーを倒すと、その反対側の足につながる。', sub: '右へ倒すと左の足、左へ倒すと右の足。3端子(SPDT)の代表例です。',
+    pins: {
+      t1: { name: '左の足', use: '切り替え先', col: K.red, at: [0, -12, 4.7] }, com: { name: 'まん中', use: '共通(COM)', col: K.amber, at: [0, -12, 0] }, t3: { name: '右の足', use: '切り替え先', col: K.blue, at: [0, -12, -4.7] }
+    },
+    net: function (id, v) { return id === 'com' ? (v === 'left' ? 't3' : v === 'right' ? 't1' : 'com') : id; },
+    views: [
+      { id: 'out', label: '外から', a: 0.45, p: 0.25, c: [0, 1.5, 0], w: 57, on: 0, order: ['t1', 'com', 't3'], txt: '3本のうち、<b>まん中が共通</b>。' },
+      { id: 'left', label: '左へ倒す', a: 0.2, p: 0.12, c: [0, 1.5, 0], w: 55, hide: ['shell'], on: 0, txt: '<b>まん中と右の足</b>がつながる。' },
+      { id: 'right', label: '右へ倒す', a: 0.2, p: 0.12, c: [0, 1.5, 0], w: 55, hide: ['shell'], on: 1, txt: '<b>まん中と左の足</b>がつながる。' }
+    ],
+    move: function (m, p, on) { var t = (0.5 - on) * 25 * Math.PI / 180 * (m === 'rock' ? 1.55 : 1), y0 = m === 'rock' ? -6.1 : 0, c = Math.cos(t), s = Math.sin(t), y = p[1] - y0; return m === 'rock' ? [p[0], y0 + y * c - p[2] * s * -1, p[2] * c - y * s * -1] : [p[0], y0 + y * c - p[2] * s, p[2] * c + y * s]; },
+    mesh: function () {
+      var m = meshKit(), T = m.alongY(0, 0), sh = { col: RGB.black, part: 'shell' };
+      m.box(sh, -3.95, 3.95, -9.4, 0, -6.5, 6.5); m.box({ col: RGB.black }, -3.95, 3.95, -9.4, -8.9, -6.5, 6.5); m.box({ col: RGB.black }, -3.95, -3.5, -8.9, 0, -6.5, 6.5);
+      m.lathe({ col: RGB.metal, part: 'shell' }, m.thread(0, 8.9, 3.15, 0.8).concat([[8.9, 1.5]]), 32, T);
+      m.lathe({ col: RGB.metal, mv: 'lever' }, [[-4.6, 0], [-4.6, 0.9], [0, 1.1], [18.4, 1.5], [19.2, 1.1], [19.4, 0]], 24, T);
+      m.bar({ col: [214, 160, 40], mv: 'rock' }, [0, -6.1, 5.6], [0, -6.1, -5.6], [1, 0, 0], 2.6, 0.5);
+      [['t1', 4.7, K.red, -7.75], ['com', 0, K.amber, -6.35], ['t3', -4.7, K.blue, -7.75]].forEach(function (q) { m.lug({ col: rgb(q[2]), pin: q[0], part: 'leg' }, [0, q[3], q[1]], [0, -13.9, q[1]], [1, 0, 0], 2, 0.8); });
+      return m.tris;
+    },
+    rows: [['com', 'まん中', '共通(COM)', '切り替えたい線をここへ'], ['t1', '左の足', '切り替え先', 'レバーを<b>右</b>へ倒すとつながる'], ['t3', '右の足', '切り替え先', 'レバーを<b>左</b>へ倒すとつながる']],
+    note: 'ただのON/OFFにするなら、<b>まん中と、どちらか1本</b>だけを使います。',
+    check: '<p>1. 回路から外し、導通モードの片方をまん中に当てる。<br>2. レバーを倒して、左右どちらの足が鳴るか調べる。<br>3. 反対へ倒し、<b>鳴る足が入れ替われば</b>、まん中が共通。</p>',
+    more: [['端子の数と種類', '<table><tbody><tr><th>2端子</th><td>SPST。つなぐか切るか</td></tr><tr><th>3端子</th><td>SPDT。1つの線を2方向へ切り替え</td></tr><tr><th>6端子</th><td>DPDT。3端子の切り替えが2組。同時に動く</td></tr></tbody></table><p>中立(どこにもつながらない位置)のある品物もあります。レバーが3か所で止まるなら、まん中の位置も調べてください。</p>']],
+    src: '寸法と、レバーの向きによるつながり方は、NKKスイッチズの' + pdf('https://www.farnell.com/datasheets/3795625.pdf', 'Mシリーズの資料(PDF)') + 'に合わせました。中の接点の形は模式です。'
+  },
+
+  ecap: {
+    model: 'リード形の電解コンデンサ', ctr: [0, -3, 0],
+    answer: '長い足がプラス。帯のある側がマイナス。', sub: '足を切った後は、<b>帯だけが目印</b>になります。',
+    pins: { plus: { name: '＋', use: '帯の反対側', col: K.red, at: [0, -3.2, 1.75] }, minus: { name: '−', use: '帯の側', col: K.dark, at: [0, -3.2, -1.75] } },
+    views: [
+      { id: 'side', label: '新品', a: -0.85, p: 0.18, c: [0, -0.5, 0], w: 43, on: 0, order: ['plus', 'minus'], txt: '<b>長い足がプラス</b>、帯の側がマイナス。' },
+      { id: 'cut', label: '足を切った後', a: -0.85, p: 0.18, c: [0, 3, 0], w: 30, from: 0, on: 1, order: ['plus', 'minus'], txt: '長さでは分からない。<b>帯の側がマイナス</b>。' },
+      { id: 'under', label: '足の側から', a: -0.25, p: -1.05, c: [0, 1, 0], w: 28, on: 0, txt: '裏返すと左右を間違えやすい。<b>帯の位置</b>で合わせる。' }
+    ],
+    move: function (m, p, on) { return [p[0], p[1] < -1 ? Math.max(p[1], -13 + on * 9) : p[1], p[2]]; },
+    pinAt: function (id, at, on) { return at; },
+    marks: [{ t: '−', at: [0, 8.6, -4.05], n: [0, 0, -1], size: 2 }, { t: '−', at: [0, 4, -4.05], n: [0, 0, -1], size: 2 }],
+    mesh: function () {
+      var m = meshKit(), T = m.alongY(0, 0), w = 0.5, s = -Math.PI / 2;
+      m.lathe({ col: [44, 78, 112] }, [[0, 3.4], [0.3, 4], [1, 3.8], [1.6, 4], [11.2, 4], [11.5, 3.6]], 44, T, s + w, s + 2 * Math.PI - w);
+      m.lathe({ col: rgb(K.dark), pin: 'minus' }, [[0, 3.4], [0.3, 4], [1, 3.8], [1.6, 4], [11.2, 4], [11.5, 3.6]], 10, T, s - w, s + w);
+      m.lathe({ col: RGB.metal }, [[11.5, 3.6], [11.4, 0]], 44, T); m.lathe({ col: [50, 56, 64] }, [[0.05, 0], [0.05, 3.4]], 44, T);
+      m.lathe({ col: rgb(K.red), pin: 'plus', part: 'leg', mv: 'trim' }, [[0.1, 0.3], [-13, 0.3], [-13, 0]], 14, m.alongY(0, 1.75));
+      m.lathe({ col: rgb(K.dark), pin: 'minus', part: 'leg', mv: 'trim' }, [[0.1, 0.3], [-9, 0.3], [-9, 0]], 14, m.alongY(0, -1.75));
+      return m.tris;
+    },
+    rows: [['plus', '＋', '長い足', '電圧の<b>高い側</b>へ'], ['minus', '−', '帯の側', '電圧の<b>低い側</b>へ。GNDにつなぐことが多い']],
+    note: '<b>逆向きと、耐圧を超える電圧は危険</b>です。熱を持ち、破裂することがあります。通電前に帯の向きをもう一度見てください。',
+    checkTitle: '目で確かめる', check: '<p>1. 本体の横にある<b>帯</b>を探す。帯に近い足がマイナス。<br>2. 本体に書かれた電圧(V)が、<b>このコンデンサの両端にかかる最大の電圧</b>より高いか見る。電源の揺れの山も含めて考える。<br>3. 帯がないときは、向きのない両極性タイプ(BP、NPなど)か、データシートで確認する。</p><p><b>使った後は電気が残っていることがあります。</b>まず<b>電池やアダプターを外します</b>。足どうしを直接ショートさせず、電圧と容量に合った抵抗を通して放電し、残りの電圧をテスターの直流電圧で測ってから触ってください。家庭用コンセントの電気が入る機器や、方法が分からない機器には触らないでください。</p>',
+    more: [['基板用の平たいタイプ(表面実装)', '<p>アルミの円筒を基板に直接付けるタイプは、上の面の黒い印の側がマイナスです。<b>タンタルコンデンサは逆で、帯の側がプラス</b>の品物が多いので、混同しないでください。</p>']],
+    src: '足の長さと極性は、ルビコンの' + pdf('https://www.rubycon.co.jp/wp-content/uploads/catalog-aluminum/PK.pdf', 'PKシリーズの資料(PDF)') + 'に合わせました。長い足がプラスで、長さの差は4mm以上です。図は直径8mmの例で、足を実物より短く描いています。帯のデザインは品物によって違います。'
+  },
+
+  led: {
+    model: '5mmの砲弾型LED', ctr: [0, -3, 0],
+    answer: '長い足がプラス。ふちが平らな側がマイナス。', sub: '必ず<b>抵抗を直列</b>に入れて使います。',
+    pins: { an: { name: '＋', use: 'アノード', col: K.red, at: [0, -3.2, 1.27] }, ca: { name: '−', use: 'カソード', col: K.dark, at: [0, -3.2, -1.27] } },
+    views: [
+      { id: 'side', label: '新品', a: -0.45, p: 0.3, c: [0, -0.5, 0], w: 32, on: 0, order: ['an', 'ca'], txt: '<b>長い足がプラス</b>、短い足がマイナス。' },
+      { id: 'cut', label: '足を切った後', a: -0.6, p: 0.55, c: [0, 2, 0], w: 24, from: 0, on: 1, order: ['an', 'ca'], txt: '根元のふちに触る。<b>平らな側がマイナス</b>。' },
+      { id: 'in', label: '中を見る', a: -0.12, p: 0.12, c: [0, 2, 0], w: 24, hide: ['lens'], on: 1, order: ['an', 'ca'], txt: '金属の大きい方がマイナスのことが多い。<b>逆の品物もある</b>ので参考まで。' }
+    ],
+    move: function (m, p, on) { return [p[0], p[1] < -1 ? Math.max(p[1], -11 + on * 7) : p[1], p[2]]; },
+    mesh: function () {
+      var m = meshKit(), T = m.alongY(0, 0), lens = { col: [226, 92, 84], part: 'lens' }, prof = [[1, 2.5], [6.2, 2.5]], pts = [], i;
+      for (i = 1; i <= 8; i++) prof.push([6.2 + 2.5 * Math.sin(Math.PI / 16 * i), 2.5 * Math.cos(Math.PI / 16 * i)]);
+      var n0 = m.tris.length; m.lathe(lens, prof, 40, T); var g = m.tris[n0].g; for (i = n0; i < m.tris.length; i++) m.tris[i].g = g;
+      for (i = 0; i <= 40; i++) { var t = -Math.PI / 2 + 0.53 + (2 * Math.PI - 1.06) * i / 40; pts.push([2.9 * Math.cos(t), 2.9 * Math.sin(t)]); }
+      m.prism({ col: [206, 76, 70] }, pts, 0, 1, true);
+      m.box({ col: rgb(K.red), pin: 'an' }, -0.3, 0.3, 1, 5.2, 0.75, 1.5); m.box({ col: rgb(K.dark), pin: 'ca' }, -0.3, 0.3, 1, 4.4, -1.6, -0.9); m.prism({ col: rgb(K.dark), pin: 'ca' }, [[-0.4, -1.7], [0.4, -1.7], [0.4, 0.4], [-0.4, 0.4]], 4.4, 5.4);
+      m.box({ col: rgb(K.red), pin: 'an', part: 'leg', mv: 'trim' }, -0.25, 0.25, -11, 0, 1.02, 1.52); m.box({ col: rgb(K.dark), pin: 'ca', part: 'leg', mv: 'trim' }, -0.25, 0.25, -8.5, 0, -1.52, -1.02);
+      return m.tris;
+    },
+    rows: [['an', '＋', '長い足', '<b>アノード</b><br>電源のプラス側へ'], ['ca', '−', '短い足、平らな側', '<b>カソード</b><br>GND側へ']],
+    note: '抵抗はプラス側とマイナス側の<b>どちらに入れても同じ</b>です。値は<a href="../bench/">工房の電卓</a>で計算できます。',
+    check: '<p>1. 回路から外し、テスターを<b>ダイオードモード</b>にする。<br>2. 赤い棒と黒い棒を足に当てる。<b>うっすら光ったとき、赤い棒の側がプラス</b>。<br>3. 光らなければ棒を入れ替える。青や白は、テスターの電圧が足りず光らないことがある。</p>',
+    src: '足の長さ、アノードとカソード、平らなふちは、OptoSupplyの' + pdf('https://akizukidenshi.com/goodsaffix/OSDR5113A.pdf', 'OSDR5113Aの資料(PDF)') + 'に合わせました。足は実物より短く描いています。ごくまれに足の長さや平らな側が一般と逆の品物があるので、大事な回路ではテスターで確かめてください。'
+  },
+
+  diode: {
+    model: '1N4007', ctr: [0, 3, 0],
+    answer: '帯のある側がカソード。電流は、帯へ向かって流れる。', sub: '帯のない側から入り、帯のある側から出ます。',
+    pins: { an: { name: 'アノード', use: '帯のない側', col: K.red, at: [0, 0, 6] }, ca: { name: 'カソード', use: '帯の側', col: K.dark, at: [0, 0, -6] } },
+    views: [
+      { id: 'side', label: '横から', a: 0.35, p: 0.4, c: [0, 0, 0], w: 27, order: ['an', 'ca'], txt: '図では右に<b>帯</b>。右の足がカソード。' },
+      { id: 'flow', label: '流れる向き', a: 0.35, p: 0.4, c: [0, 0, 0], w: 27, show: ['ok'], from: 0, on: 1, order: ['an', 'ca'], txt: '<b>流れる:</b> アノードからカソードへ。' },
+      { id: 'stop', label: '逆向き', a: 0.35, p: 0.4, c: [0, 0, 0], w: 27, show: ['ng'], from: 0, on: 1, order: ['an', 'ca'], txt: '<b>止まる:</b> カソードからは入れない。耐圧を超えると壊れる。' }
+    ],
+    move: function (m, p, on) { return m === 'ok' ? [p[0], p[1], p[2] + (1 - on) * 5] : [p[0], p[1], p[2] - (1 - on) * 5]; },
+    mesh: function () {
+      var m = meshKit(), T = function (x, u, v) { return [u, v, -x]; }, arrow = function (show, col, z0, z1) {
+        var d = z1 > z0 ? 1 : -1, o = { col: col, show: show, mv: show }; m.bar(o, [0, 3.2, z0], [0, 3.2, z1 - d * 1.6], [1, 0, 0], 0.9, 0.5);
+        m.next(); var y = [2.95, 3.45]; y.forEach(function (h, i) { m.tri(o, [-1.2, h, z1 - d * 1.6], [1.2, h, z1 - d * 1.6], [0, h, z1], [0, i ? 1 : -1, 0]); });
+        m.quad(o, [-1.2, y[0], z1 - d * 1.6], [0, y[0], z1], [0, y[1], z1], [-1.2, y[1], z1 - d * 1.6], [-1, 0, d * 0.7]); m.quad(o, [1.2, y[0], z1 - d * 1.6], [0, y[0], z1], [0, y[1], z1], [1.2, y[1], z1 - d * 1.6], [1, 0, d * 0.7]);
+      };
+      m.lathe({ col: RGB.black }, [[-2.6, 0], [-2.6, 1.2], [-2.45, 1.35], [1.2, 1.35]], 36, T); m.lathe({ col: [214, 219, 224] }, [[1.2, 1.36], [2, 1.36]], 36, T); m.lathe({ col: RGB.black }, [[2, 1.35], [2.45, 1.35], [2.6, 1.2], [2.6, 0]], 36, T);
+      m.lathe({ col: rgb(K.red), pin: 'an', part: 'leg' }, [[-11.5, 0], [-11.5, 0.4], [-2.6, 0.4]], 16, T); m.lathe({ col: rgb(K.dark), pin: 'ca', part: 'leg' }, [[2.6, 0.4], [11.5, 0.4], [11.5, 0]], 16, T);
+      arrow('ok', [47, 125, 92], 6.5, -6.5); arrow('ng', [168, 63, 34], -11, -3.4); m.box({ col: [168, 63, 34], show: 'ng' }, -1.4, 1.4, 2.4, 4, -2.6, -2.1);
+      return m.tris;
+    },
+    rows: [['an', 'アノード', '帯のない側', '電流が<b>入る</b>側'], ['ca', 'カソード', '帯の側', '電流が<b>出る</b>側']],
+    note: '電源の逆接続よけなら、<b>電源のプラスをアノードへ、回路をカソード(帯の側)へ</b>。通ると電圧が少し下がります(1N4007は最大1.1V、1Aのとき)。',
+    check: '<p>1. 回路から外し、テスターを<b>ダイオードモード</b>にする。<br>2. 足に当てて数値が出たとき、<b>黒い棒の側がカソード</b>。帯の側と合うか見る。<br>3. 棒を入れ替えて、<b>OL(範囲外)</b>なら正常。どちら向きでもほぼ0Vなら、壊れてショートしている疑いがある。</p>',
+    more: [['ツェナーダイオードは使い方が逆', '<p>電圧を一定にするツェナーダイオードは、わざと逆向き(帯の側をプラス)に使います。見た目がそっくりなので、<b>型番の刻印</b>を必ず確認してください。</p>']],
+    src: '帯がカソード側であることと寸法は、Vishayの' + pdf('https://www.vishay.com/docs/88503/1n4001.pdf', '1N4001〜1N4007の資料(PDF)') + 'に合わせました。足は実物より短く描いています。'
+  },
+
+  transistor: {
+    model: '2SC1815', ctr: [0, -2, 0],
+    answer: '2SC1815は、平らな面を手前、足を下にすると、左からE、C、B。', sub: '<b>同じ形でも型番で並びが変わります。</b>2N3904は左からE、B、C。',
+    pins: { e: { name: 'E', use: 'エミッタ', col: K.dark, at: [0, -5, 1.27] }, c: { name: 'C', use: 'コレクタ', col: K.red, at: [0, -5, 0] }, b: { name: 'B', use: 'ベース', col: K.blue, at: [0, -5, -1.27] } },
+    views: [
+      { id: 'front', label: '平らな面', a: 0.3, p: 0.25, c: [0, -1.5, 0], w: 24, order: ['e', 'c', 'b'], txt: '左から <b>E、C、B</b>。文字が読める向き。' },
+      { id: 'rear', label: '丸い面', a: 3.44, p: 0.25, c: [0, -1.5, 0], w: 24, order: ['b', 'c', 'e'], txt: '裏からは <b>B、C、E</b>。左右が逆になる。' },
+      { id: 'under', label: '足の側から', a: 0.12, p: -1.1, c: [0, 0, 0], w: 20, order: ['e', 'c', 'b'], txt: '平らな面を上にして足の側から見ても、左から <b>E、C、B</b>。' }
+    ],
+    marks: [{ t: 'C1815', at: [1.32, 2.6, 0], n: [1, 0, 0], size: 1.15 }],
+    mesh: function () {
+      var m = meshKit(), pts = [], a = Math.acos(1.3 / 2.55), i;
+      for (i = 0; i <= 36; i++) { var t = a + (2 * Math.PI - 2 * a) * i / 36; pts.push([2.55 * Math.cos(t), 2.55 * Math.sin(t)]); }
+      m.prism({ col: RGB.black }, pts, 0, 4.7, true);
+      [['e', 1.27, K.dark], ['c', 0, K.red], ['b', -1.27, K.blue]].forEach(function (q) { m.box({ col: rgb(q[2]), pin: q[0], part: 'leg' }, -0.225, 0.225, -9, 0, q[1] - 0.225, q[1] + 0.225); });
+      return m.tris;
+    },
+    rows: [['e', 'E', '左の足', '<b>エミッタ</b><br>GNDへつなぐことが多い'], ['c', 'C', 'まん中', '<b>コレクタ</b><br>動かしたいもの(負荷)の側'], ['b', 'B', '右の足', '<b>ベース</b><br>合図を入れる。<b>抵抗を直列に</b>']],
+    note: '「つなぐことが多い」は、LEDなどを点けたり消したりする基本回路(NPN)の話です。2SA1015のような<b>PNPは電流の向きが逆</b>になります。',
+    check: '<p>1. 刻印の型番を読み、<b>その型番のデータシート</b>で並びを見る。<br>2. <b>電源を切って回路から外し</b>、ダイオードモードにする。赤い棒をBに、黒い棒をEとCに順に当てると、<b>両方で0.6V前後</b>が出る。棒を逆にすると両方OL。これでNPNのBだと分かる。<br>3. EとCは数値だけでは決めにくい。データシートか、テスターのhFE測定で確かめる。</p>',
+    src: '足の並びと寸法は、東芝の' + pdf('https://akizukidenshi.com/goodsaffix/2SC1815.pdf', '2SC1815の資料(PDF)') + 'に合わせました(1がエミッタ、2がコレクタ、3がベース)。足は実物より短く描いています。同じ番号でも他社の互換品は、その会社の資料を見てください。'
+  },
+
+  reg: {
+    model: 'L7805CV', ctr: [0, -2, 0],
+    answer: '7805は、文字の面を手前、足を下にすると、左からIN、GND、OUT。', sub: '<b>型番で並びが変わります。</b>7905やLM317は、この並びではありません。',
+    pins: { i: { name: 'IN', use: '入力', col: K.red, at: [1.3, -6, 2.54] }, g: { name: 'GND', use: '共通', col: K.dark, at: [1.3, -6, 0] }, o: { name: 'OUT', use: '5V出力', col: K.blue, at: [1.3, -6, -2.54] } },
+    views: [
+      { id: 'front', label: '文字の面', a: 0.35, p: 0.2, c: [0, 2, 0], w: 44, order: ['i', 'g', 'o'], txt: '左から <b>IN、GND、OUT</b>。' },
+      { id: 'rear', label: '金属の面', a: 3.49, p: 0.2, c: [0, 2, 0], w: 44, order: ['o', 'g', 'i'], txt: '裏からは <b>OUT、GND、IN</b>。金属の面はGNDとつながっている。' },
+      { id: 'side', label: '斜め横', a: 0.95, p: 0.2, c: [0, 2, 0], w: 44, txt: '背中の金属板が熱を逃がす。<b>ここもGND</b>。' }
+    ],
+    marks: [{ t: '7805', at: [3.35, 5, 0], n: [1, 0, 0], size: 2.6 }, { t: 'GND', at: [-1.35, 5, 0], n: [-1, 0, 0], size: 2.4, col: '#1b2530' }],
+    mesh: function () {
+      var m = meshKit(), tab = { col: RGB.metal, pin: 'g' };
+      m.box(tab, -1.3, 0, 0, 15.6, -5, 5); m.dot({ col: [250, 250, 250] }, [0, 12.6, 0], [1, 0, 0], 1.9); m.dot({ col: [250, 250, 250] }, [-1.3, 12.6, 0], [-1, 0, 0], 1.9);
+      m.box({ col: RGB.black }, 0, 3.3, 0, 9.2, -5, 5);
+      [['i', 2.54, K.red], ['g', 0, K.dark], ['o', -2.54, K.blue]].forEach(function (q) { var o = { col: rgb(q[2]), pin: q[0], part: 'leg' }; m.box(o, 1.05, 1.55, -3, 0, q[1] - 0.65, q[1] + 0.65); m.box(o, 1.05, 1.55, -11, -3, q[1] - 0.4, q[1] + 0.4); });
+      return m.tris;
+    },
+    rows: [['i', 'IN', '左の足', '元の電圧。<b>直流7〜18V</b>が目安'], ['g', 'GND', 'まん中、金属板', '入力と出力で<b>共通</b>'], ['o', 'OUT', '右の足', '<b>5V</b>が出る']],
+    note: '入力とGND、出力とGNDの間に、<b>コンデンサを足のすぐ近く</b>へ入れます。値はデータシートの回路例に合わせてください。',
+    check: '<p><b>通電する前</b><br>1. 刻印の型番を読み、データシートで並びを見る。<br>2. 指定のコンデンサを付け、<b>INとGND、OUTとGND</b>がショートしていないか調べる。<br>3. 元の電源を測る。<b>直流7〜18Vで、INがプラス</b>か。使う電流に合う放熱板があるか。<br>4. 電源を切ったまま、大事な回路の代わりにOUTとGNDの間へ<b>910Ω(誤差1%)の抵抗</b>を付ける(約5.5mA流れる)。できれば、電流を制限できる電源を使う。</p><p><b>通電した後</b><br>5. OUTとGNDの間を直流電圧で測り、<b>5V前後(4.75〜5.25V)</b>なら、電源を切ってから回路をつなぐ。<br>熱い、におう、電圧が違うときは、すぐ電源を切る。</p>',
+    more: [['並びが違う仲間', '<table><thead><tr><th>型番</th><th>左から(文字の面を手前)</th></tr></thead><tbody><tr><th>78xx</th><td>IN / GND / OUT</td></tr><tr><th>79xx(負電圧)</th><td>GND / IN / OUT</td></tr><tr><th>LM317(可変)</th><td>ADJ / OUT / IN</td></tr></tbody></table><p>TO-220の代表例です。79xxは金属板がIN、LM317は金属板がOUTとつながるので、<b>放熱板どうしを触れさせない</b>でください。</p>'], ['熱の目安', '<p>熱になる電力は、<b>(入力の電圧 - 5V) × 流す電流</b>。12Vから0.5A取ると3.5Wで、放熱板なしでは熱くなりすぎます。</p>']],
+    src: '足の並びと金属板がGNDであることは、STの' + pdf('https://www.st.com/resource/en/datasheet/l78.pdf', 'L78シリーズの資料(PDF)') + 'に合わせました。TO-220の寸法は代表的な値で、足は実物より短く描いています。'
   }
-  s += '<text x="150" y="' + (88 + 4) + '" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="#2a2114">COM</text>';
-  s += '</svg>';
-  return s;
-}
-
-/* 可変抵抗(3ピン) */
-function svgPot() {
-  return '<svg viewBox="0 0 300 150" role="img" aria-label="可変抵抗の3ピンとワイパー">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">可変抵抗(端子側から見た図)</text>'
-    + '<rect x="60" y="40" width="180" height="40" rx="8" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    // pins
-    + '<rect x="78" y="80" width="12" height="26" rx="2" fill="' + C.gnd + '"/>'
-    + '<rect x="144" y="80" width="12" height="26" rx="2" fill="' + C.mid + '"/>'
-    + '<rect x="210" y="80" width="12" height="26" rx="2" fill="' + C.sig + '"/>'
-    // wiper arrow (triangle) on center
-    + '<polygon points="150,34 143,22 157,22" fill="' + C.mid + '"/>'
-    + '<text x="84" y="122" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">1</text>'
-    + '<text x="150" y="122" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="' + C.mid + '">2</text>'
-    + '<text x="216" y="122" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">3</text>'
-    + '<text x="84" y="138" text-anchor="middle" font-family="var(--jp)" font-size="10.5" fill="var(--ink-soft)">端</text>'
-    + '<text x="150" y="138" text-anchor="middle" font-family="var(--jp)" font-size="10.5" fill="var(--ink-soft)">ワイパー</text>'
-    + '<text x="216" y="138" text-anchor="middle" font-family="var(--jp)" font-size="10.5" fill="var(--ink-soft)">端</text>'
-    + '</svg>';
-}
-
-/* トグルスイッチ(SPDT中心) */
-function svgToggle() {
-  return '<svg viewBox="0 0 300 134" role="img" aria-label="トグルスイッチSPDTの3端子と共通">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">SPDT(1回路2切替 / 3端子)</text>'
-    + '<rect x="120" y="34" width="60" height="34" rx="6" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    + '<rect x="144" y="20" width="12" height="20" rx="4" fill="var(--muted)"/>'
-    // three pins
-    + '<rect x="124" y="90" width="14" height="16" rx="3" fill="' + C.plain + '" stroke="var(--rule-soft)"/>'
-    + '<rect x="163" y="90" width="14" height="16" rx="3" fill="' + C.sw + '"/>'
-    + '<rect x="202" y="90" width="14" height="16" rx="3" fill="' + C.plain + '" stroke="var(--rule-soft)"/>'
-    + '<text x="131" y="124" text-anchor="middle" font-family="var(--jp)" font-size="11" fill="var(--ink-soft)">切替A</text>'
-    + '<text x="170" y="124" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="#2a2114">コモン</text>'
-    + '<text x="209" y="124" text-anchor="middle" font-family="var(--jp)" font-size="11" fill="var(--ink-soft)">切替B</text>'
-    + '</svg>';
-}
-
-/* 電解コンデンサ */
-function svgEcap() {
-  return '<svg viewBox="0 0 300 170" role="img" aria-label="電解コンデンサの極性。長い足がプラス、帯側がマイナス">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">電解コンデンサ(横から見た図)</text>'
-    // body
-    + '<rect x="110" y="34" width="80" height="70" rx="10" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    // minus stripe
-    + '<rect x="170" y="34" width="20" height="70" rx="0" fill="' + C.gnd + '"/>'
-    + '<text x="180" y="76" text-anchor="middle" font-family="var(--mono)" font-size="16" font-weight="700" fill="var(--paper)">-</text>'
-    // legs
-    + '<rect x="126" y="104" width="8" height="46" fill="' + C.sig + '"/>'
-    + '<rect x="166" y="104" width="8" height="28" fill="' + C.gnd + '"/>'
-    + '<text x="130" y="164" text-anchor="middle" font-family="var(--jp)" font-size="11" font-weight="600" fill="' + C.sig + '">長い足 = +</text>'
-    + '<text x="210" y="120" font-family="var(--jp)" font-size="11" font-weight="600" fill="var(--ink)">短い足 / 帯側 = -</text>'
-    + '</svg>';
-}
-
-/* LED */
-function svgLed() {
-  return '<svg viewBox="0 0 300 170" role="img" aria-label="LEDの極性。長い足がアノード、フラット側がカソード">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">LED(横から見た図)</text>'
-    // dome with flat side
-    + '<path d="M112 96 L112 60 A38 38 0 0 1 188 60 L188 96 Z" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    // flat side marker (right = cathode)
-    + '<line x1="188" y1="60" x2="188" y2="96" stroke="' + C.gnd + '" stroke-width="4"/>'
-    // legs
-    + '<rect x="126" y="96" width="8" height="52" fill="' + C.sig + '"/>'
-    + '<rect x="166" y="96" width="8" height="34" fill="' + C.gnd + '"/>'
-    + '<text x="130" y="164" text-anchor="middle" font-family="var(--jp)" font-size="11" font-weight="600" fill="' + C.sig + '">長い足 = + アノード</text>'
-    + '<text x="205" y="120" font-family="var(--jp)" font-size="11" font-weight="600" fill="var(--ink)">短い足 / フラット = - カソード</text>'
-    + '</svg>';
-}
-
-/* ダイオード */
-function svgDiode() {
-  return '<svg viewBox="0 0 300 130" role="img" aria-label="ダイオードの向き。帯のある側がカソード">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">ダイオード(横から見た図)</text>'
-    + '<line x1="40" y1="66" x2="96" y2="66" stroke="var(--muted)" stroke-width="3"/>'
-    + '<rect x="96" y="46" width="108" height="40" rx="7" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    // band near cathode side (right)
-    + '<rect x="182" y="46" width="10" height="40" fill="' + C.gnd + '"/>'
-    + '<line x1="204" y1="66" x2="262" y2="66" stroke="var(--muted)" stroke-width="3"/>'
-    + '<text x="70" y="104" text-anchor="middle" font-family="var(--jp)" font-size="11" font-weight="600" fill="' + C.sig + '">アノード(+)</text>'
-    + '<text x="230" y="104" text-anchor="middle" font-family="var(--jp)" font-size="11" font-weight="600" fill="var(--ink)">帯 = カソード(-)</text>'
-    + '</svg>';
-}
-
-/* トランジスタ(TO-92) */
-function svgTransistor() {
-  return '<svg viewBox="0 0 300 175" role="img" aria-label="トランジスタTO-92 2SC1815のピン。平らな面から左からECB">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">2SC1815 (平らな面を手前 / 足を下)</text>'
-    // TO-92 flat body (D shape)
-    + '<path d="M100 34 L200 34 L200 92 A50 30 0 0 1 100 92 Z" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    + '<text x="150" y="66" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--muted)">2SC1815</text>'
-    // legs
-    + '<rect x="118" y="92" width="8" height="44" fill="' + C.sig + '"/>'
-    + '<rect x="146" y="92" width="8" height="52" fill="' + C.r + '"/>'
-    + '<rect x="174" y="92" width="8" height="44" fill="' + C.gnd + '"/>'
-    + '<text x="122" y="160" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="700" fill="' + C.sig + '">E</text>'
-    + '<text x="150" y="168" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="700" fill="' + C.r + '">C</text>'
-    + '<text x="178" y="160" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="700" fill="var(--ink)">B</text>'
-    + '<text x="150" y="30" text-anchor="middle" font-family="var(--jp)" font-size="10.5" fill="var(--muted)">型番で並びが変わる。必ずデータシートで確認。</text>'
-    + '</svg>';
-}
-
-/* 三端子レギュレータ(TO-220) */
-function svgReg() {
-  return '<svg viewBox="0 0 300 180" role="img" aria-label="三端子レギュレータTO-220 7805のピン。印字面から左からIN GND OUT">'
-    + '<text x="10" y="16" font-family="var(--mono)" font-size="10" fill="var(--muted)">7805 (印字面を手前 / 足を下)</text>'
-    // tab
-    + '<rect x="112" y="30" width="76" height="14" rx="3" fill="var(--paper-2)" stroke="var(--rule-soft)"/>'
-    + '<circle cx="150" cy="37" r="4" fill="none" stroke="var(--muted)"/>'
-    // body
-    + '<rect x="108" y="44" width="84" height="54" rx="4" fill="var(--card)" stroke="var(--rule-soft)"/>'
-    + '<text x="150" y="76" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--muted)">7805</text>'
-    // legs
-    + '<rect x="120" y="98" width="8" height="46" fill="' + C.sig + '"/>'
-    + '<rect x="146" y="98" width="8" height="54" fill="' + C.gnd + '"/>'
-    + '<rect x="172" y="98" width="8" height="46" fill="' + C.r + '"/>'
-    + '<text x="124" y="168" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="' + C.sig + '">IN</text>'
-    + '<text x="150" y="176" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--ink)">GND</text>'
-    + '<text x="176" y="168" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="' + C.r + '">OUT</text>'
-    + '</svg>';
-}
+};
 
 /* =========================================================
    部品データ
    ========================================================= */
 var COMPONENTS = [
-  /* ---- グループA: 端子の見分け ---- */
-  {
-    id: 'jack', group: 'wire', name: 'ステレオ / モノラルジャック', en: '3.5mm audio jack',
-    svg: svgJack,
-    legend: [ {c:C.sig,t:'Tip(信号/L)'}, {c:C.r,t:'Ring(R)'}, {c:C.gnd,t:'Sleeve(GND)'} ],
-    role: [
-      termRow(C.sig, 'Tip', '先端の接点。<b>ステレオならL(左)</b>、モノラルなら信号。'),
-      termRow(C.r, 'Ring', '中間の接点。<b>ステレオのR(右)</b>。モノラルには無い。'),
-      termRow(C.gnd, 'Sleeve', '根元の接点。<b>GND(グランド)</b>。')
-    ].join(''),
-    wiring: '<p>ステレオは Tip=L / Ring=R / Sleeve=GND。モノラルは Ring が無く、<b>Tip=信号 / Sleeve=GND</b> の2本だけです。</p><p>ステレオのプラグをモノラルのジャックに挿すと、RがGNDに落ちて音が痩せることがあります。</p>',
-    check: '<p>プラグを挿し、テスターの導通モードでプラグの各部(先端 / 中間の輪 / 根元)と、ジャックの各ラグの導通を1本ずつ調べます。</p><p>先端とつながるラグが Tip、根元とつながるラグが Sleeve。これで見た目に頼らず特定できます。</p>',
+  { id: 'jack', group: 'wire', name: 'ステレオ / モノラルジャック', en: '3.5mm audio jack',
     gotcha: [
       'LとRを逆に配線しても音は出るので、鳴ってから気づきにくい。',
       'MJ-073Hなど絶縁タイプは、Sleeveがパネルから浮いている(シャーシに落ちない)。',
       'モノラル機器にステレオプラグを使うと、Rの扱いで不具合が出ることがある。'
-    ]
-  },
-  {
-    id: 'dcjack', group: 'wire', name: 'DCジャック(3端子)', en: '5.5 x 2.1mm switched',
-    svg: svgDcjack,
-    legend: [ {c:C.sig,t:'センターピン'}, {c:C.gnd,t:'スリーブ'}, {c:C.sw,t:'スイッチ端子'} ],
-    role: [
-      termRow(C.sig, 'センター', 'プラグの中心に触れる端子。極性は機器による(下の注意)。'),
-      termRow(C.gnd, 'スリーブ', 'プラグの外筒に触れる端子。'),
-      termRow(C.sw, 'スイッチ', 'プラグ未挿入のときスリーブとつながり、<b>挿すと離れる</b>。')
-    ].join(''),
-    wiring: '<p><b>電池とアダプタの自動切替</b>: 電池のマイナスをスイッチ端子へ、電池のプラスを回路へ、アダプタのマイナス側をスリーブへつなぎます。</p><p>アダプタのプラグを挿すとスイッチ端子が離れ、電池が切り離されてアダプタ側に切り替わります(電池の消耗を防げる定番回路)。</p>',
-    check: '<p>テスターの導通モードで、<b>プラグを挿さない状態で導通する2端子</b>を探すと、それがスリーブとスイッチ端子。プラグを挿すとその導通が切れます。</p><p>残りがセンターピン。極性はテスターの電圧レンジでアダプタを挿して実測すると確実です。</p>',
+    ] },
+  { id: 'dcjack', group: 'wire', name: 'DCジャック(3端子)', en: 'DC POWER JACK (SWITCHED)',
     gotcha: [
       'エフェクターはセンターマイナスが多く、一般の機器はセンタープラスが多い。思い込みで配線しない。',
-      '電池とアダプタで極性や電圧が違うと、抜き挿しで逆流の恐れ。逆流防止ダイオードを入れると安全。',
-      '2端子のスイッチ無しタイプもある。手元の端子数をまず数える。'
-    ]
-  },
-  {
-    id: 'tact', group: 'wire', name: 'タクトスイッチ(4本足)', en: 'tactile switch',
-    svg: svgTact,
-    legend: [ {c:C.sig,t:'左ペア(内部連結)'}, {c:C.r,t:'右ペア(内部連結)'} ],
-    role: '<p>4本足のうち<b>2本ずつが最初から内部でつながっています</b>(左ペア / 右ペア)。ボタンを押すと左ペアと右ペアがつながって電気が流れます。</p>',
-    wiring: '<p>使うのは「押していないときは切れていて、押すとつながる」組み合わせ。<b>左ペアから1本、右ペアから1本</b>を選んで配線します。</p>',
-    check: '<p>テスターの導通モードで、<b>押していないのにつながる2本(同じペア)は使わない</b>。押していないとき切れていて、押したときだけ鳴る2本を選べば正解です。</p>',
+      '電圧の違うアダプターも、同じ形のプラグで挿さってしまう。電圧と極性の両方を見る。',
+      '外側は同じ5.5mmでも、中心は2.1mm用と2.5mm用がある。ゆるい、挿さらないときは型番を確認。',
+      'スイッチの無い2端子タイプもある。まず足の数を数える。'
+    ] },
+  { id: 'tact', group: 'wire', name: 'タクトスイッチ(4本足)', en: 'tactile switch',
     gotcha: [
-      '90度回して挿すと、最初からつながっている2本を使ってしまい「押していないのに常時ON」になる。',
-      'ユニバーサル基板では足の向きを間違えやすい。挿す前にテスターで1回確認するのが確実。'
-    ]
-  },
-  {
-    id: 'footsw', group: 'wire', name: '3PDTフットスイッチ(9ピン)', en: '3PDT true-bypass',
-    svg: svgFootsw,
-    legend: [ {c:C.sw,t:'中段=コモン'}, {c:C.plain,t:'上段/下段=切替先'} ],
-    role: '<p>9つのラグは3列×3段。<b>各列の中段がコモン(共通)</b>で、踏むごとに中段が上段か下段につながります。3回路を同時に切り替えられるスイッチです。</p>',
-    wiring: '<p>エフェクターのトゥルーバイパスでは、2列を信号のON/OFFに、残り1列をLEDの点灯に使うのが定番です。</p><p>列をまたぐ配線図は決まった形があるので、はじめは配線図どおりに写すのが安全です。</p>',
-    check: '<p>テスターの導通モードで、踏む前と後で<b>中段とつながる相手が上段/下段で入れ替わる</b>ことを確認すれば、どのラグが中段(コモン)かがわかります。</p>',
+      '向かい合う2本に配線すると、押していないのにずっとONになる。',
+      '90度回して挿すと、つながる組み合わせも90度回る。基板に挿す前に、テスターで1回確認する。',
+      '足が2本のタイプや、GND用の5本目が付いたタイプもある。'
+    ] },
+  { id: 'footsw', group: 'wire', name: '3PDTフットスイッチ(9ピン)', en: '3PDT true-bypass',
     gotcha: [
-      '中段(コモン)を上段や下段と取り違えると、切り替わらない or 常時つながりっぱなしになる。',
-      'ラグは裏から見るので、配線図の向き(表/裏)を合わせないと左右が逆になる。'
-    ]
-  },
-  {
-    id: 'pot', group: 'wire', name: '可変抵抗(ポット)', en: 'potentiometer',
-    svg: svgPot,
-    legend: [ {c:C.mid,t:'2=ワイパー(中央)'}, {c:C.sig,t:'1/3=両端'} ],
-    role: [
-      termRow(C.plain, '1(端)', '抵抗体の片端。'),
-      termRow(C.mid, '2(中央)', '<b>ワイパー(中央の可動接点)</b>。回すとここの抵抗が変わる。'),
-      termRow(C.plain, '3(端)', '抵抗体のもう片端。')
-    ].join(''),
-    wiring: '<p><b>ボリューム(音量など)</b>: 両端(1と3)に信号とGND、<b>中央(2)から出力</b>を取ります。1と3を入れ替えると回す向きが逆になります。</p><p><b>可変抵抗(抵抗を変えたいだけ)</b>: 中央(2)と、どちらか片端の2本だけを使います。</p>',
-    check: '<p>テスターの抵抗レンジで、<b>回しても抵抗が変わらない2本が両端(1-3)</b>。中央(2)を挟むと回すたびに抵抗が変わります。これでワイパーが特定できます。</p>',
+      '共通の足を切り替え先と取り違えると、切り替わらないか、つながったままになる。',
+      '裏から見た配線図と表から見た配線図では、左右が逆になる。',
+      'はんだごてを長く当てると中の樹脂が溶け、切り替わらなくなる。1本ずつ冷ましながら付ける。'
+    ] },
+  { id: 'pot', group: 'wire', name: '可変抵抗(ポット)', en: 'potentiometer',
     gotcha: [
-      '中央を使わずに両端だけで配線すると、ただの固定抵抗になり音量が変わらない。',
-      'Aカーブ(音量向け)とBカーブ(素直な変化)で用途が違う。型番の A/B を確認。'
-    ]
-  },
-  {
-    id: 'toggle', group: 'wire', name: 'トグルスイッチ', en: 'toggle switch',
-    svg: svgToggle,
-    legend: [ {c:C.sw,t:'コモン(中央)'}, {c:C.plain,t:'切替先'} ],
-    role: '<p>端子の数で種類がわかります。<b>SPST=2端子(ONかOFF)</b>、<b>SPDT=3端子(中央がコモンで2方向に切替)</b>、<b>DPDT=6端子(3端子の切替を2組)</b>。</p>',
-    wiring: '<p>SPDTは真ん中がコモン。倒した側の端子とコモンがつながります。片側だけ使えば単なるON/OFFにもできます。</p>',
-    check: '<p>テスターの導通モードで、倒す向きを変えても<b>いつも導通に絡む端子がコモン</b>。DPDTは同じ関係が2組あります。</p>',
+      '裏から見て1と3を数えると逆になり、回す向きが反対になる。',
+      '両端の1と3だけに配線すると、回しても抵抗が変わらない。',
+      '音量にBカーブを使うと、回し始めで急に大きくなったように聞こえやすい。'
+    ] },
+  { id: 'toggle', group: 'wire', name: 'トグルスイッチ', en: 'toggle switch',
     gotcha: [
-      '3端子(SPDT)を、どれがコモンか確かめずに配線すると切り替わらない。',
-      'ON-OFF-ONやON-OFF(中立あり)など、倒し位置の仕様も型番で違う。'
-    ]
-  },
-
-  /* ---- グループB: 極性 / 向き ---- */
-  {
-    id: 'ecap', group: 'pol', name: '電解コンデンサ', en: 'electrolytic capacitor',
-    svg: svgEcap,
-    legend: [ {c:C.sig,t:'長い足 = +'}, {c:C.gnd,t:'帯側 / 短い足 = -'} ],
-    role: [
-      termRow(C.sig, '長い足', '<b>プラス(+)</b>。'),
-      termRow(C.gnd, '短い足', '<b>マイナス(-)</b>。本体の帯(白線)がある側。')
-    ].join(''),
-    wiring: '<p>回路のプラス側に長い足、マイナス側に帯のある短い足をつなぎます。足を切ってしまったら、<b>帯のある側がマイナス</b>で見分けます。</p>',
-    check: '<p>足を切る前に長い方を覚えておくのが確実。切った後は本体側面の<b>帯(白い縦線)がマイナス</b>です。</p>',
+      '倒した側の足につながると思い込むと、ONとOFFが逆になる。',
+      '端の2本だけに配線すると、どちらへ倒してもつながらない。',
+      '取り付けの向きを180度変えると、左右も入れ替わる。パネルに付けてから確かめる。'
+    ] },
+  { id: 'ecap', group: 'pol', name: '電解コンデンサ', en: 'electrolytic capacitor',
     gotcha: [
-      '逆向きに電源へつなぐと発熱し、破裂して中身が飛び散ることがある。ここは最重要。',
-      '無極性(両極性)タイプもある。本体に極性表示が無ければ無極性。'
-    ]
-  },
-  {
-    id: 'led', group: 'pol', name: 'LED', en: 'light-emitting diode',
-    svg: svgLed,
-    legend: [ {c:C.sig,t:'長い足 = + アノード'}, {c:C.gnd,t:'フラット/短い足 = - カソード'} ],
-    role: [
-      termRow(C.sig, 'アノード', '<b>プラス(+)</b>。足が長い方。'),
-      termRow(C.gnd, 'カソード', '<b>マイナス(-)</b>。足が短く、本体のふちが平ら(フラット)な側。')
-    ].join(''),
-    wiring: '<p>電流はアノード(+)からカソード(-)へ流れます。必ず抵抗を直列に入れてから使います(直結だと壊れやすい)。抵抗の計算は工房の電卓へ。</p>',
-    check: '<p>足を切ってしまったら、本体のふちが平らな側がカソード(-)。中の金属が大きく見える側がカソードのことが多いです。テスターのダイオードモードでもかすかに光って向きがわかります。</p>',
+      '逆向きにつなぐと発熱し、破裂することがある。いちばん大事な確認。',
+      '耐圧ぎりぎりの品物を使わない。回路の電圧より余裕のあるものを選ぶ。',
+      '足を切ってから向きを考えると、手がかりが帯だけになる。'
+    ] },
+  { id: 'led', group: 'pol', name: 'LED', en: 'light-emitting diode',
     gotcha: [
-      '逆向きだと光らないだけのことが多いが、抵抗なしで逆電圧をかけると壊れることもある。',
-      '抵抗を入れ忘れて直結すると一瞬で切れる。'
-    ]
-  },
-  {
-    id: 'diode', group: 'pol', name: 'ダイオード', en: 'diode',
-    svg: svgDiode,
-    legend: [ {c:C.sig,t:'アノード(+)'}, {c:C.gnd,t:'帯 = カソード(-)'} ],
-    role: [
-      termRow(C.sig, 'アノード', '帯の無い側。ここから電流が入る。'),
-      termRow(C.gnd, 'カソード', '<b>帯(ライン)がある側</b>。電流が出る。')
-    ].join(''),
-    wiring: '<p>電流はアノードからカソード(帯側)へ一方向だけ流れます。逆流防止や整流に使うときは、<b>流したい向きにカソードの帯を向けます</b>。</p>',
-    check: '<p>テスターのダイオードモードで、<b>数値が出る(順方向)ときの黒プローブ側がカソード</b>。本体の帯と一致するか確認できます。</p>',
+      '抵抗を入れずに電源へ直結すると、一瞬で切れることがある。',
+      '逆向きでは光らない。逆にかけられる電圧は小さく、5V程度までの品物が多い。',
+      '足の長さは、切った後や再利用品では当てにならない。'
+    ] },
+  { id: 'diode', group: 'pol', name: 'ダイオード', en: 'diode',
     gotcha: [
-      '帯の向きを逆にすると電流が流れず、回路が動かない。',
-      'ショットキーや整流用など種類で耐圧/電流が違う。型番も確認。'
-    ]
-  },
-  {
-    id: 'transistor', group: 'pol', name: 'トランジスタ', en: 'transistor (TO-92)',
-    svg: svgTransistor,
-    legend: [ {c:C.sig,t:'E'}, {c:C.r,t:'C'}, {c:C.gnd,t:'B'} ],
-    role: [
-      termRow(C.sig, 'E', 'エミッタ。'),
-      termRow(C.r, 'C', 'コレクタ。'),
-      termRow(C.gnd, 'B', 'ベース。')
-    ].join(''),
-    wiring: '<p>図は<b>2SC1815の場合</b>。平らな面を手前にして足を下に向けると、左から E / C / B です。</p>',
-    check: '<p>トランジスタは<b>型番でピンの並びが変わります</b>。2SC1815はECBですが、2N3904などはEBCで違います。手元の型番のデータシートで必ず確認してください。</p>',
+      '帯の向きを逆にすると、電流が流れず回路が動かない。',
+      '電源と並列に入れる向きを間違えると、電源を短絡させる。',
+      '小信号用、整流用、ショットキー、ツェナーは見た目が似ている。型番を確認する。'
+    ] },
+  { id: 'transistor', group: 'pol', name: 'トランジスタ', en: 'transistor (TO-92)',
     gotcha: [
-      '同じTO-92の見た目でも並びが違う。思い込みでECBに決めると動かない/壊れる。',
-      'EとCを逆に挿すと増幅せず、ほとんど動かない。'
-    ]
-  },
-  {
-    id: 'reg', group: 'pol', name: '三端子レギュレータ', en: 'voltage regulator (TO-220)',
-    svg: svgReg,
-    legend: [ {c:C.sig,t:'IN'}, {c:C.gnd,t:'GND'}, {c:C.r,t:'OUT'} ],
-    role: [
-      termRow(C.sig, 'IN', '入力(元の電圧を入れる)。'),
-      termRow(C.gnd, 'GND', 'グランド(共通)。'),
-      termRow(C.r, 'OUT', '出力(安定した電圧が出る)。')
-    ].join(''),
-    wiring: '<p>図は<b>7805(78xxの正電圧)の場合</b>。印字面を手前にして足を下に向けると、左から IN / GND / OUT です。入力と出力に小容量のコンデンサを添えると安定します。</p>',
-    check: '<p><b>型番でピンが全く違います</b>。78xx(正電圧)と79xx(負電圧)は並びが違い、LM317(可変)は ADJ / OUT / IN です。必ず型番のデータシートで確認してください。</p>',
+      '同じTO-92でも並びが違う。思い込みで挿すと動かないか、壊れる。',
+      'ベースに抵抗を入れずに電源へつなぐと、電流が流れすぎて壊れる。',
+      'はんだ面から見ると左右が逆になる。平らな面を目印にする。'
+    ] },
+  { id: 'reg', group: 'pol', name: '三端子レギュレータ', en: 'voltage regulator (TO-220)',
     gotcha: [
-      '79xxを78xxのつもりで挿すと、GNDとINが入れ替わっていて壊れる。',
-      '入力と出力を逆に挿すと動かない。放熱もお忘れなく。'
-    ]
-  }
+      '79xxを78xxのつもりで挿すと、GNDとINが入れ替わって壊れる。',
+      'INとOUTを逆につながない。壊れることがある。',
+      '金属板はGNDとつながっている。ほかの部品や放熱板に触れないようにする。'
+    ] }
 ];
 
 /* =========================================================
@@ -793,46 +1189,23 @@ var groupsEl = document.getElementById('groups');
 function componentsInGroup(g) { return COMPONENTS.filter(function (c) { return c.group === g; }); }
 
 function renderPicker() {
+  var refocus = pickerEl.contains(document.activeElement);
   var list = componentsInGroup(state.group);
   pickerEl.innerHTML = list.map(function (c) {
     var active = c.id === state.id ? ' active' : '';
     return '<button class="pick' + active + '" data-id="' + c.id + '" aria-pressed="' + (c.id === state.id) + '">' + esc(c.name) + '</button>';
   }).join('');
+  /* 作り直してもキーボードの位置を失わない */
+  if (refocus) { var on = pickerEl.querySelector('.pick.active'); if (on) on.focus({ preventScroll: true }); }
 }
 
-function legendHtml(items) {
-  if (!items || !items.length) return '';
-  var lis = items.map(function (it) {
-    return '<span class="li"><span class="sw" style="background:' + it.c + '"></span>' + esc(it.t) + '</span>';
-  }).join('');
-  return '<div class="legend">' + lis + '</div>';
-}
-
+var leaveDetail = null; /* 立体図の後始末 */
 function renderDetail() {
+  if (leaveDetail) { leaveDetail(); leaveDetail = null; }
   var c = COMPONENTS.filter(function (x) { return x.id === state.id; })[0];
   if (!c) { detailEl.innerHTML = ''; return; }
-  var html = '';
-  html += '<div class="detail-head"><h2>' + esc(c.name) + '</h2><span class="dh-en">' + esc(c.en) + '</span></div>';
-  html += '<div class="diagram">' + c.svg() + '</div>';
-  html += legendHtml(c.legend);
-
-  html += '<div class="block"><div class="block-label">端子 / 極性</div>';
-  if (c.role.indexOf('<div class="row"') === 0) html += '<div class="rows">' + c.role + '</div>';
-  else html += c.role;
-  html += '</div>';
-
-  if (c.wiring) {
-    html += '<div class="block"><div class="block-label">配線のしかた</div>' + c.wiring + '</div>';
-  }
-
-  html += '<div class="check"><div class="block-label">確かめ方</div>' + c.check + '</div>';
-
-  if (c.gotcha && c.gotcha.length) {
-    html += '<div class="block"><div class="block-label">やらかしポイント</div><ul class="list">'
-      + c.gotcha.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('')
-      + '</ul></div>';
-  }
-  detailEl.innerHTML = html;
+  detailEl.innerHTML = partHtml(c, PARTS[c.id]);
+  leaveDetail = mountPart(detailEl, PARTS[c.id]);
 }
 
 function selectGroup(g) {
