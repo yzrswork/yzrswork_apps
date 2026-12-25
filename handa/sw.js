@@ -1,4 +1,4 @@
-const CACHE_NAME = 'handa-v11';
+const CACHE_NAME = 'handa-v12';
 const CACHE_PREFIX = 'handa-';
 const ASSETS = [
   './',
