@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pinout-v12';
+const CACHE_NAME = 'pinout-v13';
 const CACHE_PREFIX = 'pinout-';
 const ASSETS = [
   './',

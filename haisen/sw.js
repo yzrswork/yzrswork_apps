@@ -1,4 +1,4 @@
-const CACHE_NAME = 'haisen-v13';
+const CACHE_NAME = 'haisen-v14';
 const CACHE_PREFIX = 'haisen-';
 const ASSETS = [
   './',
