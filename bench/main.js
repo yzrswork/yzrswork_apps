@@ -3,6 +3,7 @@ import {
   calculateBatteryRuntime,
   calculateLedResistor,
   calculateOhm,
+  parseEngineeringNotation,
   resistorBandsToValue,
   resistorValueToBands,
   RESISTOR_COLORS,
@@ -15,8 +16,7 @@ import {
 
 /* 有効数字p桁。小数点の後ろの0だけを落とす(12000 の 000 は落とさない) */
 function sig(v, p) {
-  const s = v.toPrecision(p);
-  return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+  return String(Number(v.toPrecision(p)));
 }
 /* ── Utility: format values with SI prefixes ─────────── */
 function fmtOhm(v) {
@@ -292,65 +292,22 @@ const PREFIX = [['M', 'メガ', '100万倍', 1e6], ['k', 'キロ', '1000倍', 1e
 function calcEng() {
   const raw = $('eng-input').value.trim(), el = $('eng-result');
   if (!raw) { el.innerHTML = '<p class="fig-note">4k7、1M5、100n のように入れます。</p>'; return; }
-  const v = parseEng(raw);
-  if (v === null || !Number.isFinite(v)) { el.innerHTML = problem('読めない書き方です。例: 4k7、1M5、4u7、100n、2p2、100R'); return; }
-  const s = raw.replace(/µ/g, 'u').replace(/\s+/g, '');
-  const kind = /(?:hz|h|z)$/i.test(s) ? 'f' : /[pnuf]/i.test(s) && !/[rk]/i.test(s) ? 'c' : 'r';
-  const plain = (x) => x.toLocaleString('ja-JP', { maximumSignificantDigits: 6 });
-  const big = kind === 'c' ? fmtFarad(v) : kind === 'f' ? fmtFreq(v) : fmtOhm(v);
-  const sub = kind === 'c' ? plain(v * 1e12) + ' pF = ' + plain(v * 1e9) + ' nF = ' + plain(v * 1e6) + ' µF' : plain(v) + (kind === 'f' ? ' Hz' : ' Ω') + '。部品表では ' + toEngNotation(v) + ' とも書きます。';
-  const letter = (s.match(/meg/i) ? 'M' : (s.replace(/(?:hz|h|z)$/i, '').match(/[a-z]/i) || ['R'])[0]);
-  const on = (p) => p[0] === 'M' ? letter === 'M' : p[0] === 'm' ? letter === 'm' : p[0] === 'µ、u' ? /u/i.test(letter) : p[0].toLowerCase() === letter.toLowerCase();
+  const parsed = parseEngineeringNotation(raw);
+  if (!parsed) {
+    el.innerHTML = problem('表記を確認してください。例：4k7、4.7kΩ、100n、4.7µF、10mH、1kHz');
+    return;
+  }
+  const { value, unit, prefix } = parsed;
+  const plain = (v) => v.toLocaleString('ja-JP', { maximumSignificantDigits: 10 });
+  const big = unit === 'F' ? fmtFarad(value) : unit === 'Hz' ? fmtFreq(value)
+    : unit === 'H' ? plain(value) + ' H' : fmtOhm(value);
+  const sub = unit === 'F' && Math.abs(value) < 1
+    ? plain(value * 1e12) + ' pF = ' + plain(value * 1e9) + ' nF = ' + plain(value * 1e6) + ' µF'
+    : ({ 'Ω': '抵抗', 'F': '静電容量', 'Hz': '周波数', 'H': 'インダクタンス' })[unit] + '　' + plain(value) + ' ' + unit;
+  const on = (p) => p[0] === (prefix === 'u' ? 'µ、u' : prefix);
   el.innerHTML = answer(raw + ' = ' + big, sub) + '<div class="fig-stage"><table class="pt" style="margin:0"><tbody>' + PREFIX.map((p) => '<tr' + (on(p) ? ' class="on"' : '') + '><th>' + p[0] + '</th><td>' + p[1] + '</td><td>' + p[2] + '</td></tr>').join('') + '</tbody></table></div>';
   track('engineering_notation');
 }
-function parseEng(s) {
-  // M（mega）とm（milli）は大文字・小文字を区別する。
-  const normalized = s.trim().replace(/µ/g, 'u').replace(/\s+/g, '');
-  // 部品表記の小数点置換: 4k7, 1M5, 4u7, 2p2, 100R。
-  // 従来どおり周波数の Hz / H / Z 接尾辞も受け付ける。
-  const match = normalized.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))((?:[Mm][Ee][Gg])|[RrKkMmUuNnPpFfGgTt]?)(\d*)(?:Hz|HZ|hz|h|H|z|Z)?$/);
-  if (!match) return null;
-
-  const [, integerPart, prefix, fractionalPart] = match;
-  if (fractionalPart && (!prefix || integerPart.includes('.'))) return null;
-
-  const factors = {
-    '': 1,
-    R: 1, r: 1,
-    K: 1e3, k: 1e3,
-    M: 1e6,
-    meg: 1e6,
-    m: 1e-3,
-    U: 1e-6, u: 1e-6,
-    N: 1e-9, n: 1e-9,
-    P: 1e-12, p: 1e-12,
-    F: 1e-15, f: 1e-15,
-    G: 1e9, g: 1e9,
-    T: 1e12, t: 1e12,
-  };
-  const significand = Number(fractionalPart ? `${integerPart}.${fractionalPart}` : integerPart);
-  const factor = factors[prefix.toLowerCase() === 'meg' ? 'meg' : prefix];
-  return Number.isFinite(significand) && factor !== undefined ? significand * factor : null;
-}
-
-function toEngNotation(v) {
-  if (v == null || isNaN(v)) return '—';
-  const abs = Math.abs(v);
-  const prefixes = [
-    [1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'],
-    [1, ''], [1e-3, 'm'], [1e-6, 'u'], [1e-9, 'n'], [1e-12, 'p'], [1e-15, 'f']
-  ];
-  for (const [factor, label] of prefixes) {
-    if (abs >= factor) {
-      const val = v / factor;
-      const s = sig(val, 3);
-      return s + label;
-    }
-  }
-  return v.toExponential(3);
-}
-
 /* =========================================================
    計算の切り替え、よく使う値のボタン
    ========================================================= */

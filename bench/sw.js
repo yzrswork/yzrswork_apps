@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bench-v24';
+const CACHE_NAME = 'bench-v25';
 const CACHE_PREFIX = 'bench-';
 const ASSETS = [
   './',
@@ -9,7 +9,6 @@ const ASSETS = [
   './calculations.js',
   './bench.css',
   './manifest.webmanifest',
-  './eng-notation-fix.js',
   '../analytics.js',
   '../icons/icon-192.png',
   '../icons/icon-512.png',

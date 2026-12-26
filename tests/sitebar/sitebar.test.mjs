@@ -23,8 +23,8 @@ const PAGES = [
 ];
 
 const EXPECTED_NAV = [
-  ['https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/', 'Guide'],
-  ['https://apps.yzrswork.com/', '道具箱'],
+  ['https://yzrswork.com/#guides', 'ガイド'],
+  ['https://yzrswork.com/#tools', '道具箱'],
   ['https://yzrswork.com/times/', 'Times'],
   ['https://yzrswork.com/about/', '工房案内'],
 ];

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hdd-v21';
+const CACHE_NAME = 'hdd-v22';
 const CACHE_PREFIX = 'hdd-';
 const ASSETS = [
   './',

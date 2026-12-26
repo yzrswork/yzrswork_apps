@@ -155,7 +155,7 @@
 </head>
 <body>
 <!-- BUILD:SITEBAR:START -->
-<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/#guides">ガイド</a><a href="https://yzrswork.com/#tools" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
 <!-- BUILD:SITEBAR:END -->
 <div class="wrap">
   <header>
@@ -176,10 +176,10 @@
       <button id="searchBtn">調べる</button>
     </div>
     <button id="geoBtn" class="ghost geobtn">現在地から調べる</button>
-    <div id="place" class="place"></div>
+    <div id="place" class="place" role="status"></div>
   </div>
 
-  <div id="error" class="card err hidden"></div>
+  <div id="error" class="card err hidden" role="alert"></div>
 
   <!-- 今日の判定 -->
   <div id="result" class="card hidden">
@@ -389,12 +389,13 @@ const set = (el, cls) => { el.className = el.className.replace(/\b(ok|ng|warn)\b
 
 /* --- 塗料タイプ (油性/水性) の状態管理。既定は油性(溶剤系)=現行挙動そのまま。
    localStorageに保存して次回も維持。取得済みの判定結果があれば選び直した時点で再描画する。 --- */
-let paintType = localStorage.getItem(PAINT_TYPE_KEY) === 'water' ? 'water' : 'oil';
+let paintType = 'oil';
+try { if (localStorage.getItem(PAINT_TYPE_KEY) === 'water') paintType = 'water'; } catch {}
 let lastData = null, lastPlaceName = null;
 function setPaintType(t, opts){
   opts = opts || {};
   paintType = t === 'water' ? 'water' : 'oil';
-  localStorage.setItem(PAINT_TYPE_KEY, paintType);
+  try { localStorage.setItem(PAINT_TYPE_KEY, paintType); } catch {}
   $('paintOil').classList.toggle('active', paintType==='oil');
   $('paintWater').classList.toggle('active', paintType==='water');
   $('paintOil').setAttribute('aria-pressed', String(paintType==='oil'));
@@ -619,16 +620,30 @@ function render(data, placeName){
 }
 
 /* --- 実行フロー --- */
+// 住所検索・現在地・予報がどの順で返っても、直近の入力だけを表示する。
+let searchId = 0;
+function clearForecast(){
+  searchId++;
+  lastData = lastPlaceName = null;
+  $('place').textContent = '';
+  ['result','hoursCard','daysCard','affiCard','error'].forEach(id=>$(id).classList.add('hidden'));
+}
+$('q').addEventListener('input', clearForecast);
 async function run(getCoords){
+  clearForecast();
+  const id = searchId;
   const err=$('error');
-  err.classList.add('hidden');
   $('place').innerHTML='<span class="spin"></span> 取得中...';
   try{
     const c = await getCoords();
+    if (id !== searchId) return;
     const data = await getForecast(c.lat, c.lon);
-    lastData = data; lastPlaceName = c.name;
+    if (id !== searchId) return;
     render(data, c.name);
+    lastData = data; lastPlaceName = c.name;
   }catch(e){
+    if (id !== searchId) return;
+    clearForecast();
     err.textContent = e.message || '取得に失敗しました。少し待って再度お試しください。';
     err.classList.remove('hidden');
     $('place').textContent='';
@@ -643,6 +658,7 @@ $('searchBtn').onclick = ()=>{
 $('q').addEventListener('keydown', e=>{ if(e.key==='Enter') $('searchBtn').click(); });
 
 $('geoBtn').onclick = ()=>{
+  $('q').value = '';
   run(()=> new Promise((res,rej)=>{
     if(!navigator.geolocation) return rej(new Error('この端末では現在地が使えません'));
     navigator.geolocation.getCurrentPosition(

@@ -244,3 +244,21 @@ export function calculateBatteryRuntime(capacityMilliampHoursInput, averageCurre
   if (!finitePositive(runtimeHours) || !Number.isFinite(totalMinutes)) return { status: 'error', error: 'out-of-range' };
   return { status: 'ok', runtimeHours, totalMinutes };
 }
+
+// 部品表記は小数点を接頭辞で置き換えられる。末尾の単位は接頭辞と分けて読む。
+const SCALE = { '': 1, R: 1, T: 1e12, G: 1e9, M: 1e6, k: 1e3, m: 1e-3, u: 1e-6, n: 1e-9, p: 1e-12, f: 1e-15 };
+export function parseEngineeringNotation(input) {
+  const s = input.trim().replace(/[µμ]/g, 'u').replace(/Ω/g, 'Ω')
+    .replace(/\s+(?=[a-zA-ZΩ])/g, '').replace(/meg/i, 'M');
+  const match = s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))([rRkKMmuUnNpPfGgTt]?)(\d*)(Ω|F|H|[Hh][Zz])?$/);
+  if (!match) return null;
+  const [, whole, mark, fraction, suffix] = match;
+  if (fraction && (!mark || whole.includes('.'))) return null;
+  const prefix = ({ r: 'R', K: 'k', U: 'u', N: 'n', P: 'p', g: 'G', t: 'T' })[mark] || mark;
+  const unit = suffix?.length === 2 ? 'Hz' : suffix || (/^[punf]$/.test(prefix) ? 'F' : 'Ω');
+  if (prefix === 'R' && unit !== 'Ω') return null;
+  const magnitude = Number(fraction ? whole + '.' + fraction : whole);
+  const value = magnitude * SCALE[prefix];
+  if (!Number.isFinite(value) || (magnitude !== 0 && value === 0)) return null;
+  return { value, unit, prefix };
+}

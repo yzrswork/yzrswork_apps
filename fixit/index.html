@@ -95,7 +95,7 @@
     border-bottom: 1px solid var(--line);
     margin-bottom: 26px;
   }
-  .topbar .brand { color: var(--ink); cursor: pointer; }
+  .topbar .brand { text-decoration: none; color: var(--ink); cursor: pointer; }
   .topbar .brand .dot { color: var(--terracotta); }
   /*── Header (home) ───────────────────── */
   header.hero { margin-bottom: 30px; }
@@ -208,6 +208,7 @@
     text-transform: uppercase;
   }
   .crumb .back {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -468,12 +469,12 @@
 </head>
 <body>
 <!-- BUILD:SITEBAR:START -->
-<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/#guides">ガイド</a><a href="https://yzrswork.com/#tools" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
 <!-- BUILD:SITEBAR:END -->
   <main class="page yapps-navigator">
     <h1 class="sr-only">直し方ナビ</h1>
     <div class="topbar yapps-nav-topbar">
-      <span class="brand" id="brand"><span class="dot">●</span> 直し方ナビ</span>
+      <a class="brand" id="brand" href="./"><span class="dot">●</span> 直し方ナビ</a>
     </div>
 
     <div id="app" class="yapps-nav-result"></div>
@@ -1201,22 +1202,7 @@ const TREES = {
 /* ---------- 状態 ---------- */
 const appEl = document.getElementById('app');
 let current = null;       // { treeId, nodeId }
-let stack = [];
-let lockedTree = null;
 let fixitUserInteracted = false;
-
-function goHome() {
-  if (lockedTree) {
-    stack = [];
-    go(lockedTree, TREES[lockedTree].start, false);
-  } else {
-    renderHome();
-  }
-}
-function updateFooterVisibility() {
-  var el = document.getElementById('footer-parent-link');
-  if (el) el.style.display = lockedTree ? 'none' : '';
-}
 
 /* ---------- ユーティリティ ---------- */
 function esc(s) {
@@ -1247,11 +1233,7 @@ function toolBoxHtml(treeId, node) {
 
 /* ---------- レンダリング ---------- */
 function renderHome() {
-  lockedTree = null;
   current = null;
-  stack = [];
-  if (location.hash) history.replaceState(null, '', location.pathname);
-  updateFooterVisibility();
 
   let cards = '';
   Object.keys(TREES).forEach((id) => {
@@ -1283,29 +1265,35 @@ function renderHome() {
   appEl.querySelectorAll('.menu-card').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-tree');
-      startTree(id);
+      navigate(id, TREES[id].start);
     });
   });
 }
 
-function startTree(treeId) {
-  const tree = TREES[treeId];
-  if (!tree) { renderHome(); return; }
+// 共有URLは診断の入口のままにし、各回答はこのタブの履歴だけに残す。
+function navigate(treeId, nodeId) {
+  const route = nodeId === '__home' ? null : { treeId, nodeId, hasPrevious: !!current, fromMenu: !current };
+  history.pushState({ fixit: route }, '', location.pathname + location.search + (route ? '#' + treeId : ''));
   fixitUserInteracted = true;
-  stack = [];
-  location.hash = treeId;          // 共有・ブックマーク用
-  go(treeId, tree.start, false);
+  showRoute();
 }
 
-function go(treeId, nodeId, push) {
-  if (nodeId === '__home') { goHome(); return; }
-  const tree = TREES[treeId];
-  const node = tree && tree.nodes[nodeId];
-  if (!node) { goHome(); return; }
-  if (push && current) stack.push({ ...current });
-  current = { treeId, nodeId };
-  renderNode(tree, node);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function showRoute() {
+  const treeId = location.hash.slice(1);
+  const saved = history.state?.fixit;
+  if (Object.hasOwn(TREES, treeId)) {
+    const tree = TREES[treeId];
+    current = saved?.treeId === treeId && Object.hasOwn(tree.nodes, saved.nodeId)
+      ? saved : { treeId, nodeId: tree.start, hasPrevious: false };
+    renderNode(tree, tree.nodes[current.nodeId]);
+  } else {
+    renderHome();
+  }
+  if (fixitUserInteracted) {
+    const target = appEl.querySelector('.qtext, .menu-card');
+    target?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 // 1ページで全手順を読める静的版(/fixit/<key>/)がある決定木。scripts/fixit-trees.mjs の treePages と揃える。
@@ -1321,12 +1309,12 @@ function renderNode(tree, node) {
 
   let html = `
     <div class="crumb">
-      <button class="back" id="backBtn">← 戻る</button>
+      <button class="back" id="backBtn">← ${current.hasPrevious ? '戻る' : '診断一覧へ'}</button>
       <span class="now">${esc(tree.title)}</span>
     </div>
     <div class="${cls}">
       <div class="kicker">${kicker}</div>
-      <p class="qtext">${node.text}</p>`;
+      <p class="qtext" tabindex="-1">${node.text}</p>`;
 
   if (node.text2) html += `<p style="font-size:14px;color:var(--ink-soft);margin:0 0 14px;">${esc(node.text2)}</p>`;
   if (node.warn) html += `<div class="warn">${esc(node.warn)}</div>`;
@@ -1379,11 +1367,13 @@ function renderNode(tree, node) {
 
   // イベント
   const back = document.getElementById('backBtn');
-  if (back) back.addEventListener('click', goBack);
+  back.addEventListener('click', () => {
+    if (current.hasPrevious || history.state?.fixit?.fromMenu) history.back();
+    else navigate(null, '__home');
+  });
   appEl.querySelectorAll('.opt').forEach((btn) => {
     btn.addEventListener('click', () => {
-      fixitUserInteracted = true;
-      go(current.treeId, btn.getAttribute('data-next'), true);
+      navigate(current.treeId, btn.dataset.next);
     });
   });
   if (isSolution && fixitUserInteracted && window.yzrsTrackResult) {
@@ -1391,47 +1381,9 @@ function renderNode(tree, node) {
   }
 }
 
-function goBack() {
-  if (stack.length) {
-    const prev = stack.pop();
-    current = prev;
-    const tree = TREES[prev.treeId];
-    renderNode(tree, tree.nodes[prev.nodeId]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  } else {
-    goHome();
-  }
-}
-
-/* ---------- ルーティング（ハッシュで直リンク） ---------- */
-function routeFromHash() {
-  const h = location.hash.replace('#', '');
-  if (h && TREES[h]) {
-    lockedTree = h;
-    stack = [];
-    go(h, TREES[h].start, false);
-  } else {
-    lockedTree = null;
-    renderHome();
-  }
-  updateFooterVisibility();
-}
-
-document.getElementById('brand').addEventListener('click', goHome);
-window.addEventListener('hashchange', () => {
-  // メニューのカードクリックでもhashが変わるが、その場合は既に描画済み。
-  // ブラウザの戻る/進む・外部リンク流入時のみ反映する。
-  const h = location.hash.replace('#', '');
-  if (!h) { lockedTree = null; updateFooterVisibility(); if (current) renderHome(); return; }
-  if (TREES[h] && (!current || current.treeId !== h || stack.length === 0)) {
-    // 既に同じツリーの途中なら邪魔しない
-    if (!current || current.treeId !== h) routeFromHash();
-  }
-});
-
-
-/* ---------- 起動 ---------- */
-routeFromHash();
+history.scrollRestoration = 'manual';
+window.addEventListener('popstate', showRoute);
+showRoute();
 
 /* ---------- Service Worker ---------- */
 if ('serviceWorker' in navigator) {

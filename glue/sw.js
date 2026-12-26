@@ -1,4 +1,4 @@
-const CACHE_NAME = 'glue-v12';
+const CACHE_NAME = 'glue-v13';
 const CACHE_PREFIX = 'glue-';
 const ASSETS = [
   './',
