@@ -90,7 +90,7 @@
 </head>
 <body>
 <!-- BUILD:SITEBAR:START -->
-<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/#guides">ガイド</a><a href="https://yzrswork.com/#tools" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
 <!-- BUILD:SITEBAR:END -->
 
 <main class="page">
@@ -178,11 +178,11 @@
   </section>
   <section class="calc" id="tool-eng" aria-labelledby="h-eng" hidden>
     <h2 id="h-eng">4k7、100nの読み方</h2>
-    <p class="calc-lead">部品表や回路図の書き方を、ふつうの数字に直します。</p>
+    <p class="calc-lead">部品表の略記や単位付きの値を読み取ります。例：4.7kΩ、4.7µF、10mH、1kHz。</p>
     <div class="fig-label">例</div><div class="fig-pick three"><button type="button" class="fig-btn" data-set="eng-input=4k7">4k7<small>抵抗</small></button><button type="button" class="fig-btn" data-set="eng-input=100n">100n<small>コンデンサ</small></button><button type="button" class="fig-btn" data-set="eng-input=2p2">2p2<small>コンデンサ</small></button></div>
     <div class="fields single"><div class="field"><label for="eng-input">書いてある文字</label><input type="text" id="eng-input" value="4k7" autocomplete="off" autocapitalize="off" spellcheck="false" /></div></div>
     <div id="eng-result" aria-live="polite"></div>
-    <details class="fig-fold"><summary><span>きまり</span></summary><div><p>文字の位置が小数点です。<code>4k7</code> は 4.7k、<code>1M5</code> は 1.5M、<code>100R</code> は 100Ω。</p><p>大文字のM(メガ、100万倍)と、小文字のm(ミリ、1000分の1)は別の物です。</p></div></details>
+    <details class="fig-fold"><summary><span>きまり</span></summary><div><p>文字の位置が小数点です。<code>4k7</code> は 4.7k、<code>1M5</code> は 1.5M、<code>100R</code> は 100Ω。</p><p>F はファラド、f はフェムト、H はヘンリー、Hz はヘルツです。大文字のM(メガ、100万倍)と、小文字のm(ミリ、1000分の1)は別の物です。</p></div></details>
   </section>
 
   <section class="fig-card">

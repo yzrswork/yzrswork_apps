@@ -14,7 +14,7 @@
   "manifestFile": "manifest.webmanifest",
   "manifestDescription": "電子工作の作業台に常駐する計算ツール集。オームの法則・LED抵抗・カラーコード・555・電池駆動時間をオフラインで。",
   "hasServiceWorker": true,
-  "swVersion": 24,
+  "swVersion": 25,
   "assets": [
     "./",
     "./index.html",
@@ -24,7 +24,6 @@
     "./calculations.js",
     "./bench.css",
     "./manifest.webmanifest",
-    "./eng-notation-fix.js",
     "../analytics.js",
     "../icons/icon-192.png",
     "../icons/icon-512.png",

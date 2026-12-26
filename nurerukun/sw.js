@@ -1,5 +1,5 @@
 /* 塗れるくん Service Worker -- 最小構成 (アプリ殻のみキャッシュ) */
-const CACHE = 'nurerukun-v17';
+const CACHE = 'nurerukun-v18';
 const CACHE_PREFIX = 'nurerukun-';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', '../affiliate.js', '../shared/sitebar.css'];
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'build-v15';
+const CACHE_NAME = 'build-v16';
 const CACHE_PREFIX = 'build-';
 const ASSETS = [
   './',

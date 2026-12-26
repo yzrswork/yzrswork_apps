@@ -340,6 +340,10 @@
   .modal .m-row button.primary { background: var(--action); border-color: var(--action); color: #fff; }
   .modal label { font-size: 12px; font-family: var(--mono); color: var(--muted); display: block; margin: 14px 0 6px; letter-spacing: 0.05em; }
   .modal input { width: 100%; padding: 11px 12px; border: 1px solid var(--rule); border-radius: 8px; font-family: var(--mono); font-size: 14px; background: var(--card); color: var(--ink); }
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .cart-section { font-size: 14px; margin: 18px 0 4px; }
+  .cart-extra { color: var(--action-deep); font-size: 14px; }
+  #manualCopy { width: 100%; font-size: 16px; }
   .modal .saved { font-size: 12px; color: var(--sub); margin-top: 10px; min-height: 16px; }
   @media (max-width: 460px) {
     .decision-options { grid-template-columns: 1fr; }
@@ -354,7 +358,7 @@
 </head>
 <body>
 <!-- BUILD:SITEBAR:START -->
-<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="https://apps.yzrswork.com/" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="https://yzrswork.com/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="https://yzrswork.com/#guides">ガイド</a><a href="https://yzrswork.com/#tools" aria-current="page">道具箱</a><a href="https://yzrswork.com/times/">Times</a><a href="https://yzrswork.com/about/">工房案内</a></nav></div></header>
 <!-- BUILD:SITEBAR:END -->
   <main class="page yapps-navigator yapps-nav-with-cart" id="main-content" tabindex="-1">
     <div class="topbar yapps-nav-topbar">
@@ -454,7 +458,7 @@
   <!-- Cart modal -->
   <div class="modal-bg" id="cart-bg" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
-      <h2 id="cart-title">買い物リスト</h2>
+      <h2 id="cart-title" tabindex="-1">買い物リスト</h2>
       <p class="m-sub">リストに追加した候補だけ、1項目につき1つのAmazonリンクから確認できます。価格・在庫・販売元・配送予定・最新仕様は購入時に確認してください。</p>
       <div id="cart-items"></div>
       <div class="m-row">
@@ -462,7 +466,8 @@
         <button id="clearList" class="weak">全部クリア</button>
         <button class="primary" id="closeCart">閉じる</button>
       </div>
-      <div class="saved" id="copyMsg"></div>
+      <div class="saved" id="copyMsg" role="status"></div>
+      <textarea id="manualCopy" aria-label="手動コピー用の買い物リスト" rows="6" readonly hidden></textarea>
     </div>
   </div>
 
@@ -519,7 +524,7 @@ const CHANNELS = [
 
 /* ---------- 状態 ---------- */
 let owned = loadSet('kit:owned');
-let cart = loadSet('kit:cart');
+const cart = new Set([...loadSet('kit:cart')].filter(byId));
 let later = loadSet('kit:later');                     // 「今はいい」
 let answers = loadAnswers();                          // { solder: 'yes'|'no'|'unsure', circuit: 'yes'|'no', skip: bool }
 try {
@@ -623,7 +628,7 @@ document.getElementById('q-options').addEventListener('click', e => {
   saveAnswers(); renderAll();
   const target = answered() ? document.getElementById('list') : document.getElementById('q-title');
   target.scrollIntoView({ block: 'start' });
-  if (!answered()) document.querySelector('#q-options button').focus();
+  document.querySelector(answered() ? '[data-act="change"]' : '#q-options button').focus({ preventScroll: true });
 });
 document.getElementById('q-back').addEventListener('click', () => { delete answers.solder; saveAnswers(); renderAll(); });
 document.getElementById('q-skip').addEventListener('click', () => { answers.skip = true; saveAnswers(); renderAll(); });
@@ -711,14 +716,23 @@ function renderList() {
     html += `<div class="answers"><button type="button" class="btn ghost" data-act="change">← 2つの質問で絞る</button></div><div class="need-head">全${ITEMS.length}点をステップ順に</div>`;
   }
   html += `<p class="need-sub">決めた ${decided} / ${scope.length}</p>`;
-  const needLeft = answered() ? steps.filter(st => st.need).flatMap(st => st.items).filter(i => !stateOf(i.id)) : [];
+  const needed = steps.filter(st => st.need).flatMap(st => st.items);
+  const needLeft = needed.filter(i => !stateOf(i.id));
+  const extras = cartGroups().find(group => group.extra);
+  if (extras) {
+    html += `<p class="cart-extra">リスト${cart.size}点のうち、${extras.items.length}点は今回の必需品以外です。リストで確認して外せます。</p>`;
+  }
   if (needLeft.length) {
     // 事前チェックはしない。何が入るかを全部見せてから、本人が1回押す
     html += `<div class="bulk-box"><p class="bulk-lead">まだ決めていない ${needLeft.length}点</p><ul class="bulk-names">${needLeft.map(i => `<li>${esc(i.title)}</li>`).join('')}</ul><button type="button" class="btn" data-act="bulk-add">この${needLeft.length}点をリストに入れる</button><p class="bulk-note">持っている物があれば、下の一覧で先に「持ってる」にしてください。入れたあとでも外せます。</p></div>`;
   } else if (answered()) {
-    html += cart.size
-      ? `<div class="done-box"><span>今回そろえる分は決まりました。あとは商品を確認するだけです。</span><div class="done-list" id="done-list"></div><p class="done-note">広告リンクです。価格・在庫・販売元・お届け予定日・最新の仕様は、購入時にAmazonで確認してください。</p></div>`
-      : '<div class="done-box"><span>今回そろえる分は決まりました。リストに入れた物はないので、手持ちで始められます。</span></div>';
+    const deferred = needed.filter(i => later.has(i.id)).length;
+    const message = deferred ? `必需品のうち${deferred}点を「今はいい」にしています。作業前に確認してください。`
+      : needed.every(i => owned.has(i.id)) ? '今回の必需品は手持ちでそろっています。'
+      : '今回そろえる分は決まりました。リストの内容を確認してください。';
+    html += `<div class="done-box"><span>${message}</span>`;
+    if (cart.size) html += '<div class="done-list" id="done-list"></div><p class="done-note">広告リンクです。価格・在庫・販売元・お届け予定日・最新の仕様は、購入時にAmazonで確認してください。</p>';
+    html += '</div>';
   }
   html += '<ol class="ksteps">';
   let num = 0;
@@ -790,30 +804,50 @@ const cartbar = document.getElementById('cartbar');
 function updateCartBar() {
   document.getElementById('cartCount').textContent = cart.size;
   cartbar.classList.toggle('show', cart.size > 0);
+  cartbar.inert = !cart.size;
+}
+function cartGroups() {
+  const items = [...cart].map(byId);
+  if (!answered()) return [{ title: '選んだ道具', items }];
+  const needed = new Set(buildSteps().filter(step => step.need).flatMap(step => step.items));
+  return [
+    { title: '今回の必需品', items: items.filter(i => needed.has(i)) },
+    { title: '今回の必需品以外', items: items.filter(i => !needed.has(i)), extra: true }
+  ].filter(group => group.items.length);
+}
+function removeItem(id) {
+  cart.delete(id);
+  saveSet('kit:cart', cart);
+  renderList();
+  updateCartBar();
 }
 function renderCart() {
+  document.getElementById('copyMsg').textContent = '';
+  document.getElementById('manualCopy').hidden = true;
+  document.getElementById('copyList').disabled = !cart.size;
   const wrap = document.getElementById('cart-items');
   if (!cart.size) {
-    wrap.innerHTML = '<p class="cart-empty">まだ何も入っていません。各アイテムの「＋ リスト」で追加できます。</p>';
+    wrap.innerHTML = '<p class="cart-empty">まだ何も入っていません。各アイテムの「リストへ」で追加できます。</p>';
     return;
   }
   wrap.innerHTML = cartRowsHtml();
   wrap.querySelectorAll('[data-del]').forEach(b =>
     b.addEventListener('click', () => {
-      cart.delete(b.getAttribute('data-del'));
-      saveSet('kit:cart', cart);
+      removeItem(b.dataset.del);
       renderCart();
-      renderList();
-      updateCartBar();
       const nextDelete = cartBg.querySelector('[data-del]');
       (nextDelete || closeCartButton).focus();
     }));
   if (window.yzrsTrackResult) window.yzrsTrackResult('electronics_kit', 'electronics');
 }
 function cartRowsHtml() {
-  return [...cart].map(id => {
-    const i = byId(id); if (!i) return '';
-    return `
+  return cartGroups().map(group => {
+    const heading = `<h3 class="cart-section">${group.title}（${group.items.length}点）</h3>`;
+    return heading + group.items.map(cartRowHtml).join('');
+  }).join('');
+}
+function cartRowHtml(i) {
+  return `
       <div class="cart-item">
         <div><div class="ci-name">${esc(i.title)}［${esc(basisLabel(i))}］</div><div class="ci-pick">${esc(itemPickLabel(i))}</div></div>
         <div class="ci-actions">
@@ -821,12 +855,14 @@ function cartRowsHtml() {
           <button class="mini del" data-del="${i.id}">外す</button>
         </div>
       </div>`;
-  }).join('');
 }
 
 function cartAsText() {
   const lines = ['電子工作 買い物リスト（や印工務店 装備ナビ）'];
-  [...cart].forEach(id => { const i = byId(id); if (i) lines.push(`- [${basisLabel(i)}] ${i.title}: ${i.pick}`); });
+  for (const group of cartGroups()) {
+    lines.push(`${group.title}（${group.items.length}点）`);
+    group.items.forEach(i => lines.push(`- [${basisLabel(i)}] ${i.title}　${itemPickLabel(i)}`));
+  }
   lines.push('※価格・在庫・販売元・配送予定・最新仕様は購入時に確認してください。');
   return lines.join('\n');
 }
@@ -839,7 +875,8 @@ function openCart() {
   renderCart();
   cartBg.classList.add('open');
   cartBg.setAttribute('aria-hidden', 'false');
-  closeCartButton.focus();
+  cartBg.querySelector('.modal').scrollTop = 0;
+  document.getElementById('cart-title').focus({ preventScroll: true });
 }
 function closeCart() {
   cartBg.classList.remove('open');
@@ -851,9 +888,10 @@ function closeCart() {
 openCartButton.addEventListener('click', openCart);
 document.getElementById('list').addEventListener('click', e => {
   const b = e.target.closest('#done-list [data-del]'); if (!b) return;
-  // ページ内で外した物は「今はいい」にして、決めた状態を保つ
-  const id = b.getAttribute('data-del'); cart.delete(id); later.add(id);
-  saveSet('kit:cart', cart); saveSet('kit:later', later); renderList(); updateCartBar();
+  removeItem(b.dataset.del);
+  const next = document.querySelector('#done-list [data-del], [data-act="bulk-add"]')
+    || document.querySelector('[data-act="change"]');
+  if (next) next.focus();
 });
 closeCartButton.addEventListener('click', closeCart);
 cartBg.addEventListener('click', e => { if (e.target === cartBg) closeCart(); });
@@ -865,7 +903,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (e.key !== 'Tab') return;
-  const focusable = [...cartBg.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+  const focusable = [...cartBg.querySelectorAll('a[href], button:not([disabled]), textarea, [tabindex]:not([tabindex="-1"])')]
     .filter(el => el.offsetParent !== null);
   if (!focusable.length) {
     e.preventDefault();
@@ -874,7 +912,7 @@ document.addEventListener('keydown', e => {
   }
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-  if (e.shiftKey && document.activeElement === first) {
+  if (e.shiftKey && (document.activeElement === first || document.activeElement.id === 'cart-title')) {
     e.preventDefault();
     last.focus();
   } else if (!e.shiftKey && document.activeElement === last) {
@@ -883,22 +921,27 @@ document.addEventListener('keydown', e => {
   }
 });
 document.getElementById('clearList').addEventListener('click', () => { if (!window.confirm('買い物リストを全部消しますか？')) return; cart.clear(); saveSet('kit:cart', cart); renderCart(); renderList(); updateCartBar(); });
-document.getElementById('copyList').addEventListener('click', () => {
+document.getElementById('copyList').addEventListener('click', async () => {
   const text = cartAsText();
   const msg = document.getElementById('copyMsg');
-  const done = () => { msg.textContent = 'コピーしました'; };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
-  } else { fallbackCopy(text); done(); }
+  const manual = document.getElementById('manualCopy');
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch {
+    if (cartAsText() !== text || !cartBg.classList.contains('open')) return;
+    manual.value = text;
+    manual.hidden = false;
+    manual.focus();
+    manual.select();
+    try { copied = document.execCommand('copy'); } catch {}
+  }
+  if (cartAsText() !== text) return;
+  manual.hidden = copied;
+  if (copied && document.activeElement === manual) document.getElementById('copyList').focus();
+  msg.textContent = copied ? 'コピーしました' : '自動コピーできませんでした。下の文章を選んでコピーしてください。';
 });
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-}
-
 
 /* ---------- 起動 ---------- */
 renderAll();
